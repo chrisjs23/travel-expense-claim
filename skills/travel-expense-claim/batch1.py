@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 
 from permit import apply_permit_review, permit_reviews
 from event_history import deliveries
+from review_context import record_review_context
 from budget import budget_review
 from workbook import load_registers
 from receipts import load_receipts
@@ -275,6 +276,7 @@ def batch_one(root, run_id, write=True):
                     claims=list(claims.values()), requests=requests,
                     travel_cancellations=cancellations,
                     admitted_event_ids=admitted, issues=issues)
+    record_review_context(snapshot, sheets)
     snapshot["budget_review"] = budget_review(snapshot, sheets)
     Draft202012Validator(json.loads((root / "snapshot.schema.json").read_text())).validate(snapshot)
     output = run / "batches/batch-1.json"

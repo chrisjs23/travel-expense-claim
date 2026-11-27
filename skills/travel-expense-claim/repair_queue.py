@@ -16,34 +16,96 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
         for line in claim.get("lines", []):
             if line.get("status") != "unresolved":
                 continue
-            reason = line.get("reason", "Unresolved claim line")
             facts = facts_by_cost.get(line["cost_id"], {})
             source_ids = list(line.get("source_ids", []))
-            if facts.get("receipt") and "receipts" not in source_ids:
-                source_ids.append("receipts")
-            if facts.get("merchant") and "registers" not in source_ids:
-                source_ids.append("registers")
-            if "receipt or settled merchant proof missing" in reason:
-                if facts.get("receipt") and not facts.get("merchant"):
-                    reason = "Settled merchant payment proof missing"
-                elif facts.get("merchant") and not facts.get("receipt"):
-                    reason = "Receipt missing"
-            item_id = f"claim:{claim_id}:r{revision}:line:{line['cost_id']}"
-            represented.add(reason)
-            expected_source = "registers" if any(part in reason for part in ("FX rate", "merchant payment", "cap")) else "receipts"
+            for source, present in (("receipts", facts.get("receipt")), ("registers", facts.get("merchant"))):
+                if present and source not in source_ids:
+                    source_ids.append(source)
+            findings = line.get("findings") or [line.get("reason", "Unresolved claim line")]
             actor = actors.get(claim_id, {})
+            for finding in findings:
+                reason = finding
+                if "receipt or settled merchant proof missing" in reason:
+                    if facts.get("receipt") and not facts.get("merchant"):
+                        reason = "Settled merchant payment proof missing"
+                    elif facts.get("merchant") and not facts.get("receipt"):
+                        reason = "Receipt missing"
+                expected = ["receipts"]
+                owner = actor.get("employee") or claim.get("next_owner")
+                action = "Supply corrected evidence for the identified expense"
+                kind = "evidence"
+                if "Unknown category" in reason or "Late filing" in reason:
+                    kind = "category" if "Unknown category" in reason else "late-filing"
+                    expected, owner = ["claim-updates"], actor.get("finance") or "Finance"
+                    action = "Obtain a Finance eligibility disposition for this claim revision and cost"
+                elif "FX rate" in reason or "cap" in reason:
+                    kind = "fx" if "FX rate" in reason else "cap"
+                    expected, owner = ["registers"], actor.get("finance") or "Finance"
+                    action = ("Supply the exact Finance rate on the employee payment date" if kind == "fx" else
+                              "Confirm the applicable cap for the destination, category, currency and paid date")
+                elif "payment proof missing" in reason:
+                    kind, expected, action = "merchant", ["registers"], "Supply settled merchant payment proof"
+                elif "before employee payment" in reason:
+                    kind, expected, action = "filing", ["claim-updates"], "Provide a valid submission after employee payment"
+                elif "Receipt missing" in reason:
+                    kind, action = "receipt", "Supply the receipt for this expense"
+                item_id = f"claim:{claim_id}:r{revision}:line:{line['cost_id']}"
+                if "findings" in line:
+                    item_id += ":" + kind
+                represented.add(reason)
+                items.append(dict(item_id=item_id, subject_type="claim", subject_id=claim_id,
+                                  revision=revision, run_id=run_id, batch_id=batch_id, cost_id=line["cost_id"],
+                                  source_ids=source_ids, expected_source_ids=expected, reason=reason,
+                                  missing_fact=reason, owner=owner, next_action=action, status="open"))
+        for role in claim.get("missing_review_roles", []):
+            actor = actors.get(claim_id, {})
+            owner = actor.get(role)
+            if not owner:
+                continue
             items.append({
-                "item_id": item_id, "subject_type": "claim", "subject_id": claim_id,
+                "item_id": f"claim:{claim_id}:r{revision}:approval:{role}",
+                "subject_type": "claim", "subject_id": claim_id,
                 "revision": revision, "run_id": run_id, "batch_id": batch_id,
-                "source_ids": source_ids,
-                "expected_source_ids": [expected_source],
-                "reason": reason, "missing_fact": reason,
-                "owner": actor.get("finance") if "FX rate" in reason or "cap" in reason
-                         else actor.get("employee") or claim.get("next_owner"),
-                "next_action": "Supply or validate the specific missing line fact",
+                "source_ids": ["registers"], "expected_source_ids": ["registers"],
+                "reason": f"Current {role.replace('_', ' ')} approval missing",
+                "missing_fact": f"Approved {role.replace('_', ' ')} decision for claim revision {revision}",
+                "owner": owner, "next_action": f"Obtain current {role.replace('_', ' ')} decision",
+                "required_role": role, "status": "open",
+            })
+        returned = claim.get("return_review")
+        if returned:
+            role = returned["role"]
+            actor = actors.get(claim_id, {})
+            owner = returned.get("owner") or actor.get(role) or claim.get("next_owner")
+            items.append({
+                "item_id": f"claim:{claim_id}:r{revision}:return:{returned['decision_id']}",
+                "subject_type": "claim", "subject_id": claim_id,
+                "revision": revision, "run_id": run_id, "batch_id": batch_id,
+                "source_ids": [returned.get("source_id", "registers")],
+                "expected_source_ids": (["claim-updates"] if owner == actor.get("employee") else ["registers"]),
+                "reason": returned["reason"],
+                "missing_fact": returned.get("repair_requested") or returned["reason"],
+                "owner": owner,
+                "next_action": returned.get("repair_requested") or returned["reason"],
+                "decision_id": returned["decision_id"], "required_role": role,
                 "status": "open",
             })
         reason = claim.get("reason", "")
+        if returned:
+            represented.add(reason)
+        if claim.get("missing_review_roles") and ("approval" in reason or "decision" in reason):
+            represented.add(reason)
+        permit = snapshot.get("permit_reviews", {}).get(claim.get("trip_id"), {})
+        if permit.get("finding") and "Permit approval" in reason:
+            finding = permit["finding"]
+            items.append(dict(item_id=f"claim:{claim_id}:r{revision}:permit:{finding}", subject_type="claim",
+                              subject_id=claim_id, revision=revision, run_id=run_id, batch_id=batch_id,
+                              source_ids=["registers"], expected_source_ids=["claim-updates"],
+                              reason=finding, missing_fact=f"Finance disposition for {permit['permit_id']} ({finding})",
+                              owner=actors.get(claim_id, {}).get("finance") or "Finance",
+                              next_action="Obtain a scoped Finance eligibility exception or document the hold",
+                              status="open"))
+            represented.add(reason)
         if (claim.get("status") == "held" and reason and reason not in represented
                 and not (represented and reason == "Line evidence or monetary basis unresolved")):
             source_ids = sorted({source_id for line in claim.get("lines", [])
@@ -110,3 +172,49 @@ def apply_evidence(queue, evidence, validator=None):
         close_ids.add(item_id)
     return [dict(item, status="closed") if item["item_id"] in close_ids else dict(item)
             for item in queue]
+
+
+def review_evidence_validator(snapshot, sheets):
+    """Build a validator for approval evidence from the current snapshot and retained workbook.
+
+    Evidence fields are item_id, subject_id, revision, source_id, verified,
+    decision_id, and role. The referenced decision must be approved for the
+    exact claim revision and directory reviewer in both sources.
+    """
+    decisions = {row["Decision reference"]: row for row in sheets.get("Review ledger", [])}
+    packets = {row["Decision reference"]: row for row in sheets.get("Review packets", [])}
+    claims = {claim["claim_id"]: claim for claim in snapshot.get("claims", [])}
+    people = {row["Employee ID"]: row for row in sheets.get("People", [])}
+    trips = {row["Trip reference"]: row for row in sheets.get("Trips", [])}
+    roles = {"administration": "Administration reviewer", "budget_owner": "Budget owner",
+             "supervisor": "Supervisor", "director": "Director"}
+
+    def validate(record, item):
+        role = item.get("required_role")
+        decision_id = record.get("decision_id")
+        if (not role or role not in roles or record.get("role") != role
+                or item.get("decision_id") or item.get("run_id") != snapshot["run_id"]):
+            return False
+        claim = claims.get(item["subject_id"])
+        decision = decisions.get(decision_id)
+        packet = packets.get(decision_id)
+        if not claim or not decision or not packet:
+            return False
+        current = [decisions[d] for d in claim["decision_ids"] if d in decisions
+                   and role in str(decisions[d]["Review roles"]).splitlines()]
+        if not current or sorted(current, key=lambda r: r["Decision time (UTC)"])[-1] != decision:
+            return False
+        trip = trips.get(claim["trip_id"])
+        person = people.get(trip["Employee ID"]) if trip else None
+        return bool(person and decision["Subject type"] == "claim"
+                    and decision["Subject reference"] == claim["claim_id"]
+                    and int(decision["Revision"]) == claim["revision"] == item["revision"]
+                    and role in str(decision["Review roles"]).splitlines()
+                    and decision["Outcome"] == "approve"
+                    and decision["Reviewer"] == person[roles[role]]
+                    and decision_id in claim["decision_ids"]
+                    and packet["Employee ID"] == person["Employee ID"]
+                    and packet["Trip reference"] == claim["trip_id"]
+                    and int(packet["Trip revision"]) == claim["trip_revision"])
+
+    return validate

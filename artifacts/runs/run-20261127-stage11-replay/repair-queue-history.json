@@ -1,0 +1,265 @@
+[
+  {
+    "run_id": "run-20261127-stage11-replay",
+    "batch_id": "batch-1",
+    "snapshot_sha256": "4f2de19fa69453fd72371a90de95bffe6c1826c021ff911fd4b58387ae3813ae",
+    "changed_items": [],
+    "verified_responses": [],
+    "open_item_count": 28,
+    "new_item_ids": [
+      "cancellation:TC121:cancellation-TC121-costs",
+      "cancellation:TC121:confirmation",
+      "cancellation:TC122:confirmation",
+      "claim:C08:r1:line:COST-08:merchant",
+      "claim:C09:r1:return:D-C09-1-claim-budget_owner-1",
+      "claim:C10:r1:approval:administration",
+      "claim:C10:r1:approval:budget_owner",
+      "claim:C10:r1:approval:supervisor",
+      "claim:C10:r1:permit:late_permit",
+      "claim:C112:r1:line:COST-112-1:late-filing",
+      "claim:C113:r1:line:COST-113-1:filing",
+      "claim:C114:r1:line:COST-114-2:merchant",
+      "claim:C116:r1:line:COST-116-1:cap",
+      "claim:C116:r1:line:COST-116-2:fx",
+      "claim:C117:r1:line:COST-117-1:category",
+      "claim:C119:r1:approval:director",
+      "claim:C121:r1:reason",
+      "claim:C12:r1:line:COST-12:late-filing",
+      "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+      "claim:C22:r1:line:COST-22:fx",
+      "claim:C23:r1:line:COST-23:cap",
+      "claim:C25:r1:approval:administration",
+      "claim:C25:r1:approval:budget_owner",
+      "claim:C25:r1:approval:supervisor",
+      "claim:C25:r1:permit:permit_unapproved",
+      "claim:C26:r1:approval:administration",
+      "claim:C26:r1:approval:budget_owner",
+      "claim:C26:r1:approval:supervisor"
+    ],
+    "left_open_queue_item_ids": [],
+    "continued_item_ids": []
+  },
+  {
+    "run_id": "run-20261127-stage11-replay",
+    "batch_id": "batch-2",
+    "snapshot_sha256": "d51483316a19a4ebd352f9ce709b2bec45e790650361d7ccb8ebfff11d53d141",
+    "changed_items": [
+      {
+        "item_id": "cancellation:TC121:cancellation-TC121-costs",
+        "fields": {
+          "cancellation_event_ids": {
+            "before": [
+              "TC121-requested"
+            ],
+            "after": [
+              "TC121-requested",
+              "TC121-confirmed"
+            ]
+          }
+        }
+      },
+      {
+        "item_id": "claim:C121:r1:reason",
+        "fields": {
+          "missing_fact": {
+            "before": "Cancellation TC121 requested; confirmation pending",
+            "after": "Cancellation TC121 confirmed; financial disposition pending"
+          },
+          "reason": {
+            "before": "Cancellation TC121 requested; confirmation pending",
+            "after": "Cancellation TC121 confirmed; financial disposition pending"
+          }
+        }
+      }
+    ],
+    "verified_responses": [
+      {
+        "item_id": "cancellation:TC122:confirmation",
+        "status": "closed",
+        "source_id": "registers",
+        "event_id": "TC122-confirmed",
+        "cancellation_id": "TC122",
+        "financial_status": "no-financial-effect"
+      },
+      {
+        "item_id": "cancellation:TC121:confirmation",
+        "status": "closed",
+        "source_id": "registers",
+        "event_id": "TC121-confirmed",
+        "cancellation_id": "TC121",
+        "financial_status": "unresolved"
+      }
+    ],
+    "open_item_count": 39,
+    "new_item_ids": [
+      "cancellation:TC018:cancellation-TC018-costs",
+      "claim:C121:r1:approval:administration",
+      "claim:C121:r1:approval:budget_owner",
+      "claim:C121:r1:approval:supervisor",
+      "claim:C17:r1:reason",
+      "claim:C18:r1:approval:administration",
+      "claim:C18:r1:approval:budget_owner",
+      "claim:C18:r1:approval:supervisor",
+      "claim:C18:r1:reason",
+      "claim:C20:r1:reason",
+      "issue:finance-C20-overpayment",
+      "issue:finance-F-C17-1",
+      "issue:finance-F-C18-1"
+    ],
+    "left_open_queue_item_ids": [
+      "cancellation:TC121:confirmation",
+      "cancellation:TC122:confirmation"
+    ],
+    "continued_item_ids": [
+      "cancellation:TC121:cancellation-TC121-costs",
+      "claim:C08:r1:line:COST-08:merchant",
+      "claim:C09:r1:return:D-C09-1-claim-budget_owner-1",
+      "claim:C10:r1:approval:administration",
+      "claim:C10:r1:approval:budget_owner",
+      "claim:C10:r1:approval:supervisor",
+      "claim:C10:r1:permit:late_permit",
+      "claim:C112:r1:line:COST-112-1:late-filing",
+      "claim:C113:r1:line:COST-113-1:filing",
+      "claim:C114:r1:line:COST-114-2:merchant",
+      "claim:C116:r1:line:COST-116-1:cap",
+      "claim:C116:r1:line:COST-116-2:fx",
+      "claim:C117:r1:line:COST-117-1:category",
+      "claim:C119:r1:approval:director",
+      "claim:C121:r1:reason",
+      "claim:C12:r1:line:COST-12:late-filing",
+      "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+      "claim:C22:r1:line:COST-22:fx",
+      "claim:C23:r1:line:COST-23:cap",
+      "claim:C25:r1:approval:administration",
+      "claim:C25:r1:approval:budget_owner",
+      "claim:C25:r1:approval:supervisor",
+      "claim:C25:r1:permit:permit_unapproved",
+      "claim:C26:r1:approval:administration",
+      "claim:C26:r1:approval:budget_owner",
+      "claim:C26:r1:approval:supervisor"
+    ]
+  },
+  {
+    "run_id": "run-20261127-stage11-replay",
+    "batch_id": "batch-3",
+    "snapshot_sha256": "c5226e408c07373b9ba596fe77af004d5aac113c8058de05cb08aec2032104cc",
+    "changed_items": [
+      {
+        "item_id": "claim:C20:r1:reason",
+        "fields": {
+          "missing_fact": {
+            "before": "Confirmed payment exceeds current supported obligation",
+            "after": "Post-payment adjustment or overpayment requires explicit Finance resolution"
+          },
+          "reason": {
+            "before": "Confirmed payment exceeds current supported obligation",
+            "after": "Post-payment adjustment or overpayment requires explicit Finance resolution"
+          }
+        }
+      }
+    ],
+    "verified_responses": [],
+    "open_item_count": 33,
+    "new_item_ids": [
+      "cancellation:TC019:cancellation-TC019-costs",
+      "claim:C18:r2:approval:administration",
+      "claim:C18:r2:approval:budget_owner",
+      "claim:C18:r2:approval:supervisor",
+      "claim:C19:r2:approval:administration",
+      "claim:C19:r2:approval:budget_owner",
+      "claim:C19:r2:approval:supervisor",
+      "claim:C19:r2:reason"
+    ],
+    "left_open_queue_item_ids": [
+      "cancellation:TC121:cancellation-TC121-costs",
+      "claim:C09:r1:return:D-C09-1-claim-budget_owner-1",
+      "claim:C121:r1:approval:administration",
+      "claim:C121:r1:approval:budget_owner",
+      "claim:C121:r1:approval:supervisor",
+      "claim:C121:r1:reason",
+      "claim:C12:r1:line:COST-12:late-filing",
+      "claim:C17:r1:reason",
+      "claim:C18:r1:approval:administration",
+      "claim:C18:r1:approval:budget_owner",
+      "claim:C18:r1:approval:supervisor",
+      "claim:C18:r1:reason",
+      "issue:finance-F-C17-1",
+      "issue:finance-F-C18-1"
+    ],
+    "continued_item_ids": [
+      "cancellation:TC018:cancellation-TC018-costs",
+      "claim:C08:r1:line:COST-08:merchant",
+      "claim:C10:r1:approval:administration",
+      "claim:C10:r1:approval:budget_owner",
+      "claim:C10:r1:approval:supervisor",
+      "claim:C10:r1:permit:late_permit",
+      "claim:C112:r1:line:COST-112-1:late-filing",
+      "claim:C113:r1:line:COST-113-1:filing",
+      "claim:C114:r1:line:COST-114-2:merchant",
+      "claim:C116:r1:line:COST-116-1:cap",
+      "claim:C116:r1:line:COST-116-2:fx",
+      "claim:C117:r1:line:COST-117-1:category",
+      "claim:C119:r1:approval:director",
+      "claim:C20:r1:reason",
+      "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+      "claim:C22:r1:line:COST-22:fx",
+      "claim:C23:r1:line:COST-23:cap",
+      "claim:C25:r1:approval:administration",
+      "claim:C25:r1:approval:budget_owner",
+      "claim:C25:r1:approval:supervisor",
+      "claim:C25:r1:permit:permit_unapproved",
+      "claim:C26:r1:approval:administration",
+      "claim:C26:r1:approval:budget_owner",
+      "claim:C26:r1:approval:supervisor",
+      "issue:finance-C20-overpayment"
+    ]
+  },
+  {
+    "run_id": "run-20261127-stage11-replay",
+    "batch_id": "batch-4",
+    "snapshot_sha256": "b11311a76b81b2dff4308543d90782a6749668fd4a204f77f509be148876a49c",
+    "changed_items": [],
+    "verified_responses": [],
+    "open_item_count": 27,
+    "new_item_ids": [
+      "issue:finance-C18-late-transfer"
+    ],
+    "left_open_queue_item_ids": [
+      "cancellation:TC019:cancellation-TC019-costs",
+      "claim:C19:r2:approval:administration",
+      "claim:C19:r2:approval:budget_owner",
+      "claim:C19:r2:approval:supervisor",
+      "claim:C19:r2:reason",
+      "claim:C20:r1:reason",
+      "issue:finance-C20-overpayment"
+    ],
+    "continued_item_ids": [
+      "cancellation:TC018:cancellation-TC018-costs",
+      "claim:C08:r1:line:COST-08:merchant",
+      "claim:C10:r1:approval:administration",
+      "claim:C10:r1:approval:budget_owner",
+      "claim:C10:r1:approval:supervisor",
+      "claim:C10:r1:permit:late_permit",
+      "claim:C112:r1:line:COST-112-1:late-filing",
+      "claim:C113:r1:line:COST-113-1:filing",
+      "claim:C114:r1:line:COST-114-2:merchant",
+      "claim:C116:r1:line:COST-116-1:cap",
+      "claim:C116:r1:line:COST-116-2:fx",
+      "claim:C117:r1:line:COST-117-1:category",
+      "claim:C119:r1:approval:director",
+      "claim:C18:r2:approval:administration",
+      "claim:C18:r2:approval:budget_owner",
+      "claim:C18:r2:approval:supervisor",
+      "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+      "claim:C22:r1:line:COST-22:fx",
+      "claim:C23:r1:line:COST-23:cap",
+      "claim:C25:r1:approval:administration",
+      "claim:C25:r1:approval:budget_owner",
+      "claim:C25:r1:approval:supervisor",
+      "claim:C25:r1:permit:permit_unapproved",
+      "claim:C26:r1:approval:administration",
+      "claim:C26:r1:approval:budget_owner",
+      "claim:C26:r1:approval:supervisor"
+    ]
+  }
+]

@@ -10,7 +10,7 @@ Build a reusable local Agent Skill for Alderbridge Travel Administration. Given 
 
 - [README.md](README.md) now documents setup, fresh capture, retained replay, verification and handoff while preserving the original entry links and human-only interview rule. [REQUIREMENTS.md](REQUIREMENTS.md) defines delivery scope; [snapshot.schema.json](snapshot.schema.json) is the supplied Draft 2020-12 contract for `travel-claim-snapshot/2`.
 - The [cumulative interview export](interviews/project-d-travel-expense-claim-interview2.md) contains the original participant messages, five native source links and the follow-up. Stage 8 uses this final Work Sim export for the session.
-- The local Skill, pinned dependency manifest, tests and all supplied batch outputs exist. `run-20261127-stage6-final-replay` is the current hash-bound result; earlier runs remain linked history. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
+- The local Skill, pinned dependencies, tests and four batch outputs exist. The current operations handoff is `run-20261127-stage11-replay`. Stage 12 covers the historical replay-chain audit and final delivery. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
 - Project instructions, configured implementer and Entire hooks are present. Stage commits through `9fd67ac` have actual `Entire-Checkpoint` trailers. Verify the final checkpoint and remote availability with the submitted revision.
 
 ## Requirements and constraints
@@ -220,3 +220,30 @@ Expect five verified source files and byte-identical replay of five snapshots wi
 4. Compare TC019’s employee request and supervisor confirmation in the workbook with the requested-only test in `tests/test_stage10.py`. Without confirmation the claim remains held with SUP-01. In the supplied batch 4, TC122 remains claimless and C18 retains the late EUR 100 transfer on cancelled REQ-C18, with separate Finance disposition and current approval work.
 
 Chris manually verified the Stage 10 tests and inspected the cited records for correctness before Stage 11.
+
+### Stage 11
+
+Implemented after Chris manually verified Stage 10, committed as `a31b716`. Two lower-cost implementers contributed the financial calculator, queue routing and focused tests. The primary agent reviewed and integrated their changes, recorded current review authority in snapshots, implemented field-level queue history and verified partial responses, and produced the [Stage 11 handoff](artifacts/runs/run-20261127-stage11-replay/report.md). This labelled offline replay reuses the five retained inputs and observation times from Stage 10. The fresh-capture report path was exercised with a local fixture.
+
+For the confirmed source records, 103 claims close reimbursed, two close without payment, 14 are held, one is withdrawn and one is rejected. Current authorized entitlement and net paid on those claims are each EUR 11,934.15. Total confirmed net paid is EUR 12,034.15, including C18’s EUR 100.00 late transfer without current claim authority. Held estimates sum to EUR 1,470.01. The current noncancelled accepted requests have zero outstanding balance. The report gives a responsible person and next action for each of the 27 open queue items. Unknown amounts remain blank in the CSV.
+
+`review_context.py` uses admitted claim decisions, directory roles, permit findings, cancellation context and policy thresholds to record the effective review basis. `handoff_money.py` reconciles confirmed transfers and linked refunds per accepted request. `full_delivery.py` renders the report and batch-specific queue views, compares substantive fields on continued item IDs, and binds a supervisor confirmation to its original queue item and retained workbook event. `repair_queue.py` also supports checking an individual claim approval against the directory, claim revision, admitted decision and review packet.
+
+Use the [README setup](README.md#setup) and run these checks from the repository root.
+
+```bash
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests/test_handoff_money.py tests/test_repair_queue.py tests/test_full_delivery.py tests/test_audit_regressions.py
+.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage11-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage11-replay --replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261127-stage11-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
+```
+
+Expect 30 focused tests and 74 full-suite tests to pass. Verify five retained source files, five byte-identical snapshots, 121 claims, 219 Finance events, eight business cancellation events, 16 open issues and seven matching delivery files. No fresh native reads were made for this replay.
+
+1. Compare the [report](artifacts/runs/run-20261127-stage11-replay/report.md) and [final snapshot](artifacts/runs/run-20261127-stage11-replay/batches/batch-4.json) with Finance activity. F-C18-3 accounts for the EUR 100.00 excess of net paid over current authorization. C18 is held and REQ-C18 is cancelled. Verify a positive intermediate outstanding balance on REQ-C16 and REQ-C120 in batch 2, then zero outstanding on accepted requests in batch 4.
+2. Check the [final queue](artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-4.json). C21 should still request the funding decision from LEAD-01 and cite its returned Review ledger decision. C117’s entertainment expense needs FIN-01’s eligibility disposition. C08 needs EMP-01’s settled merchant proof. C119 needs DIR-01’s decision on EUR 1,000.01. Compare the record IDs and owners with the Review ledger, People and Initial Claim binder.
+3. Compare the [batch-1 queue](artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-1.json), [batch-2 queue](artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-2.json) and [queue history](artifacts/runs/run-20261127-stage11-replay/repair-queue-history.json). TC121-confirmed closes the supervisor’s item for permit P121. The separate Finance cost-disposition item continues with its updated cancellation event references. Its later resolution requires the supplied Finance disposition and current reviews. The final cancellation table identifies P121.
+4. Check that the report links its actual Stage 10 source run through the replay record. The fresh-mode fixture in `tests/test_full_delivery.py` verifies the report uses the fresh capture envelope and omits replay references.
+
+Chris manually verified the Stage 11 tests and reviewed the cited files before Stage 12.

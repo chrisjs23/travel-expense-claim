@@ -19,11 +19,9 @@ The pinned dependencies are `pypdf`, `openpyxl`, `jsonschema` and `pytest`. Proc
 
 ## Current retained result
 
-The [audit revision plan](PLAN.md#audit-revision-process) tracks corrections to the results below. The Stage 6 figures describe the sealed historical replay. Stage 8 provides regression tests for the discrepancies found in that replay.
+The [Stage 11 handoff](artifacts/runs/run-20261127-stage11-replay/report.md) is a labelled offline replay of Stage 10. Across 121 claims, authorized entitlement is EUR 11,934.15. Total confirmed payments less refunds are EUR 12,034.15. The EUR 100.00 difference belongs to C18’s unresolved late transfer. Outstanding accepted requests total EUR 0.00.
 
-[`run-20261127-stage6-final-replay`](artifacts/runs/run-20261127-stage6-final-replay/report.md) is the last full historical delivery. The [Stage 10 snapshot](artifacts/runs/run-20261127-stage10-replay/batches/batch-4.json) includes the eligibility and budget corrections, obligation-linked prior costs and revision-bound Finance resolutions. Its `sources.json` binds all five retained source bytes; `replay.json` links the earlier sealed runs and explains the corrected snapshot chain. `batches/batch-1-intake.json` has a null predecessor; batches 1–4 each bind the preceding snapshot. [claims.csv](artifacts/runs/run-20261127-stage6-final-replay/claims.csv), [report.md](artifacts/runs/run-20261127-stage6-final-replay/report.md), and [repair-queue-history.json](artifacts/runs/run-20261127-stage6-final-replay/repair-queue-history.json) are derived from the same final state. Per-batch queue views are named `repair-queue-batch-1.json` through `repair-queue-batch-4.json`.
-
-The final snapshot contains 121 claims: 101 closed reimbursed, 18 held, one withdrawn and one rejected. The report lists 22 owned issues and 23 current queue items. Amounts are integer EUR cents in snapshots and CSV; an unknown amount is JSON null or a blank CSV field, while known zero is `0`. The workbook export has no native revision header; its exact bytes are hash-bound and the gap is recorded.
+The [current claims](artifacts/runs/run-20261127-stage11-replay/claims.csv) and [repair queue](artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-4.json) contain 14 held claims and 27 open work items. The [history](artifacts/runs/run-20261127-stage11-replay/repair-queue-history.json) records changed fields, batch references and verified partial responses. Travel Administration records employee explanations. Finance verifies explanations and owns discretionary dispositions for eligibility exceptions and cancellations affecting paid costs. Review [the audit plan](PLAN.md#audit-revision-process) for stage evidence.
 
 ## Verify the retained run
 
@@ -31,12 +29,12 @@ From the repository root after setup:
 
 ```bash
 PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
-.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage10-replay
-PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage10-replay --replay
-PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261127-stage6-final-replay
+.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage11-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage11-replay --replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261127-stage11-replay
 ```
 
-At Stage 10, the outstanding-accepted-requests report test still fails. The [Stage 10 manual checks](PLAN.md#stage-10) cover Finance replay, cancellation holds and current obligations. Expect five verified sources and a five-snapshot byte-identical replay with 121 claims and 16 open issues. The final command checks the seven historical Stage 6 delivery files.
+Expect five verified retained sources and a byte-identical five-snapshot replay with 121 claims and 16 open issues. The last command verifies seven sealed delivery outputs on retry. The [Stage 11 checks](PLAN.md#stage-11) include the batch-2 partial resolution and the source records for the final figures.
 
 ## Start a fresh run
 
@@ -60,6 +58,6 @@ Inspect `capture-gaps.json` and `sources.json` **before** processing. The comman
 
 `verify_run.py --replay` checks the retained inputs without network access or changed observation times. It fails on missing/corrupt predecessor state, source hash mismatch, dangling issue references, invalid links, or changed replay bytes. `full_delivery.py` accepts a matching retry after interruption and rejects changed sealed output. The tests cover both behaviors. A partial fresh capture remains a documented partial result; it is not processed as a complete run.
 
-The queue is local. Each item identifies its subject, revision, missing fact, owner and next action. `repair_queue.apply_evidence` needs a caller-supplied validator tied to retained source facts before it can close an item; partial evidence can close only the exact item it proves. Later source batches are fixed observations, not replies caused by local queue drafts. Current unresolved work, including C18's late transfer on a cancelled request, remains with the owners in [report.md](artifacts/runs/run-20261127-stage6-final-replay/report.md). For a missing company rule, inaccessible source or unresolved business disposition, give the Travel Administration lead or facilitator the run ID, affected subject/revision, source locator, issue ID and evidence needed to resume.
+The queue is local. Each item identifies its subject, revision, missing fact, owner and next action. `repair_queue.apply_evidence` needs a caller-supplied validator tied to retained source facts before it can close an item; partial evidence can close only the exact item it proves. Later source batches are fixed observations, not replies caused by local queue drafts. Current unresolved work, including C18's late transfer on a cancelled request, remains with the owners in [report.md](artifacts/runs/run-20261127-stage11-replay/report.md). For a missing company rule, inaccessible source or unresolved business disposition, give the Travel Administration lead or facilitator the run ID, affected subject/revision, source locator, issue ID and evidence needed to resume.
 
 The [implementation plan](PLAN.md) records stage decisions, verification and limitations. Entire hooks are configured for coding-session capture; confirm `entire status --json`, the commit's `Entire-Checkpoint` trailer and checkpoint availability when handing off a pushed revision. Entire records are separate from the original human interview export.

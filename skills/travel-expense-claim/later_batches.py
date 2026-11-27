@@ -15,6 +15,7 @@ from receipts import load_receipts
 from updates import read_updates
 from permit import apply_permit_review, permit_reviews
 from event_history import deliveries
+from review_context import record_review_context
 from budget import budget_review
 from workbook import load_registers
 from eligibility import review_line
@@ -503,6 +504,7 @@ def apply_batch(root, run_id, batch_number, write=True):
     snapshot.update(batch_id=f"batch-{batch_number}",
                     predecessor=dict(path=prior_path.name, sha256=hashlib.sha256(prior_bytes).hexdigest()),
                     issues=list(issues.values()))
+    record_review_context(snapshot, sheets)
     snapshot["budget_review"] = budget_review(snapshot, sheets)
     Draft202012Validator(json.loads((root / "snapshot.schema.json").read_text())).validate(snapshot)
     output = run / "batches" / f"batch-{batch_number}.json"
