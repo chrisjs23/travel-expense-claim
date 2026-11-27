@@ -1,0 +1,70 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8FNKYN1NNEFQTZBF83SKQCR",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "PLAN.md",
+    "README.md",
+    "artifacts/runs/run-20261127-stage10-replay/batches/batch-1-intake.json",
+    "artifacts/runs/run-20261127-stage10-replay/batches/batch-1.json",
+    "artifacts/runs/run-20261127-stage10-replay/batches/batch-2.json",
+    "artifacts/runs/run-20261127-stage10-replay/batches/batch-3.json",
+    "artifacts/runs/run-20261127-stage10-replay/batches/batch-4.json",
+    "artifacts/runs/run-20261127-stage10-replay/replay.json",
+    "artifacts/runs/run-20261127-stage10-replay/retained/claim-updates.pdf",
+    "artifacts/runs/run-20261127-stage10-replay/retained/initial-claims.pdf",
+    "artifacts/runs/run-20261127-stage10-replay/retained/policy.json",
+    "artifacts/runs/run-20261127-stage10-replay/retained/receipts.pdf",
+    "artifacts/runs/run-20261127-stage10-replay/retained/registers.xlsx",
+    "artifacts/runs/run-20261127-stage10-replay/sources.json",
+    "skills/travel-expense-claim/batch1.py",
+    "skills/travel-expense-claim/batch2.py",
+    "skills/travel-expense-claim/event_history.py",
+    "skills/travel-expense-claim/later_batches.py",
+    "skills/travel-expense-claim/verify_run.py",
+    "tests/test_early_replay.py",
+    "tests/test_full_delivery.py",
+    "tests/test_later_batches.py",
+    "tests/test_stage10.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 26085,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6248320,
+    "output_tokens": 11295,
+    "api_call_count": 33,
+    "subagent_tokens": {
+      "input_tokens": 83497,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 4699136,
+      "output_tokens": 9208,
+      "api_call_count": 25
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 26,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 26,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
