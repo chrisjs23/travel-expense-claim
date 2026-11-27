@@ -1,0 +1,99 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8FP8W7QAYVKYS0ZW6REKGW4",
+  "session_id": "01a21f09-647b-7c91-9275-f31f9c37e7e1",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-27T23:43:27.06872436Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "PLAN.md",
+    "README.md",
+    "artifacts/runs/run-20261127-stage11-replay/batches/batch-1-intake.json",
+    "artifacts/runs/run-20261127-stage11-replay/batches/batch-1.json",
+    "artifacts/runs/run-20261127-stage11-replay/batches/batch-2.json",
+    "artifacts/runs/run-20261127-stage11-replay/batches/batch-3.json",
+    "artifacts/runs/run-20261127-stage11-replay/batches/batch-4.json",
+    "artifacts/runs/run-20261127-stage11-replay/claims.csv",
+    "artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-1.json",
+    "artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-2.json",
+    "artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-3.json",
+    "artifacts/runs/run-20261127-stage11-replay/repair-queue-batch-4.json",
+    "artifacts/runs/run-20261127-stage11-replay/repair-queue-history.json",
+    "artifacts/runs/run-20261127-stage11-replay/replay.json",
+    "artifacts/runs/run-20261127-stage11-replay/report.md",
+    "artifacts/runs/run-20261127-stage11-replay/retained/claim-updates.pdf",
+    "artifacts/runs/run-20261127-stage11-replay/retained/initial-claims.pdf",
+    "artifacts/runs/run-20261127-stage11-replay/retained/policy.json",
+    "artifacts/runs/run-20261127-stage11-replay/retained/receipts.pdf",
+    "artifacts/runs/run-20261127-stage11-replay/retained/registers.xlsx",
+    "artifacts/runs/run-20261127-stage11-replay/sources.json",
+    "skills/travel-expense-claim/batch1.py",
+    "skills/travel-expense-claim/batch2.py",
+    "skills/travel-expense-claim/full_delivery.py",
+    "skills/travel-expense-claim/handoff_money.py",
+    "skills/travel-expense-claim/later_batches.py",
+    "skills/travel-expense-claim/repair_queue.py",
+    "skills/travel-expense-claim/review_context.py",
+    "tests/test_batch2.py",
+    "tests/test_early_replay.py",
+    "tests/test_full_delivery.py",
+    "tests/test_handoff_money.py",
+    "tests/test_later_batches.py",
+    "tests/test_repair_queue.py"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-astra",
+  "turn_id": "9724f6069bd2",
+  "checkpoint_transcript_start": 813,
+  "transcript_lines_at_start": 813,
+  "compact_transcript_start": 174,
+  "token_usage": {
+    "input_tokens": 30362,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5904768,
+    "output_tokens": 13240,
+    "api_call_count": 26,
+    "subagent_tokens": {
+      "input_tokens": 74208,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 3149440,
+      "output_tokens": 7752,
+      "api_call_count": 15
+    },
+    "subagent_tokens_complete": true
+  },
+  "session_token_usage": {
+    "input_tokens": 347654,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 20640128,
+    "output_tokens": 55240,
+    "api_call_count": 135,
+    "subagent_tokens": {
+      "input_tokens": 386246,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 11537024,
+      "output_tokens": 25867,
+      "api_call_count": 72
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 30,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 30,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 8
+  }
+}
