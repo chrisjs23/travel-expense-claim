@@ -11,7 +11,7 @@ from batch2 import batch_two
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN_ID = "run-20261127-stage4-replay"
+RUN_ID = "run-20261127-stage9-replay"
 RUN = ROOT / "artifacts/runs" / RUN_ID
 
 
@@ -35,7 +35,7 @@ def test_reconciliation_closure_and_exceptions():
     claims = {item["claim_id"]: item for item in snapshot["claims"]}
     requests = {item["request_id"]: item for item in snapshot["requests"]}
     issues = {item["record_id"]: item for item in snapshot["issues"]}
-    assert sum(item["status"] == "closed-reimbursed" for item in claims.values()) == 93
+    assert sum(item["status"] == "closed-reimbursed" for item in claims.values()) == 95
     for claim_id, amount in (("C01", 10000), ("C02", 54000)):
         claim = claims[claim_id]
         assert (claim["allowed_cents"], claim["paid_cents"], claim["balance_cents"]) == (amount, amount, 0)
@@ -53,10 +53,10 @@ def test_reconciliation_closure_and_exceptions():
     assert requests["REQ-C18"]["status"] == "cancel-pending"
     for claim_id in ("C110", "C111"):
         assert claims[claim_id]["paid_cents"] == 2500
-        assert claims[claim_id]["allowed_cents"] is None
-        assert claims[claim_id]["balance_cents"] is None
-        assert claims[claim_id]["status"] == "held"
-        assert issues[f"finance-{claim_id}-unknown-entitlement"]["owner"] == "Finance"
+        assert claims[claim_id]["allowed_cents"] == 2500
+        assert claims[claim_id]["balance_cents"] == 0
+        assert claims[claim_id]["status"] == "closed-reimbursed"
+        assert f"finance-{claim_id}-unknown-entitlement" not in issues
 
 
 def test_cancellation_confirmation_keeps_financial_effect_separate():

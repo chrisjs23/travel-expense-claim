@@ -105,3 +105,30 @@ def test_handoff_reports_outstanding_accepted_requests(replay_root, final_state)
     run = replay_root / "artifacts/runs" / RUN_ID
     report = deliver(run, write=False)[run / "report.md"].decode()
     assert "Outstanding accepted requests: EUR 0.00" in report
+
+
+def test_filing_findings_and_scoped_exception(replay_root, final_state):
+    path = replay_root / "artifacts/runs" / RUN_ID / "batches/batch-1.json"
+    first = json.loads(path.read_text())
+    for cid in ("C12", "C112"):
+        assert "Late filing" in claim(first, cid)["lines"][0]["reason"]
+    revised = claim(final_state, "C12")
+    assert revised["allowed_cents"] == revised["paid_cents"] == 7000
+    assert revised["lines"][0]["filing_findings"] == claim(first, "C12")["lines"][0]["findings"]
+    assert revised["lines"][0]["first_submitted_date"] == "2026-09-02"
+    assert "before employee payment" in claim(final_state, "C113")["lines"][0]["reason"]
+
+
+def test_permission_and_clean_zero_entitlement(final_state):
+    for trip, expected in (("T02", None), ("T10", "late_permit"), ("T25", "permit_unapproved")):
+        assert final_state["permit_reviews"][trip]["finding"] == expected
+    for cid in ("C10", "C25"):
+        assert claim(final_state, cid)["status"] == "held"
+        assert "Permit approval" in claim(final_state, cid)["reason"]
+    for cid in ("C15", "C118"):
+        row = claim(final_state, cid)
+        assert (row["status"], row["paid_cents"], row["next_owner"]) == ("closed-no-payment", 0, None)
+    group, = final_state["budget_review"]
+    assert (group["allocation_cents"], group["net_settled_cents"],
+            group["remaining_commitments_cents"], group["available_cents"]) == (
+        2000000, 1403415, 300000, 296585)

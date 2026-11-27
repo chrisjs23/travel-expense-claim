@@ -5,14 +5,17 @@ import hashlib
 import json
 import re
 from decimal import Decimal
-from decimal import ROUND_HALF_UP
 from pathlib import Path
+from datetime import date
 
 from jsonschema import Draft202012Validator
 
+from permit import apply_permit_review, permit_reviews
+from budget import budget_review
 from workbook import load_registers
 from receipts import load_receipts
 from pypdf import PdfReader
+from eligibility import review_line
 
 
 def cents(value):
@@ -56,69 +59,20 @@ def batch_one(root, run_id, write=True):
         claim = claims[claim_id]
         trip = trips.get(claim["trip_id"])
         person = people.get(trip["Employee ID"]) if trip else None
-        expected_ledger = {
-            budget["Ledger reference"] for budget in sheets["Budget"]
-            if person and budget["Department"] == person["Department"]
-            and budget["Project"] == person["Project"]
-            and str(budget["Budget period"]) == str(person["Budget period"])
-        }
         original_lines = re.findall(
             r"^\d+\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s+([A-Z]{3})$",
             text, re.MULTILINE)
-        for line, (cost_id, receipt_id, _submitted, claimed, currency) in zip(claim["lines"], original_lines):
+        for line, (cost_id, receipt_id, submitted, claimed, currency) in zip(claim["lines"], original_lines):
             receipt = receipts.get(cost_id)
             payment = merchant.get(cost_id)
-            if not (trip and person and receipt and payment):
-                line["reason"] = "Trip, directory, receipt or settled merchant proof missing"
-                continue
-            line["source_ids"] = ["initial-claims", "receipts", "registers"]
-            matches = (receipt["receipt_id"] == receipt_id
-                       and receipt["employee"] == trip["Employee ID"]
-                       and receipt["trip"] == claim["trip_id"]
-                       and receipt["currency"] == currency
-                       and Decimal(receipt["gross_amount"]) == Decimal(claimed)
-                       and payment["Employee ID"] == trip["Employee ID"]
-                       and payment["Trip reference"] == claim["trip_id"]
-                       and payment["Currency"] == currency
-                       and Decimal(str(payment["Gross amount"])) == Decimal(claimed)
-                       and payment["Receipt reference"] == receipt_id
-                       and payment["Payment status"] == "settled")
-            if not matches:
-                line["reason"] = "Claim, receipt and settled merchant proof do not match"
-                continue
-            category = receipt["category"]
-            if category == "personal":
-                line.update(status="excluded", allowed_cents=0, reason="Personal purchase")
-                continue
-            if category not in ("transport", "conference", "lodging", "meals"):
-                line["reason"] = f"Unknown category {category}; Finance disposition needed"
-                continue
-            allowed_original = Decimal(claimed)
-            if category in ("lodging", "meals"):
-                caps = [cap for cap in sheets["Caps"]
-                        if cap["Destination"] == trip["Destination"]
-                        and cap["Category"] == category and cap["Currency"] == currency
-                        and cap["Effective from"].date() <= payment["Paid date"].date()
-                        <= cap["Effective to"].date()]
-                try:
-                    units = int(receipt["documented_units"])
-                except (ValueError, TypeError):
-                    units = 0
-                if len(caps) != 1 or units <= 0:
-                    line["reason"] = "Applicable cap or positive documented units missing"
-                    continue
-                allowed_original = min(allowed_original,
-                                       Decimal(str(caps[0]["Amount per unit"])) * units)
-            rates = [rate for rate in sheets["FX"]
-                     if rate["Currency"] == currency
-                     and rate["Rate date"].date() == payment["Paid date"].date()]
-            if len(rates) != 1:
-                line["reason"] = "Exact Finance FX rate for employee payment date missing"
-                continue
-            allowed = int((allowed_original * Decimal(str(rates[0]["EUR per currency unit"]))
-                           * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-            line.update(status="supported", allowed_cents=allowed,
-                        reason="Receipt and settled merchant proof match; policy amount calculated")
+            source_ids = ["initial-claims"]
+            if receipt:
+                source_ids.append("receipts")
+            if payment:
+                source_ids.append("registers")
+            facts = dict(cost_id=cost_id, receipt_id=receipt_id, original_amount=Decimal(claimed),
+                         currency=currency, first_submitted_date=date.fromisoformat(submitted))
+            line.update(review_line(facts, trip, person, receipt, payment, sheets, source_ids))
         if all(line["allowed_cents"] is not None for line in claim["lines"]):
             claim["allowed_cents"] = sum(line["allowed_cents"] for line in claim["lines"])
             claim["balance_cents"] = claim["allowed_cents"]
@@ -136,6 +90,12 @@ def batch_one(root, run_id, write=True):
             continue
         trip = trips.get(claim["trip_id"])
         person = people.get(trip["Employee ID"]) if trip else None
+        expected_ledger = {
+            budget["Ledger reference"] for budget in sheets["Budget"]
+            if person and budget["Department"] == person["Department"]
+            and budget["Project"] == person["Project"]
+            and str(budget["Budget period"]) == str(person["Budget period"])
+        }
         role = row["Review roles"]
         role_columns = {"administration": "Administration reviewer",
                         "budget_owner": "Budget owner", "supervisor": "Supervisor",
@@ -168,23 +128,10 @@ def batch_one(root, run_id, write=True):
     requests = []
     admitted = []
     claim_decisions = {}
-    permit_approvals = {}
+    reviews = permit_reviews(sheets, 1, source)
     for row in sheets["Review ledger"]:
         if row["Arrival batch"] == 1 and row["Subject type"] == "claim":
             claim_decisions[row["Decision reference"]] = row
-        if row["Arrival batch"] == 1 and row["Subject type"] == "permit":
-            trip = next((trip for trip in trips.values()
-                         if trip["Permit reference"] == row["Subject reference"]), None)
-            person = people.get(trip["Employee ID"]) if trip else None
-            role_columns = {"administration": "Administration reviewer",
-                            "budget_owner": "Budget owner", "supervisor": "Supervisor",
-                            "director": "Director"}
-            roles = str(row["Review roles"]).splitlines()
-            if (trip and person and row["Outcome"] == "approve"
-                    and int(row["Revision"]) == int(trip["Permit revision"])
-                    and all(role in role_columns and row["Reviewer"] == person[role_columns[role]]
-                            for role in roles)):
-                permit_approvals.setdefault(row["Subject reference"], set()).update(roles)
     for row in sheets["Finance activity"]:
         if row["Arrival batch"] != 1:
             continue
@@ -222,6 +169,10 @@ def batch_one(root, run_id, write=True):
             claim.update(status="held", next_owner="Travel Administration",
                          reason="Line evidence or monetary basis unresolved")
             continue
+        if claim["allowed_cents"] == 0 and claim["claim_id"] not in request_by_claim:
+            claim.update(status="closed-no-payment", next_owner=None,
+                         reason="Zero entitlement after line review; no reimbursement due")
+            continue
         approved_roles = set()
         for decision_id in claim["decision_ids"]:
             row = claim_decisions[decision_id]
@@ -234,15 +185,6 @@ def batch_one(root, run_id, write=True):
             claim.update(status="held", next_owner="Travel Administration",
                          reason="Required current claim approval missing")
             continue
-        trip = trips[claim["trip_id"]]
-        if trip["International"]:
-            permit_roles = {"administration", "budget_owner", "supervisor"}
-            if Decimal(str(trip["Estimate (EUR)"])) > 1000:
-                permit_roles.add("director")
-            if not permit_roles <= permit_approvals.get(trip["Permit reference"], set()):
-                claim.update(status="held", next_owner="Travel Administration",
-                             reason="Required current permit approval missing")
-                continue
         request = request_by_claim.get(claim["claim_id"])
         if request and request["amount_cents"] != claim["allowed_cents"]:
             claim.update(status="held", next_owner="Finance",
@@ -253,6 +195,9 @@ def batch_one(root, run_id, write=True):
         claim.update(status="ready", next_owner="Finance" if request else "Travel Administration",
                      reason="Supported amount and observed claim approvals align; "
                             + ("Finance accepted request" if request else "payment request not accepted"))
+
+    for claim in claims.values():
+        apply_permit_review(claim, reviews)
 
     cancellations = []
     for row in sheets["Travel cancellations"]:
@@ -303,12 +248,13 @@ def batch_one(root, run_id, write=True):
                   claim["next_owner"] or "Travel Administration",
                   "Supply or validate the missing evidence, authority or Finance status")
     snapshot = dict(intake)
-    snapshot.update(batch_id="batch-1",
+    snapshot.update(batch_id="batch-1", permit_reviews=reviews,
                     predecessor=dict(path="batch-1-intake.json",
                                      sha256=hashlib.sha256(intake_bytes).hexdigest()),
                     claims=list(claims.values()), requests=requests,
                     travel_cancellations=cancellations,
                     admitted_event_ids=admitted, issues=issues)
+    snapshot["budget_review"] = budget_review(snapshot, sheets)
     Draft202012Validator(json.loads((root / "snapshot.schema.json").read_text())).validate(snapshot)
     output = run / "batches/batch-1.json"
     if write:

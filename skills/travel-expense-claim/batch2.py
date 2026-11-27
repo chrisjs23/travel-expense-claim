@@ -9,6 +9,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from batch1 import cents
+from budget import budget_review
 from workbook import load_registers
 
 
@@ -196,6 +197,7 @@ def batch_two(root, run_id, write=True):
 
     snapshot.update(batch_id="batch-2", predecessor=dict(path="batch-1.json",
                     sha256=hashlib.sha256(prior_bytes).hexdigest()), issues=list(issues.values()))
+    snapshot["budget_review"] = budget_review(snapshot, sheets)
     Draft202012Validator(json.loads((root / "snapshot.schema.json").read_text())).validate(snapshot)
     output = run / "batches/batch-2.json"
     if write:

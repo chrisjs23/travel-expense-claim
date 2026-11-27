@@ -22,7 +22,7 @@ def test_full_source_and_snapshot_inventory_with_byte_identical_replay():
     counts = verify_run(ROOT, RUN_ID)
     assert counts == dict(snapshots=5, claims=121, costs=203, receipts=203,
                           finance_events=219, cancellation_events=8, issues=22)
-    assert replay_run(ROOT, RUN_ID)
+    assert replay_run(ROOT, "run-20261127-stage9-replay")
     final = json.loads((RUN / "batches/batch-4.json").read_text())
     issues = {x["record_id"] for x in final["issues"]}
     assert all(set(x["issue_record_ids"]) <= issues for x in final["travel_cancellations"])

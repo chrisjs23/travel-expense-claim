@@ -1,6 +1,6 @@
 # Travel expense claim implementation plan
 
-**Stages 1–7 complete. Audit revisions underway. Stage 8 is ready for manual verification.**
+**Stages 1–7 complete. Audit revisions underway. Stage 8 was manually verified and committed. Stage 9 was manually verified.**
 
 ## Project overview and objectives
 
@@ -172,3 +172,27 @@ The first two commands should show the recorded hash, a later export timestamp a
 3. In the retained [claims CSV](artifacts/runs/run-20261127-stage6-final-replay/claims.csv), sum the positive balances for C10, C21, C25, C26 and C119. They total 137,001 cents. Cross-check the five IDs against the [final request list](artifacts/runs/run-20261127-stage6-final-replay/batches/batch-4.json). None has an accepted request. Compare with the [report](artifacts/runs/run-20261127-stage6-final-replay/report.md), which gives EUR 1,370.01 in positive balances and omits the zero outstanding on accepted requests.
 
 Chris manually verified the Stage 8 tests and compared the listed records with the expected findings before Stage 9.
+
+### Stage 9
+
+Implemented after Chris manually verified Stage 8, committed as `f1ad11b` with Entire checkpoint `01M8FKDX0X1DM3PG5VJWXVZE1C`. The lower-cost implementers contributed the shared monetary and timing rules and the budget calculation and tests. The primary agent reviewed and integrated those changes, unified initial and revised line review, implemented permit validation and clean zero-entitlement closure, and verified a new linked offline replay.
+
+The [Stage 9 replay](artifacts/runs/run-20261127-stage9-replay/replay.json) preserves the five source files and their observation times. Its five snapshots include the intake and four supplied batches. C110 and C111 close reimbursed at 2,500 cents each. C112 is late and C113 was submitted before employee payment. C12’s later Finance exception covers its late filing and retains the original finding. The snapshots record permit decisions and findings per international trip, and allocation, net spend, remaining commitments and availability per budget group. The budget summary at each batch close accounts for the Finance events admitted by that batch. Human budget approvals remain bound to review packets. C15 and C118 close with a zero-entitlement reason.
+
+Manual verification from the repository root uses the [README setup](README.md#setup).
+
+```bash
+.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage9-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage9-replay --replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests/test_budget.py tests/test_batch2.py tests/test_audit_regressions.py -k 'not conflicting_settlement and not exact_refund and not handoff_reports'
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests --tb=line
+```
+
+Expect five verified source files and a byte-identical replay with 121 claims, 203 costs, 219 Finance events, eight cancellation events and 16 issues. The focused checks pass. The full suite reports 53 passes and three outstanding Stage 8 regressions. Stage 10 addresses the conflicting settlement and repeated refund. Stage 11 addresses the handoff total.
+
+1. Open the [first reviewed batch](artifacts/runs/run-20261127-stage9-replay/batches/batch-1.json) and [final batch](artifacts/runs/run-20261127-stage9-replay/batches/batch-4.json). Compare C110/C111 with the Stage 8 workbook rows above. Each goes from ready at EUR 25 to closed with EUR 25 paid and zero balance. C01 and C02 still close at EUR 100 and EUR 540. Check C05/C06 either side of the strict director threshold.
+2. In the binders and Trips tab, compare C12’s and C112’s September 2 filing date to the September 1 deadline. C12 revision 2 has a cost-specific Finance exception in Claim Updates. C113 was filed September 1 and paid September 2. C15 and C118 contain only excluded personal costs, with no request or transfer. Verify their final status is `closed-no-payment`.
+3. Compare the Trips and Review ledger tabs to `permit_reviews`. P02 has timely approvals. P10 approvals on September 2 follow the September 1 commitment. P25 lacks permit approval. The final C10 and C25 hold reasons identify the distinct permit findings.
+4. Reconcile `budget_review` to Budget and Finance activity. EUR 20,000 allocation less batch-1 net spend of EUR 2,000 and outstanding commitments of EUR 14,834.15 leaves EUR 3,165.85 available. By batch 4 net spend is EUR 14,034.15, including the older ledger expenditure and admitted net payments. EUR 3,000 remains committed, leaving EUR 2,965.85. C18’s late transfer remains recorded and unresolved.
+
+Chris manually verified Stage 9, including 11 passing focused tests, three deselections, byte-identical replay with 121 claims and 16 open issues, and the source comparisons above.

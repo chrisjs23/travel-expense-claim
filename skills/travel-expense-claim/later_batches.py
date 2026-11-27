@@ -1,12 +1,11 @@
 """Apply retained claim revisions, human decisions and Finance/cancellation batches 3–4."""
 
 import argparse
-import calendar
 import hashlib
 import json
 from copy import deepcopy
 from datetime import date
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -14,7 +13,10 @@ from jsonschema import Draft202012Validator
 from batch1 import cents
 from receipts import load_receipts
 from updates import read_updates
+from permit import apply_permit_review, permit_reviews
+from budget import budget_review
 from workbook import load_registers
+from eligibility import review_line
 
 
 ROLES = {"administration": "Administration reviewer", "budget_owner": "Budget owner",
@@ -23,13 +25,6 @@ ROLES = {"administration": "Administration reviewer", "budget_owner": "Budget ow
 
 def _iso(value):
     return value.isoformat() + "Z"
-
-
-def _deadline(day):
-    month = day.month + 2
-    year = day.year + (month - 1) // 12
-    month = (month - 1) % 12 + 1
-    return date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
 
 
 def _read_bound(run, source, source_id):
@@ -47,7 +42,9 @@ def _same_event(a, b):
 def _line(update, line, trip, person, sheets, receipts, claims):
     cost_id = line["cost_id"]
     finding = dict(cost_id=cost_id, source_ids=["claim-updates", "receipts", "registers"],
-                   status="unresolved", allowed_cents=None, reason="Evidence or policy amount unresolved")
+                   status="unresolved", allowed_cents=None,
+                   first_submitted_date=line["first_submitted_date"].isoformat(),
+                   reason="Evidence or policy amount unresolved")
     related = update["related_earlier_claims"]
     for claim_id in related:
         earlier = claims.get(claim_id)
@@ -60,59 +57,8 @@ def _line(update, line, trip, person, sheets, receipts, claims):
                 return finding
     receipt = receipts.get(cost_id)
     payment = next((x for x in sheets["Merchant payments"] if x["Expense reference"] == cost_id), None)
-    if not (receipt and payment and receipt["receipt_id"] == line["receipt_id"]
-            and receipt["employee"] == person["Employee ID"]
-            and receipt["trip"] == trip["Trip reference"]
-            and receipt["currency"] == line["currency"]
-            and Decimal(receipt["gross_amount"]) == line["original_amount"]
-            and payment["Employee ID"] == person["Employee ID"]
-            and payment["Trip reference"] == trip["Trip reference"]
-            and payment["Receipt reference"] == line["receipt_id"]
-            and payment["Currency"] == line["currency"]
-            and Decimal(str(payment["Gross amount"])) == line["original_amount"]
-            and payment["Payment status"] == "settled"):
-        finding["reason"] = "Claim, receipt and settled merchant proof do not match"
-        return finding
-    if payment["Paid date"].date() > line["first_submitted_date"]:
-        finding["reason"] = "Cost was submitted before employee payment"
-        return finding
-    exception = update["finance_exception"]
-    covered = str(exception["covered_issues"] or "").lower() if exception else ""
-    if line["first_submitted_date"] > _deadline(trip["End date"].date()) and "late filing" not in covered:
-        finding["reason"] = "Late filing requires version-bound Finance exception"
-        return finding
-    category = receipt["category"]
-    if category == "personal":
-        finding.update(status="excluded", allowed_cents=0, reason="Personal purchase")
-        return finding
-    if category not in ("transport", "conference", "lodging", "meals"):
-        finding["reason"] = f"Unknown category {category}"
-        return finding
-    amount = line["original_amount"]
-    if category in ("lodging", "meals"):
-        caps = [x for x in sheets["Caps"] if x["Destination"] == trip["Destination"]
-                and x["Category"] == category and x["Currency"] == line["currency"]
-                and x["Effective from"].date() <= payment["Paid date"].date() <= x["Effective to"].date()]
-        try:
-            units = int(receipt["documented_units"])
-        except (ValueError, TypeError):
-            units = 0
-        if len(caps) != 1 or units <= 0:
-            finding["reason"] = "Applicable cap or documented units missing"
-            return finding
-        amount = min(amount, Decimal(str(caps[0]["Amount per unit"])) * units)
-    if exception and exception["cost_id"] == cost_id:
-        amount = exception["allowed_original_amount"]
-    rates = [x for x in sheets["FX"] if x["Currency"] == line["currency"]
-             and x["Rate date"].date() == payment["Paid date"].date()]
-    if len(rates) != 1:
-        finding["reason"] = "Exact Finance FX rate missing"
-        return finding
-    allowed = int((amount * Decimal(str(rates[0]["EUR per currency unit"])) * 100)
-                  .quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-    finding.update(status="supported", allowed_cents=allowed,
-                   reason="Matched paid proof and policy amount" + ("; Finance exception applied" if exception and exception["cost_id"] == cost_id else ""))
-    return finding
+    return review_line(line, trip, person, receipt, payment, sheets, finding["source_ids"],
+                       update["finance_exception"])
 
 
 def apply_batch(root, run_id, batch_number, write=True):
@@ -161,6 +107,12 @@ def apply_batch(root, run_id, batch_number, write=True):
             issue(f"update-{claim_id}-r{update['revision']}", "Finance exception identity invalid",
                   "Finance", "Verify officer, claim/revision, cost and allowed amount")
             continue
+        if old:
+            prior_dates = {x["cost_id"]: x["first_submitted_date"] for x in old["lines"]
+                           if "first_submitted_date" in x}
+            for line in update["lines"]:
+                if line["cost_id"] in prior_dates:
+                    line["first_submitted_date"] = date.fromisoformat(prior_dates[line["cost_id"]])
         lines = [_line(update, line, trip, person, sheets, receipts, claims) for line in update["lines"]]
         allowed = sum(x["allowed_cents"] for x in lines) if all(x["allowed_cents"] is not None for x in lines) else None
         for key in list(issues):
@@ -402,6 +354,9 @@ def apply_batch(root, run_id, batch_number, write=True):
             continue
         snapshot["admitted_event_ids"].append(event_id)
 
+    reviews = permit_reviews(sheets, batch_number, source)
+    snapshot["permit_reviews"] = reviews
+
     # Rebuild readiness from current facts after all source facts in the batch.
     finance_rows = {row["Activity reference"]: row for row in sheets["Finance activity"]
                     if row["Arrival batch"] <= batch_number}
@@ -457,6 +412,11 @@ def apply_batch(root, run_id, batch_number, write=True):
         elif not cancellation_context_valid or not cancellation_packets_valid:
             claim.update(status="held", next_owner="Finance" if cancelled_trip else "Travel Administration",
                          reason="Current cancellation cost disposition or cancellation-aware review missing")
+        elif (claim["allowed_cents"] == 0 and not claim["paid_cents"] and not request_list
+              and not unresolved_cancellation and not any(current_decisions[d]["Outcome"] == "return"
+                                                         for d in claim["decision_ids"])):
+            claim.update(status="closed-no-payment", next_owner=None,
+                         reason="Zero entitlement after line review; no reimbursement due")
         elif not approval_valid:
             claim.update(status="held", next_owner="Travel Administration",
                          reason="Required current claim approvals missing")
@@ -494,6 +454,7 @@ def apply_batch(root, run_id, batch_number, write=True):
         else:
             claim.update(status="ready", next_owner="Travel Administration",
                          reason="Current reviews support payment request preparation")
+        apply_permit_review(claim, reviews)
         if claim["status"] == "held":
             issue(f"claim-{claim_id}-r{claim['revision']}", claim["reason"],
                   claim["next_owner"] or "Travel Administration",
@@ -503,6 +464,7 @@ def apply_batch(root, run_id, batch_number, write=True):
     snapshot.update(batch_id=f"batch-{batch_number}",
                     predecessor=dict(path=prior_path.name, sha256=hashlib.sha256(prior_bytes).hexdigest()),
                     issues=list(issues.values()))
+    snapshot["budget_review"] = budget_review(snapshot, sheets)
     Draft202012Validator(json.loads((root / "snapshot.schema.json").read_text())).validate(snapshot)
     output = run / "batches" / f"batch-{batch_number}.json"
     if write:
