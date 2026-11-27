@@ -129,6 +129,8 @@ Chris manually verified the Stage 6 tests and compared the outputs with their ci
 
 ### Stage 7
 
-In progress after Stage 6 verification. Record Skill packaging, handoff, submitted revision, and session-capture verification here.
+In progress after Chris verified Stage 6; Stage 6 was committed as `9fd67ac`. `skills/travel-expense-claim/SKILL.md` and `README.md` now document the human authority boundaries, five-source fresh capture, exact batch commands, retained replay, setup, success/partial/failure behavior, repair queue, verification and support. The original task/template/schema/Entire/Work Sim links and the human-only interview rule remain in the README. The original interview export is tracked. `.gitignore` excludes local venvs, Python caches and Windows download metadata. The Skill passed `quick_validate.py` and all local Markdown links resolve.
+
+The documented commands were exercised from a clean local Git clone at commit `c82ed87`: Python 3.10 virtual environment creation, installation from `requirements-stage2.txt`, 45 passing tests, five verified retained sources, five-snapshot byte-identical offline replay, and idempotent verification of seven outputs. The initial dependency install failed under network sandboxing; the same command succeeded with network permission. No fresh native capture was claimed during this clean-checkout replay. `c82ed87` has actual Entire checkpoint `01M8FENKJ0Q1G6HFX7CECCCCQC`, visible through `entire checkpoint explain`. Final push and remote checkpoint/file confirmation remain before marking this stage complete.
 
 For every stage, record the run, batch, check or commit reference. If blocked, record the affected scope, owner and next evidence needed.
