@@ -1,0 +1,1 @@
+Tests for this stage have been manually verfified. 11 tests show as passed and 3 as deselected. byte-identical replay shows 121 claims and 16 open issues, as expected. The remaining manual file checks have been verified. Commit the changes for this stage and proceed to the next.
