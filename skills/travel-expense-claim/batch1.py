@@ -56,6 +56,12 @@ def batch_one(root, run_id, write=True):
         claim = claims[claim_id]
         trip = trips.get(claim["trip_id"])
         person = people.get(trip["Employee ID"]) if trip else None
+        expected_ledger = {
+            budget["Ledger reference"] for budget in sheets["Budget"]
+            if person and budget["Department"] == person["Department"]
+            and budget["Project"] == person["Project"]
+            and str(budget["Budget period"]) == str(person["Budget period"])
+        }
         original_lines = re.findall(
             r"^\d+\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s+([A-Z]{3})$",
             text, re.MULTILINE)
@@ -144,7 +150,9 @@ def batch_one(root, run_id, write=True):
                  and packet["Employee ID"] == trip["Employee ID"]
                  and packet["Policy revision"] == source["source_version"]
                  and set(str(packet["Expense references"] or "").splitlines())
-                 == {line["cost_id"] for line in claim["lines"]})
+                 == {line["cost_id"] for line in claim["lines"]}
+                 and set(str(packet["Budget record references"] or "").splitlines())
+                 == expected_ledger)
         if not valid:
             issue(row["Decision reference"], "Decision actor, revision or packet mismatch",
                   "Travel Administration", "Verify current review authority and facts")
