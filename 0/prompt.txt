@@ -1,0 +1,21 @@
+perform a quick verification of entire logging
+
+---
+
+Perform a read-only audit of the current repository. Identify any weaknesses in the current implementation against the requirements and any weaknesses in the interview. Identify any missing information or ambiguities that still remain. Note any other issues that may still exist.
+
+---
+
+Present an implementation plan to address the issues flagged with this audit.
+
+---
+
+I have uploaded an updated interview transcript that can hopefully clear up some remaining issues.
+
+---
+
+Proceed with implementing these changes. For each major change, provide the instructions to manually verify the results before proceeding. Maintain the cost-aware delegation policy, deferring to lower cost subagents when justified but maintaining final approval over their work. Update PLAN.md to include the process of these revisions and include those details in a dedicated section. Progress tracking should maintain the same formatting and include the changes from fixes appended after the information on progress tracking for stage 7.
+
+---
+
+Tests for this tsgae have been manually verified. I manually reviewed the listed files for the information you said to check as well. Commit the changes for this stage and proceed to the next stage
