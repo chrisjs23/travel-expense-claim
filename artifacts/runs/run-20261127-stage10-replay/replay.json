@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261127-stage9-replay",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "a7f2047e66b6e4f123f2d3dc29c2e2b3eab3607aad36d4019cf6b731e704a3f1",
+  "reason": "Stage 10 immutable Finance deliveries, obligation-linked costs and revision-bound reconciliation"
+}

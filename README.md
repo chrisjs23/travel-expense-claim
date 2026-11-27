@@ -21,7 +21,7 @@ The pinned dependencies are `pypdf`, `openpyxl`, `jsonschema` and `pytest`. Proc
 
 The [audit revision plan](PLAN.md#audit-revision-process) tracks corrections to the results below. The Stage 6 figures describe the sealed historical replay. Stage 8 provides regression tests for the discrepancies found in that replay.
 
-[`run-20261127-stage6-final-replay`](artifacts/runs/run-20261127-stage6-final-replay/report.md) is the last full historical delivery. The [Stage 9 snapshot](artifacts/runs/run-20261127-stage9-replay/batches/batch-4.json) contains the audited eligibility and budget corrections. Its `sources.json` binds all five retained source bytes; `replay.json` links the earlier sealed runs and explains the corrected snapshot chain. `batches/batch-1-intake.json` has a null predecessor; batches 1–4 each bind the preceding snapshot. [claims.csv](artifacts/runs/run-20261127-stage6-final-replay/claims.csv), [report.md](artifacts/runs/run-20261127-stage6-final-replay/report.md), and [repair-queue-history.json](artifacts/runs/run-20261127-stage6-final-replay/repair-queue-history.json) are derived from the same final state. Per-batch queue views are named `repair-queue-batch-1.json` through `repair-queue-batch-4.json`.
+[`run-20261127-stage6-final-replay`](artifacts/runs/run-20261127-stage6-final-replay/report.md) is the last full historical delivery. The [Stage 10 snapshot](artifacts/runs/run-20261127-stage10-replay/batches/batch-4.json) includes the eligibility and budget corrections, obligation-linked prior costs and revision-bound Finance resolutions. Its `sources.json` binds all five retained source bytes; `replay.json` links the earlier sealed runs and explains the corrected snapshot chain. `batches/batch-1-intake.json` has a null predecessor; batches 1–4 each bind the preceding snapshot. [claims.csv](artifacts/runs/run-20261127-stage6-final-replay/claims.csv), [report.md](artifacts/runs/run-20261127-stage6-final-replay/report.md), and [repair-queue-history.json](artifacts/runs/run-20261127-stage6-final-replay/repair-queue-history.json) are derived from the same final state. Per-batch queue views are named `repair-queue-batch-1.json` through `repair-queue-batch-4.json`.
 
 The final snapshot contains 121 claims: 101 closed reimbursed, 18 held, one withdrawn and one rejected. The report lists 22 owned issues and 23 current queue items. Amounts are integer EUR cents in snapshots and CSV; an unknown amount is JSON null or a blank CSV field, while known zero is `0`. The workbook export has no native revision header; its exact bytes are hash-bound and the gap is recorded.
 
@@ -31,12 +31,12 @@ From the repository root after setup:
 
 ```bash
 PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
-.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage9-replay
-PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage9-replay --replay
+.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage10-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage10-replay --replay
 PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261127-stage6-final-replay
 ```
 
-At Stage 9, pytest reports 53 passes and three known failures in Finance replay and handoff reporting. The [Stage 9 manual checks](PLAN.md#stage-9) cover the corrected eligibility, permits, budget and closure outcomes. Expect five verified sources and a five-snapshot byte-identical replay with 121 claims and 16 open issues. The final command checks the seven historical Stage 6 delivery files.
+At Stage 10, the outstanding-accepted-requests report test still fails. The [Stage 10 manual checks](PLAN.md#stage-10) cover Finance replay, cancellation holds and current obligations. Expect five verified sources and a five-snapshot byte-identical replay with 121 claims and 16 open issues. The final command checks the seven historical Stage 6 delivery files.
 
 ## Start a fresh run
 

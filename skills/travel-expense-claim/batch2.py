@@ -9,6 +9,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from batch1 import cents
+from event_history import deliveries
 from budget import budget_review
 from workbook import load_registers
 
@@ -38,15 +39,20 @@ def batch_two(root, run_id, write=True):
     seen_cancellation = {event for item in cancellations.values()
                          for event in item["admitted_cancellation_event_ids"]}
 
-    def issue(record_id, reason, owner, needed):
-        issues[record_id] = dict(record_id=record_id, reason=reason, owner=owner,
-                                 resolution_needed=needed)
+    def issue(record_id, reason, owner, needed, **links):
+        item = dict(record_id=record_id, reason=reason, owner=owner,
+                    resolution_needed=needed)
+        item.update(links)
+        issues[record_id] = item
 
     # The workbook contains future arrivals; only batch 2 is visible here.
-    for row in sheets["Finance activity"]:
-        if row["Arrival batch"] != 2:
-            continue
+    for row, conflict in deliveries(sheets["Finance activity"], "Activity reference", 2):
         event_id = row["Activity reference"]
+        if conflict:
+            issue(event_id, "Conflicting Finance event payload", "Finance",
+                  "Resolve the immutable event conflict", claim_id=conflict["Claim reference"],
+                  request_id=conflict["Request reference"])
+            continue
         request = requests.get(row["Request reference"])
         claim = claims.get(row["Claim reference"])
         trip = trips.get(claim["trip_id"]) if claim else None
@@ -62,20 +68,24 @@ def batch_two(root, run_id, write=True):
                  and event_type in ("settled", "failed", "cancellation_requested"))
         if not valid:
             issue(event_id, "Finance event cannot be admitted", "Finance",
-                  "Verify event identity, request, claim, payee, currency, officer and time")
+                  "Verify event identity, request, claim, payee, currency, officer and time",
+                  **({"claim_id": claim["claim_id"], "request_id": row["Request reference"]}
+                     if claim else {"request_id": row["Request reference"]}))
             continue
         if event_type == "settled":
             try:
                 amount = cents(row["Amount (EUR)"])
             except (ValueError, TypeError):
                 issue(event_id, "Settlement amount invalid", "Finance",
-                      "Provide a positive integer EUR cents transfer amount")
+                      "Provide a positive integer EUR cents transfer amount",
+                      claim_id=claim["claim_id"], request_id=request["request_id"])
                 continue
             claim["paid_cents"] += amount
             request["status"] = "settled"
         elif row["Amount (EUR)"] is not None:
             issue(event_id, "Nonpayment event has an amount", "Finance",
-                  "Confirm the event type and actual transfer")
+                  "Confirm the event type and actual transfer",
+                  claim_id=claim["claim_id"], request_id=request["request_id"])
             continue
         elif event_type == "failed":
             request["status"] = "held"
@@ -92,10 +102,12 @@ def batch_two(root, run_id, write=True):
         seen_finance.add(event_id)
         snapshot["admitted_event_ids"].append(event_id)
 
-    for row in sheets["Travel cancellations"]:
-        if row["Arrival batch"] != 2:
-            continue
+    for row, conflict in deliveries(sheets["Travel cancellations"], "Cancellation activity reference", 2):
         event_id = row["Cancellation activity reference"]
+        if conflict:
+            issue(event_id, "Conflicting cancellation event payload", "Travel Administration",
+                  "Resolve the immutable cancellation event conflict", cancellation_id=conflict["Cancellation reference"])
+            continue
         cancellation_id = row["Cancellation reference"]
         trip = trips.get(row["Trip reference"])
         person = people.get(trip["Employee ID"]) if trip else None
@@ -108,7 +120,8 @@ def batch_two(root, run_id, write=True):
         if row["Action"] == "requested":
             if not matching or prior is not None or row["Acting employee or supervisor"] != person["Employee ID"]:
                 issue(event_id, "Cancellation initiation invalid", "Travel Administration",
-                      "Verify employee, subject and current trip/permit revision")
+                      "Verify employee, subject and current trip/permit revision",
+                      cancellation_id=cancellation_id)
                 continue
             affected = [claim["claim_id"] for claim in snapshot["claims"] if claim["trip_id"] == row["Trip reference"]]
             originals = [request["request_id"] for request in snapshot["requests"] if request["claim_id"] in affected]
@@ -157,13 +170,27 @@ def batch_two(root, run_id, write=True):
                                         reason=f"Cancellation {cancellation_id} confirmed; financial disposition pending")
         else:
             issue(event_id, "Unknown cancellation action", "Travel Administration",
-                  "Confirm cancellation action")
+                  "Confirm cancellation action", cancellation_id=cancellation_id)
             continue
         seen_cancellation.add(event_id)
 
     for claim in snapshot["claims"]:
         if claim["allowed_cents"] is not None:
             claim["balance_cents"] = claim["allowed_cents"] - claim["paid_cents"]
+        request_ids = {item["request_id"] for item in snapshot["requests"]
+                       if item["claim_id"] == claim["claim_id"]}
+        cancellation_ids = {item["cancellation_id"] for item in snapshot["travel_cancellations"]
+                            if claim["claim_id"] in item["affected_claim_ids"]}
+        linked_event_issue = next((item for item in issues.values()
+                                   if item.get("claim_id") == claim["claim_id"]
+                                   or item.get("request_id") in request_ids
+                                   or item.get("cancellation_id") in cancellation_ids), None)
+        if linked_event_issue:
+            claim.update(status="held", next_owner=linked_event_issue["owner"],
+                         reason=linked_event_issue["reason"])
+            issue(f"claim-{claim['claim_id']}-r{claim['revision']}", claim["reason"],
+                  claim["next_owner"], "Resolve the linked event issue before closure")
+            continue
         if claim["paid_cents"] and claim["allowed_cents"] is None:
             issue(f"finance-{claim['claim_id']}-unknown-entitlement",
                   "Confirmed payment has no supported entitlement yet", "Finance",

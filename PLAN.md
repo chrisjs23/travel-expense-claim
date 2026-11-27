@@ -1,6 +1,6 @@
 # Travel expense claim implementation plan
 
-**Stages 1–7 complete. Audit revisions underway. Stage 8 was manually verified and committed. Stage 9 was manually verified.**
+**Stages 1–7 complete. Audit revisions underway. Stage 8 was manually verified and committed. Stage 9 was manually verified and committed. Stage 10 was manually verified.**
 
 ## Project overview and objectives
 
@@ -196,3 +196,27 @@ Expect five verified source files and a byte-identical replay with 121 claims, 2
 4. Reconcile `budget_review` to Budget and Finance activity. EUR 20,000 allocation less batch-1 net spend of EUR 2,000 and outstanding commitments of EUR 14,834.15 leaves EUR 3,165.85 available. By batch 4 net spend is EUR 14,034.15, including the older ledger expenditure and admitted net payments. EUR 3,000 remains committed, leaving EUR 2,965.85. C18’s late transfer remains recorded and unresolved.
 
 Chris manually verified Stage 9, including 11 passing focused tests, three deselections, byte-identical replay with 121 claims and 16 open issues, and the source comparisons above.
+
+### Stage 10
+
+Implemented after Chris verified Stage 9, committed as `85ba000`. All batches compare Finance and cancellation deliveries by immutable ID and original payload. Exact repeats have one effect. A conflicting delivery retains the original claim, request or cancellation link and creates an owned issue. New claim revisions preserve transfers, require current approvals, and must reconcile prior accepted obligations with a current Finance resolution. A pending business cancellation holds readiness with the supervisor. C24’s excluded cost now names the earlier request. Two lower-cost implementers contributed early-batch changes and focused regression tests. The primary agent reviewed their work, consolidated event comparison across all batches, corrected test assertions and exercised the integrated replay.
+
+The [Stage 10 replay](artifacts/runs/run-20261127-stage10-replay/replay.json) links the Stage 9 final snapshot and uses the same retained source bytes and observation times. Its [batch 3](artifacts/runs/run-20261127-stage10-replay/batches/batch-3.json) and [batch 4](artifacts/runs/run-20261127-stage10-replay/batches/batch-4.json) preserve the supplied Finance and cancellation history. Conflicts, an extra same-batch refund, a missing confirmation and a superseded resolution are tested by varying copies of source records. The retained workbook contains only the supplied deliveries.
+
+Run from the repository root after [setup](README.md#setup).
+
+```bash
+.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage10-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage10-replay --replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests/test_early_replay.py tests/test_stage10.py tests/test_audit_regressions.py -k 'not handoff_reports'
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests --tb=line
+```
+
+Expect five verified source files and byte-identical replay of five snapshots with 121 claims, 219 Finance events, eight business cancellation events and 16 open issues. The focused command should report 15 passed and one deselected. The full suite reports 64 passes and one failure for Stage 11’s report total for accepted requests.
+
+1. In Finance activity compare F-C01-1 in rows 6 and 31. Both carry EUR 100. Batch 4 admits one ID and records 10,000 cents paid. Inspect the conflict test in `tests/test_audit_regressions.py`: a later EUR 101 payload preserves the 10,000 cents and holds C01 with a Finance issue.
+2. Compare C19 between batches 3 and 4. Batch 3 holds the EUR 80 revised entitlement against EUR 100 paid. In batch 4 the linked EUR 20 refund F-C19-3 and resolution F-C19-4 bring net paid to EUR 80. REQ-C19 records resolution revision 3. The duplicate-refund test compares the entire snapshot. The earlier-resolution test keeps revision 3 held even at zero balance.
+3. Inspect C24’s COST-03 finding (`prior_request_id` is REQ-C03) and COST-24 at 5,000 cents. Compare with C03’s earlier EUR 200 obligation. The no-prior-request test leaves COST-03 eligible for ordinary review.
+4. Compare TC019’s employee request and supervisor confirmation in the workbook with the requested-only test in `tests/test_stage10.py`. Without confirmation the claim remains held with SUP-01. In the supplied batch 4, TC122 remains claimless and C18 retains the late EUR 100 transfer on cancelled REQ-C18, with separate Finance disposition and current approval work.
+
+Chris manually verified the Stage 10 tests and inspected the cited records for correctness before Stage 11.

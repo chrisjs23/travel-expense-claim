@@ -132,12 +132,14 @@ def verify_run(root, run_id):
             arrival = int(batch_id.split("-")[1])
             finance_rows = {}
             cancellation_rows = {}
-            for row in sheets["Finance activity"]:
+            for row in sorted(sheets["Finance activity"], key=lambda r: r["Arrival batch"]):
                 if row["Arrival batch"] <= arrival:
                     finance_rows.setdefault(row["Activity reference"], row)
-            for row in sheets["Travel cancellations"]:
+            for row in sorted(sheets["Travel cancellations"], key=lambda r: r["Arrival batch"]):
                 if row["Arrival batch"] <= arrival:
                     cancellation_rows.setdefault(row["Cancellation activity reference"], row)
+            _require(len(set(snapshot["admitted_event_ids"])) == len(snapshot["admitted_event_ids"]),
+                     f"Duplicate admitted Finance event: {batch_id}")
             _require(set(snapshot["admitted_event_ids"]) <= set(finance_rows),
                      f"Finance event missing from source: {batch_id}")
             _require(set(finance_rows) - set(snapshot["admitted_event_ids"]) <= issue_ids,

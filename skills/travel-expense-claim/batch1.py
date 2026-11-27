@@ -4,13 +4,14 @@ import argparse
 import hashlib
 import json
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from datetime import date
 
 from jsonschema import Draft202012Validator
 
 from permit import apply_permit_review, permit_reviews
+from event_history import deliveries
 from budget import budget_review
 from workbook import load_registers
 from receipts import load_receipts
@@ -19,8 +20,11 @@ from eligibility import review_line
 
 
 def cents(value):
-    amount = Decimal(str(value)) * 100
-    if amount != amount.to_integral_value() or amount <= 0:
+    try:
+        amount = Decimal(str(value)) * 100
+    except InvalidOperation as exc:
+        raise ValueError(f"Invalid EUR amount: {value}") from exc
+    if not amount.is_finite() or amount != amount.to_integral_value() or amount <= 0:
         raise ValueError(f"Invalid positive EUR cents amount: {value}")
     return int(amount)
 
@@ -48,9 +52,12 @@ def batch_one(root, run_id, write=True):
     packets = {row["Decision reference"]: row for row in sheets["Review packets"]}
     claims = {claim["claim_id"]: claim for claim in intake["claims"]}
     issues = []
-    def issue(record_id, reason, owner, needed):
-        issues.append(dict(record_id=record_id, reason=reason, owner=owner,
-                           resolution_needed=needed))
+    def issue(record_id, reason, owner, needed, **links):
+        item = dict(record_id=record_id, reason=reason, owner=owner,
+                    resolution_needed=needed)
+        item.update(links)
+        if not any(old["record_id"] == record_id for old in issues):
+            issues.append(item)
 
     merchant = {row["Expense reference"]: row for row in sheets["Merchant payments"]}
     for page in claim_pages:
@@ -132,25 +139,31 @@ def batch_one(root, run_id, write=True):
     for row in sheets["Review ledger"]:
         if row["Arrival batch"] == 1 and row["Subject type"] == "claim":
             claim_decisions[row["Decision reference"]] = row
-    for row in sheets["Finance activity"]:
-        if row["Arrival batch"] != 1:
-            continue
+    for row, conflict in deliveries(sheets["Finance activity"], "Activity reference", 1):
         event_id = row["Activity reference"]
+        if conflict:
+            issue(event_id, "Conflicting Finance event payload", "Finance",
+                  "Resolve the immutable event conflict", claim_id=conflict["Claim reference"],
+                  request_id=conflict["Request reference"])
+            continue
         claim = claims.get(row["Claim reference"])
         request_id = row["Request reference"]
         person = people.get(trips[claim["trip_id"]]["Employee ID"]) if claim and claim["trip_id"] in trips else None
         if (row["Activity type"] != "accepted" or claim is None or person is None
                 or row["Finance officer"] != person["Finance officer"]
                 or row["Payee ID"] != person["Payee ID"]
-                or row["Currency"] != "EUR" or not request_id):
+                or row["Currency"] != "EUR" or not row["Activity time (UTC)"] or not request_id
+                or any(r["request_id"] == request_id or r["claim_id"] == claim["claim_id"] for r in requests)):
             issue(event_id, "Finance acceptance cannot be admitted",
-                  "Finance", "Verify request, claim, payee, currency and officer")
+                  "Finance", "Verify request, claim, payee, currency and officer",
+                  **({"claim_id": claim["claim_id"], "request_id": request_id} if claim else {}))
             continue
         try:
             amount = cents(row["Obligation (EUR)"])
         except (ValueError, TypeError):
             issue(event_id, "Finance obligation is not positive integer EUR cents",
-                  "Finance", "Correct the accepted obligation amount")
+                  "Finance", "Correct the accepted obligation amount",
+                  claim_id=claim["claim_id"], request_id=request_id)
             continue
         admitted.append(event_id)
         requests.append(dict(request_id=request_id, claim_id=claim["claim_id"],
@@ -160,6 +173,10 @@ def batch_one(root, run_id, write=True):
 
     request_by_claim = {request["claim_id"]: request for request in requests}
     for claim in claims.values():
+        conflict = next((item for item in issues if item.get("claim_id") == claim["claim_id"]), None)
+        if conflict:
+            claim.update(status="held", next_owner=conflict["owner"], reason=conflict["reason"])
+            continue
         if claim["status"] in ("withdrawn", "rejected", "held"):
             if claim["status"] in ("withdrawn", "rejected"):
                 claim["allowed_cents"] = 0
@@ -200,8 +217,11 @@ def batch_one(root, run_id, write=True):
         apply_permit_review(claim, reviews)
 
     cancellations = []
-    for row in sheets["Travel cancellations"]:
-        if row["Arrival batch"] != 1:
+    for row, conflict in deliveries(sheets["Travel cancellations"], "Cancellation activity reference", 1):
+        event_id = row["Cancellation activity reference"]
+        if conflict:
+            issue(event_id, "Conflicting cancellation event payload", "Travel Administration",
+                  "Resolve the immutable cancellation event conflict", cancellation_id=conflict["Cancellation reference"])
             continue
         cancellation_id = row["Cancellation reference"]
         trip = trips.get(row["Trip reference"])
@@ -211,8 +231,9 @@ def batch_one(root, run_id, write=True):
                  and int(row["Trip revision"]) == int(trip["Trip revision"])
                  and row["Permit reference"] == trip["Permit reference"])
         if not valid:
-            issue(row["Cancellation activity reference"], "Cancellation initiation invalid",
-                  "Travel Administration", "Verify initiator and exact trip/permit revision")
+            issue(event_id, "Cancellation initiation invalid",
+                  "Travel Administration", "Verify initiator and exact trip/permit revision",
+                  cancellation_id=cancellation_id)
             continue
         affected = [claim["claim_id"] for claim in claims.values()
                     if claim["trip_id"] == row["Trip reference"]]
