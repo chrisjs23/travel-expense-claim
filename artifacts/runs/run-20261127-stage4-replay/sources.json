@@ -1,0 +1,65 @@
+{
+  "run_id": "run-20261127-stage4-replay",
+  "source_version": "POL-2026.2",
+  "case_clock": {
+    "date": "2026-11-15",
+    "timezone": "Europe/Amsterdam"
+  },
+  "files": [
+    {
+      "source_id": "policy",
+      "path": "retained/policy.json",
+      "sha256": "d9eb5a288f35bdb7ec1d687588d72a34c9f0312d2550dc012a93ce49c731ad07",
+      "status": "read",
+      "error": null,
+      "url": "https://private-pecorino-70e.notion.site/Project-D-Alderbridge-travel-reimbursement-policy-POL-2026-1-3d80b700541e81ed93ebd386abc1dcb0",
+      "locator": "page 3d80b700-541e-81ed-93eb-d386abc1dcb0; 20 blocks",
+      "observed_at": "2026-11-27T20:10:53.835048Z",
+      "version": "29"
+    },
+    {
+      "source_id": "initial-claims",
+      "path": "retained/initial-claims.pdf",
+      "sha256": "b42a28754b1877363e1a25ed4fa1f3865915f44ec9995f7ed15fc9b6eefb08b7",
+      "status": "read",
+      "error": null,
+      "url": "https://drive.google.com/file/d/13sRj6s_kMeP1hsYGstWWmfkb6SCN1YOS/view",
+      "locator": "PDF; 120 page objects",
+      "observed_at": "2026-11-27T20:10:53.998105Z",
+      "version": "Sat, 12 Sep 2026 02:56:31 GMT"
+    },
+    {
+      "source_id": "claim-updates",
+      "path": "retained/claim-updates.pdf",
+      "sha256": "03c15787d18e2928457cd0164b573dc03a3baade0ed26a391ba79c73a568da3b",
+      "status": "read",
+      "error": null,
+      "url": "https://drive.google.com/file/d/16829RwrGrMCK9oq5TnWuytFewGk_8xQP/view",
+      "locator": "PDF; 7 page objects",
+      "observed_at": "2026-11-27T20:10:55.140013Z",
+      "version": "Sat, 12 Sep 2026 02:56:29 GMT"
+    },
+    {
+      "source_id": "receipts",
+      "path": "retained/receipts.pdf",
+      "sha256": "4c3dc47f187ccc5cdd0112e18afaadd3b6363bbb4d96793205ef8f3d4c06fcc8",
+      "status": "read",
+      "error": null,
+      "url": "https://drive.google.com/file/d/1Ynn1VLH-faRIy91xy95rOWwCBhy5mjjM/view",
+      "locator": "PDF; 102 page objects",
+      "observed_at": "2026-11-27T20:10:55.969724Z",
+      "version": "Sat, 12 Sep 2026 02:56:31 GMT"
+    },
+    {
+      "source_id": "registers",
+      "path": "retained/registers.xlsx",
+      "sha256": "6f3c5a2831ed47a93e7051c297ffab56e1c33db4cff2e335450ac31dd6ed2edb",
+      "status": "read",
+      "error": null,
+      "url": "https://docs.google.com/spreadsheets/d/1338nvKD6rgAdLgGRhYCMMlQyDNLK0sE8pvFWrZAaaxg/edit",
+      "locator": "workbook; 10 worksheet XML files",
+      "observed_at": "2026-11-27T20:10:56.888043Z",
+      "version": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261127-stage2-verified",
+  "source_snapshot": "batches/batch-1.json",
+  "reason": "Stage 4 partial settlements must remain pending; first generated batch-2 snapshot is superseded",
+  "superseded_sha256": "443709f55624101195731b9dcf3e6bf782711f42e7637ac3bb9e764d16c9f8a3"
+}
