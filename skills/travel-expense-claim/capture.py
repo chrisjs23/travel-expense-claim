@@ -1,0 +1,151 @@
+"""Capture the five interview-supplied native locations without substituting old data."""
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import urllib.error
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+INTERVIEW = Path("interviews/project-d-travel-expense-claim-interview1.md")
+SOURCES = (
+    ("policy", "Travel Reimbursement Policy", "notion", "policy.json"),
+    ("initial-claims", "Initial Claim Binder", "pdf", "initial-claims.pdf"),
+    ("claim-updates", "Claim Updates Binder", "pdf", "claim-updates.pdf"),
+    ("receipts", "Receipt Binder", "pdf", "receipts.pdf"),
+    ("registers", "Travel Registers Workbook", "xlsx", "registers.xlsx"),
+)
+
+
+def source_links(interview):
+    text = interview.read_text(encoding="utf-8")
+    links = dict(re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", text))
+    return {source_id: links.get(label) for source_id, label, _, _ in SOURCES}
+
+
+def export_url(source_id, native_url):
+    if source_id == "policy":
+        return "https://www.notion.so/api/v3/loadPageChunk"
+    if source_id == "registers":
+        sheet_id = re.search(r"/spreadsheets/d/([^/]+)", native_url).group(1)
+        return f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=xlsx"
+    file_id = re.search(r"/file/d/([^/]+)", native_url).group(1)
+    return f"https://drive.google.com/uc?export=download&id={file_id}"
+
+
+def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, now=None):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", run_id):
+        raise ValueError("run ID must contain only letters, digits, underscores or hyphens")
+    run = root / "artifacts" / "runs" / run_id
+    run.mkdir(parents=True, exist_ok=False)
+    retained = run / "retained"
+    retained.mkdir()
+    links = source_links(interview)
+    files = []
+    gaps = []
+    case_clock = None
+    source_version = None
+    for source_id, label, kind, filename in SOURCES:
+        observed = (now or datetime.now(timezone.utc)).isoformat().replace("+00:00", "Z")
+        url = links[source_id]
+        entry = dict(source_id=source_id, path=None, sha256=None, status="unavailable",
+                     error=None, url=url, locator="whole document / all pages or tabs",
+                     observed_at=observed, version=None)
+        try:
+            if not url:
+                raise ValueError(f"Interview has no {label} link")
+            page_id = None
+            body = None
+            if source_id == "policy":
+                match = re.search(r"([0-9a-f]{32})$", url)
+                if not match:
+                    raise ValueError("Notion page ID missing")
+                raw_id = match.group(1)
+                page_id = f"{raw_id[:8]}-{raw_id[8:12]}-{raw_id[12:16]}-{raw_id[16:20]}-{raw_id[20:]}"
+                body = json.dumps(dict(pageId=page_id, limit=100, cursor={"stack": []},
+                                       chunkNumber=0, verticalColumns=False)).encode()
+            request = urllib.request.Request(export_url(source_id, url), data=body,
+                                             headers={"User-Agent": "TravelClaimCapture/1",
+                                                      "Content-Type": "application/json"} if body else
+                                             {"User-Agent": "TravelClaimCapture/1"})
+            with opener(request, timeout=30) as response:
+                data = response.read()
+                headers = response.info()
+            valid = (data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
+                     if kind == "pdf" else
+                     data.startswith(b"PK\x03\x04") and zipfile.is_zipfile(io.BytesIO(data))
+                     if kind == "xlsx" else
+                     False)
+            if kind == "notion":
+                document = json.loads(data)
+                blocks = document["recordMap"]["block"]
+                root_block = blocks[page_id]["value"]["value"]
+                missing = [child for item in blocks.values()
+                           for child in item.get("value", {}).get("value", {}).get("content", [])
+                           if child not in blocks]
+                valid = (not document.get("cursor", {}).get("stack") and not missing
+                         and "POL-2026" in str(root_block.get("properties", {})))
+                if missing:
+                    raise ValueError(f"Notion response omitted {len(missing)} child blocks")
+            if not valid:
+                raise ValueError(f"Response does not contain a recognizable {kind} document")
+            path = retained / filename
+            path.write_bytes(data)
+            entry.update(path=str(path.relative_to(run)), sha256=hashlib.sha256(data).hexdigest(),
+                         status="read", version=headers.get("ETag") or headers.get("Last-Modified"))
+            if kind == "notion":
+                entry["version"] = str(root_block.get("version"))
+                entry["locator"] = f"page {page_id}; {len(blocks)} blocks"
+                title = str(root_block.get("properties", {}).get("title", ""))
+                version_match = re.search(r"POL-\d{4}\.\d+", title)
+                source_version = version_match.group(0) if version_match else None
+                clock_match = re.search(r"Case clock: (\d{4}-\d{2}-\d{2}), (Europe/[A-Za-z_]+)", str(document))
+                case_clock = dict(date=clock_match.group(1), timezone=clock_match.group(2)) if clock_match else None
+            if kind == "xlsx":
+                with zipfile.ZipFile(io.BytesIO(data)) as workbook:
+                    tabs = [name for name in workbook.namelist()
+                            if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", name)]
+                    entry["locator"] = f"workbook; {len(tabs)} worksheet XML files"
+            if kind == "pdf":
+                pages = len(re.findall(rb"/Type\s*/Page\b", data))
+                entry["locator"] = f"PDF; {pages} page objects"
+            if entry["version"] is None:
+                gaps.append(dict(source_id=source_id, scope="native revision/version metadata",
+                                 reason="No ETag or Last-Modified header; content hash retained",
+                                 owner="Travel Administration / source owner"))
+        except (ValueError, KeyError, AttributeError, urllib.error.URLError,
+                TimeoutError, OSError, json.JSONDecodeError) as exc:
+            entry["error"] = str(exc)
+            gaps.append(dict(source_id=source_id, scope="entire native document",
+                             reason=str(exc), owner="Travel Administration / facilitator"))
+        files.append(entry)
+    if case_clock is None:
+        gaps.append(dict(source_id="policy", scope="case clock",
+                         reason="Could not verify case clock in native policy",
+                         owner="Travel Administration / facilitator"))
+    manifest = dict(run_id=run_id, source_version=source_version,
+                    case_clock=case_clock, files=files)
+    (run / "sources.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+                                      encoding="utf-8")
+    (run / "capture-gaps.json").write_text(json.dumps(gaps, indent=2) + "\n", encoding="utf-8")
+    return manifest, gaps
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run_id")
+    parser.add_argument("--root", type=Path, default=Path("."))
+    args = parser.parse_args()
+    manifest, gaps = capture(args.run_id, args.root, args.root / INTERVIEW)
+    print(json.dumps({"run_id": args.run_id, "read": sum(f["status"] == "read" for f in manifest["files"]),
+                      "unavailable": sum(f["status"] != "read" for f in manifest["files"]),
+                      "gaps": len(gaps)}))
+
+
+if __name__ == "__main__":
+    main()

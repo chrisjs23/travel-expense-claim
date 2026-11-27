@@ -1,0 +1,62 @@
+{
+  "run_id": "run-20261127-first",
+  "source_version": "fresh-http-export/1",
+  "case_clock": null,
+  "files": [
+    {
+      "source_id": "policy",
+      "path": null,
+      "sha256": null,
+      "status": "unavailable",
+      "error": "Response does not contain a recognizable notion document",
+      "url": "https://private-pecorino-70e.notion.site/Project-D-Alderbridge-travel-reimbursement-policy-POL-2026-1-3d80b700541e81ed93ebd386abc1dcb0",
+      "locator": "whole document / all pages or tabs",
+      "observed_at": "2026-11-27T19:27:01.890803Z",
+      "version": null
+    },
+    {
+      "source_id": "initial-claims",
+      "path": "retained/initial-claims.pdf",
+      "sha256": "b42a28754b1877363e1a25ed4fa1f3865915f44ec9995f7ed15fc9b6eefb08b7",
+      "status": "read",
+      "error": null,
+      "url": "https://drive.google.com/file/d/13sRj6s_kMeP1hsYGstWWmfkb6SCN1YOS/view",
+      "locator": "whole document / all pages or tabs",
+      "observed_at": "2026-11-27T19:27:02.092131Z",
+      "version": "Sat, 12 Sep 2026 02:56:31 GMT"
+    },
+    {
+      "source_id": "claim-updates",
+      "path": "retained/claim-updates.pdf",
+      "sha256": "03c15787d18e2928457cd0164b573dc03a3baade0ed26a391ba79c73a568da3b",
+      "status": "read",
+      "error": null,
+      "url": "https://drive.google.com/file/d/16829RwrGrMCK9oq5TnWuytFewGk_8xQP/view",
+      "locator": "whole document / all pages or tabs",
+      "observed_at": "2026-11-27T19:27:03.840475Z",
+      "version": "Sat, 12 Sep 2026 02:56:29 GMT"
+    },
+    {
+      "source_id": "receipts",
+      "path": "retained/receipts.pdf",
+      "sha256": "4c3dc47f187ccc5cdd0112e18afaadd3b6363bbb4d96793205ef8f3d4c06fcc8",
+      "status": "read",
+      "error": null,
+      "url": "https://drive.google.com/file/d/1Ynn1VLH-faRIy91xy95rOWwCBhy5mjjM/view",
+      "locator": "whole document / all pages or tabs",
+      "observed_at": "2026-11-27T19:27:04.804119Z",
+      "version": "Sat, 12 Sep 2026 02:56:31 GMT"
+    },
+    {
+      "source_id": "registers",
+      "path": "retained/registers.xlsx",
+      "sha256": "f0250623843e512216291ad7970303e0a0bd422903bcc600df7b43bae8ed023e",
+      "status": "read",
+      "error": null,
+      "url": "https://docs.google.com/spreadsheets/d/1338nvKD6rgAdLgGRhYCMMlQyDNLK0sE8pvFWrZAaaxg/edit",
+      "locator": "whole document / all pages or tabs",
+      "observed_at": "2026-11-27T19:27:05.789629Z",
+      "version": null
+    }
+  ]
+}
