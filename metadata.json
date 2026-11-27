@@ -1,0 +1,55 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8FB6CKSZ0KA18QBT9WS3FSX",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "PLAN.md",
+    "artifacts/runs/run-20261127-stage2-verified/stage3-review.md",
+    "skills/travel-expense-claim/queue_run.py",
+    "skills/travel-expense-claim/repair_queue.py",
+    "skills/travel-expense-claim/trace.py",
+    "tests/test_queue_run.py",
+    "tests/test_repair_queue.py",
+    "tests/test_trace.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12438,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8997888,
+    "output_tokens": 14090,
+    "api_call_count": 39,
+    "subagent_tokens": {
+      "input_tokens": 21031,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 342272,
+      "output_tokens": 4270,
+      "api_call_count": 12
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 35,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 39,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
