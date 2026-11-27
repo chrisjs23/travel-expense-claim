@@ -63,16 +63,44 @@ The primary agent owns source interpretation, the four conversations with Chris,
 
 ## Progress tracking
 
-Stage 1 completed directly. `skills/travel-expense-claim/capture.py` attempted all five links in the original interview and retained three full PDFs, the Notion page API record map (20 blocks, no missing child blocks), and the XLSX workbook (10 sheets). The policy states case clock 2026-11-15 in Europe/Amsterdam and identifies POL-2026.2. PDF page-object counts are 120, 7 and 102. Workbook tabs are People, Trips, Merchant payments, FX, Caps, Budget, Review ledger, Review packets, Finance activity and Travel cancellations. The original complete interview export remains untracked until final submission. The earlier `run-20261127-first` records a partial Notion attempt; `run-20261127-complete` records the first successful five-source capture. Use `run-20261127-stage1` for subsequent work.
+### Stage 1
+
+Completed directly. `skills/travel-expense-claim/capture.py` attempted all five links in the original interview and retained three full PDFs, the Notion page API record map (20 blocks, no missing child blocks), and the XLSX workbook (10 sheets). The policy states case clock 2026-11-15 in Europe/Amsterdam and identifies POL-2026.2. PDF page-object counts are 120, 7 and 102. Workbook tabs are People, Trips, Merchant payments, FX, Caps, Budget, Review ledger, Review packets, Finance activity and Travel cancellations. The original complete interview export was committed with Stage 1. The earlier `run-20261127-first` records a partial Notion attempt; `run-20261127-complete` records the first successful five-source capture. Use `run-20261127-stage1` for subsequent work.
 
 The workbook HTTP export supplied no ETag or Last-Modified value. `capture-gaps.json` records the missing native version metadata and owner; the exact retained workbook bytes remain hash-bound. PDF page counts and ZIP structure are checks of export integrity, not full semantic review. Stage 2 must inventory record identities, batch boundaries and source revisions from retained content before processing. If the workbook lacks a native version, keep the limitation explicit in the run report and request it from the source owner only if a case depends on it.
 
 Stage 1 verification from repository root: `python3 -m unittest discover -s tests -v` checks five attempts, failure isolation, retained hashes and refusal to overwrite an existing run. `python3 skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage1` recomputes each hash and checks Notion child coverage, PDF envelope and XLSX package. Expect one passing test and `Verified 5/5 retained sources`. Manually open the retained policy JSON, three PDFs and workbook and compare their section/page/tab inventories against the native locations; the script does not prove semantic completeness. A fresh capture requires network access and a new run ID: `python3 skills/travel-expense-claim/capture.py <new-run-id>`. It creates a separate directory and reports read, unavailable and gap counts.
 
-Stage 1 committed as `def8d7c` with Entire checkpoint. Chris independently verified the capture and tests against native sources. Stage 2 sealed `artifacts/runs/run-20261127-stage2-verified/batches/batch-1.json` after a fresh five-source capture. It links its intake predecessor and the source manifest by SHA-256. The batch has 120 claims, 200 cost lines (185 supported), 276 current claim decision IDs, 100 accepted Finance requests/events, and two employee-initiated cancellations. The observed current state has 98 ready, 20 held, one withdrawn and one rejected claim. C121's cancellation has an unresolved financial consequence; claimless T122 has no financial effect. All 20 held claims and the C121 consequence have owned issues. No later-batch Finance settlement or cancellation confirmation was admitted.
+Committed as `def8d7c` with Entire checkpoint. Chris independently verified the capture and tests against native sources.
+
+### Stage 2
+
+Sealed `artifacts/runs/run-20261127-stage2-verified/batches/batch-1.json` after a fresh five-source capture. It links its intake predecessor and the source manifest by SHA-256. The batch has 120 claims, 200 cost lines (185 supported), 276 current claim decision IDs, 100 accepted Finance requests/events, and two employee-initiated cancellations. The observed current state has 98 ready, 20 held, one withdrawn and one rejected claim. C121's cancellation has an unresolved financial consequence; claimless T122 has no financial effect. All 20 held claims and the C121 consequence have owned issues. No later-batch Finance settlement or cancellation confirmation was admitted.
+
+Chris manually verified the Stage 2 tests and source comparison before Stage 3 began.
 
 The initial Stage 2 attempts exposed a workbook header-row error, a shared-role approval case, and a cancellation consequence error. Their sealed bytes remain in `run-20261127-stage2` and `run-20261127-stage2-final`. The corrected run has `replaces.json` with explicit links and reasons. Choice 1 was adopted from the policy and C110/C111: keep independent claims moving while the affected claim is held for unresolved line evidence or money.
 
 Stage 2 tests are `tests/test_first_batch.py` (intake schema, counts and batch boundary), `tests/test_workbook.py` (physical row-5 headers, batch counts and Finance event), `tests/test_receipts.py` (receipt identity and duplicate handling), and `tests/test_batch1.py` (current snapshot schema, hashes, count/identity, thresholds, holds and cancellations). From repository root, use Python 3.10 and `requirements-stage2.txt`, then run `python3 -m pytest -q tests` and `python3 skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage2-verified`. Expect 11 passing tests and five verified retained sources. Manual comparison should check C01, C02, C05/C06, C09, C13, C14, C110/C111 and the T121/T122 cancellation rows against the bound PDF/workbook/policy. Exact queue drafts, full ordinary-path handoff, Finance settlement and later batches remain in stages 3–6. Workbook export still lacks a native revision header; its retained bytes are hash-bound and the gap remains recorded.
 
-Stage 3 awaits Chris’s review. During implementation, update the stage status with the relevant run, batch, check or commit reference. For a blocked stage record the affected scope, owner and next evidence needed.
+### Stage 3
+
+Pending Chris’s review of Stage 2. Record the ordinary path, repair queue choices, and partial-response behavior here with run and check references.
+
+### Stage 4
+
+Pending Stage 3. Record actual Finance reconciliation and Chris’s source-grounded financial-completion choice here.
+
+### Stage 5
+
+Pending Stage 4. Record correction revalidation, cancellation outcomes, and reconsidered choices here.
+
+### Stage 6
+
+Pending Stage 5. Record all-batch verification, replay, and any remaining owned issues here.
+
+### Stage 7
+
+Pending Stage 6. Record Skill packaging, handoff, submitted revision, and session-capture verification here.
+
+For every stage, record the run, batch, check or commit reference. If blocked, record the affected scope, owner and next evidence needed.
