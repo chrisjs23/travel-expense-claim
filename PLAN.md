@@ -91,9 +91,11 @@ Choice 2, adopted before queue implementation, uses one local item per subject/r
 
 Verification from repository root with `requirements-stage2.txt`: `python -m pytest -q tests` should report 22 passed. New `tests/test_trace.py` checks the two connected paths; `tests/test_repair_queue.py` checks grouping, partial closure and mismatched/unvalidated evidence; `tests/test_queue_run.py` checks the actual 22 items, named owners and batch-linked history. Manually compare C01/C02 with the Initial Claim and Receipt binders, Trips, Merchant payments, FX, Review ledger/packets and Finance activity tabs, then inspect the C08/C09/C21/C110/TC121 queue rows against their source records. Batch 1 has no actual repair response to consume, so later queue updates, full handoff and Finance settlement remain for stages 4–6. The source-specific validator for actual later evidence must be supplied when Stage 5 processes it.
 
+Chris manually verified the Stage 3 tests and compared the results with the retained binders and workbook. Stage 3 was committed as `62cc5a4`.
+
 ### Stage 4
 
-Pending Chris’s review of Stage 3. Record actual Finance reconciliation and Chris’s source-grounded financial-completion choice here.
+In progress after Chris’s Stage 3 verification. Record actual Finance reconciliation and Chris’s source-grounded financial-completion choice here.
 
 ### Stage 5
 
