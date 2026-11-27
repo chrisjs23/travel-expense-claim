@@ -1,0 +1,63 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8F8QBN7TVCJ4Q9PRSBRNAFT",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 10,
+  "files_touched": [
+    "PLAN.md",
+    "artifacts/runs/run-20261127-complete/capture-gaps.json",
+    "artifacts/runs/run-20261127-complete/retained/claim-updates.pdf",
+    "artifacts/runs/run-20261127-complete/retained/initial-claims.pdf",
+    "artifacts/runs/run-20261127-complete/retained/policy.html",
+    "artifacts/runs/run-20261127-complete/retained/receipts.pdf",
+    "artifacts/runs/run-20261127-complete/retained/registers.xlsx",
+    "artifacts/runs/run-20261127-complete/sources.json",
+    "artifacts/runs/run-20261127-first/capture-gaps.json",
+    "artifacts/runs/run-20261127-first/retained/claim-updates.pdf",
+    "artifacts/runs/run-20261127-first/retained/initial-claims.pdf",
+    "artifacts/runs/run-20261127-first/retained/receipts.pdf",
+    "artifacts/runs/run-20261127-first/retained/registers.xlsx",
+    "artifacts/runs/run-20261127-first/sources.json",
+    "artifacts/runs/run-20261127-stage1/capture-gaps.json",
+    "artifacts/runs/run-20261127-stage1/retained/claim-updates.pdf",
+    "artifacts/runs/run-20261127-stage1/retained/initial-claims.pdf",
+    "artifacts/runs/run-20261127-stage1/retained/policy.json",
+    "artifacts/runs/run-20261127-stage1/retained/receipts.pdf",
+    "artifacts/runs/run-20261127-stage1/retained/registers.xlsx",
+    "artifacts/runs/run-20261127-stage1/sources.json",
+    "skills/travel-expense-claim/capture.py",
+    "skills/travel-expense-claim/verify_capture.py",
+    "tests/test_capture.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 331737,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9309952,
+    "output_tokens": 23052,
+    "api_call_count": 92
+  },
+  "redaction": {
+    "replacements": 31,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 35,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
