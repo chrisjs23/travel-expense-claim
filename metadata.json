@@ -1,0 +1,58 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8FA81Z2V9EQ1MM4W168PWD0",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 5,
+  "files_touched": [
+    "PLAN.md",
+    "artifacts/runs/run-20261127-stage1/batches/batch-1-intake.json",
+    "artifacts/runs/run-20261127-stage2-verified/replaces.json",
+    "skills/travel-expense-claim/batch1.py",
+    "skills/travel-expense-claim/first_batch.py",
+    "skills/travel-expense-claim/receipts.py",
+    "skills/travel-expense-claim/workbook.py",
+    "tests/test_batch1.py",
+    "tests/test_first_batch.py",
+    "tests/test_receipts.py",
+    "tests/test_workbook.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 45051,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 20999552,
+    "output_tokens": 34547,
+    "api_call_count": 112,
+    "subagent_tokens": {
+      "input_tokens": 41863,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 931968,
+      "output_tokens": 8553,
+      "api_call_count": 34
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 34,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 38,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
