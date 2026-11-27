@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261127-stage4-replay",
+  "source_snapshot": "batches/batch-4.json",
+  "reason": "Resolved cancellation issue_record_ids in sealed Stage 5 snapshots did not resolve to current issues; rebuild from the same retained source bytes with fixed cross-reference handling",
+  "superseded_sha256": "db90b3b171b5900e384a1dcf5ec85c5a49763ab7f5121a2745921a5d9e71c0b4"
+}

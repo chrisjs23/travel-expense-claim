@@ -1,0 +1,479 @@
+[
+  {
+    "item_id": "claim:C08:r1:line:COST-08",
+    "subject_type": "claim",
+    "subject_id": "C08",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Settled merchant payment proof missing",
+    "missing_fact": "Settled merchant payment proof missing",
+    "owner": "EMP-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C10:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C10",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C15:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C15",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C18:r2:reason",
+    "subject_type": "claim",
+    "subject_id": "C18",
+    "revision": 2,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "claim-updates",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C21:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C21",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C22:r1:line:COST-22",
+    "subject_type": "claim",
+    "subject_id": "C22",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C23:r1:line:COST-23",
+    "subject_type": "claim",
+    "subject_id": "C23",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Applicable cap or positive documented units missing",
+    "missing_fact": "Applicable cap or positive documented units missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C25:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C25",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C26:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C26",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C110:r1:line:COST-110-1",
+    "subject_type": "claim",
+    "subject_id": "C110",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C111:r1:line:COST-111-1",
+    "subject_type": "claim",
+    "subject_id": "C111",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C112:r1:line:COST-112-1",
+    "subject_type": "claim",
+    "subject_id": "C112",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C113:r1:line:COST-113-1",
+    "subject_type": "claim",
+    "subject_id": "C113",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C114:r1:line:COST-114-2",
+    "subject_type": "claim",
+    "subject_id": "C114",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Settled merchant payment proof missing",
+    "missing_fact": "Settled merchant payment proof missing",
+    "owner": "EMP-03",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C116:r1:line:COST-116-1",
+    "subject_type": "claim",
+    "subject_id": "C116",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Applicable cap or positive documented units missing",
+    "missing_fact": "Applicable cap or positive documented units missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C116:r1:line:COST-116-2",
+    "subject_type": "claim",
+    "subject_id": "C116",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C117:r1:line:COST-117-1",
+    "subject_type": "claim",
+    "subject_id": "C117",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "receipts"
+    ],
+    "reason": "Unknown category entertainment; Finance disposition needed",
+    "missing_fact": "Unknown category entertainment; Finance disposition needed",
+    "owner": "EMP-03",
+    "next_action": "Supply or validate the specific missing line fact",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C118:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C118",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "claim:C119:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C119",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Required current claim approvals missing",
+    "missing_fact": "Required current claim approvals missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open"
+  },
+  {
+    "item_id": "cancellation:TC018:cancellation-TC018-costs",
+    "subject_type": "trip",
+    "subject_id": "T18",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "registers"
+    ],
+    "cancellation_event_ids": [
+      "TC018-requested",
+      "TC018-confirmed"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Cancellation has an affected cost or commitment",
+    "missing_fact": "Provide cost and accepted-request disposition after supervisor confirmation",
+    "owner": "FIN-01",
+    "next_action": "Provide cost and accepted-request disposition after supervisor confirmation",
+    "status": "open"
+  },
+  {
+    "item_id": "issue:finance-C110-unknown-entitlement",
+    "subject_type": "claim",
+    "subject_id": "C110",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Confirmed payment has no supported entitlement yet",
+    "missing_fact": "Reconcile actual transfer after Travel Administration establishes entitlement",
+    "owner": "Finance",
+    "next_action": "Reconcile actual transfer after Travel Administration establishes entitlement",
+    "status": "open"
+  },
+  {
+    "item_id": "issue:finance-C111-unknown-entitlement",
+    "subject_type": "claim",
+    "subject_id": "C111",
+    "revision": 1,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Confirmed payment has no supported entitlement yet",
+    "missing_fact": "Reconcile actual transfer after Travel Administration establishes entitlement",
+    "owner": "Finance",
+    "next_action": "Reconcile actual transfer after Travel Administration establishes entitlement",
+    "status": "open"
+  },
+  {
+    "item_id": "issue:finance-C18-late-transfer",
+    "subject_type": "claim",
+    "subject_id": "C18",
+    "revision": 2,
+    "run_id": "run-20261127-stage6-final-replay",
+    "batch_id": "batch-4",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Transfer arrived after Finance cancellation",
+    "missing_fact": "Confirm actual request status and transfer disposition",
+    "owner": "Finance",
+    "next_action": "Confirm actual request status and transfer disposition",
+    "status": "open"
+  }
+]

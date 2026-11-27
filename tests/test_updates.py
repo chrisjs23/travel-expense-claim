@@ -6,7 +6,7 @@ from updates import read_updates
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF = ROOT / "artifacts/runs/run-20261127-stage4-replay/retained/claim-updates.pdf"
+PDF = ROOT / "artifacts/runs/run-20261127-stage6-final-replay/retained/claim-updates.pdf"
 
 
 def test_retained_updates_pages_and_batches():

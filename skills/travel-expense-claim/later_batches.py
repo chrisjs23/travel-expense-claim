@@ -447,6 +447,7 @@ def apply_batch(root, run_id, batch_number, write=True):
                                     reason="Bound cost disposition, current reviews and Finance state agree")
                 for issue_id in cancellation["issue_record_ids"]:
                     issues.pop(issue_id, None)
+                cancellation["issue_record_ids"] = []
         unresolved_cancellation = any(x["financial_status"] == "unresolved" for x in cancelled_trip)
         if claim["status"] in ("withdrawn", "rejected"):
             continue

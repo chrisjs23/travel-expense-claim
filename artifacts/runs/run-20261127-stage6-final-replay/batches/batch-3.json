@@ -1,0 +1,6393 @@
+{
+  "schema_version": "travel-claim-snapshot/2",
+  "run_id": "run-20261127-stage6-final-replay",
+  "batch_id": "batch-3",
+  "predecessor": {
+    "path": "batch-2.json",
+    "sha256": "1f0d35890c09b0b5d8f8eed48253c5eeee4e6693f3bf5d918441ef2ac5ef2897"
+  },
+  "source_binding": {
+    "path": "../sources.json",
+    "sha256": "be77d416fde209e13ac46963a387bb7b5e0dfb33f774e2875249c1db69ecbacf"
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "revision": 1,
+      "trip_id": "T01",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-01",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 10000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C01-1-claim-administration-1",
+        "D-C01-1-claim-budget_owner-1",
+        "D-C01-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C02",
+      "revision": 1,
+      "trip_id": "T02",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-02",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 54000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 54000,
+      "paid_cents": 54000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C02-1-claim-administration-1",
+        "D-C02-1-claim-budget_owner-1",
+        "D-C02-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C03",
+      "revision": 1,
+      "trip_id": "T03",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-03",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 20000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 20000,
+      "paid_cents": 20000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C03-1-claim-administration-1",
+        "D-C03-1-claim-budget_owner-1",
+        "D-C03-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C04",
+      "revision": 1,
+      "trip_id": "T04",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-04",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 10000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C04-1-claim-administration-1",
+        "D-C04-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C05",
+      "revision": 1,
+      "trip_id": "T05",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-05",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 100000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 100000,
+      "paid_cents": 100000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C05-1-claim-administration-1",
+        "D-C05-1-claim-budget_owner-1",
+        "D-C05-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C06",
+      "revision": 1,
+      "trip_id": "T06",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-06",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 100001,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 100001,
+      "paid_cents": 100001,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C06-1-claim-administration-1",
+        "D-C06-1-claim-budget_owner-1",
+        "D-C06-1-claim-supervisor-1",
+        "D-C06-1-claim-director-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C07",
+      "revision": 1,
+      "trip_id": "T07",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-07",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 30000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 30000,
+      "paid_cents": 30000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C07-1-claim-administration-1",
+        "D-C07-1-claim-budget_owner-1",
+        "D-C07-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C08",
+      "revision": 1,
+      "trip_id": "T08",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-08",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Trip, directory, receipt or settled merchant proof missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C09",
+      "revision": 2,
+      "trip_id": "T09B",
+      "trip_revision": 1,
+      "status": "ready",
+      "lines": [
+        {
+          "cost_id": "COST-09B",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 8000,
+          "reason": "Matched paid proof and policy amount"
+        }
+      ],
+      "allowed_cents": 8000,
+      "paid_cents": 0,
+      "balance_cents": 8000,
+      "decision_ids": [
+        "D-C09-2-claim-administration-3",
+        "D-C09-2-claim-budget_owner-3",
+        "D-C09-2-claim-supervisor-3"
+      ],
+      "next_owner": "Finance",
+      "reason": "Current reviews and accepted request agree",
+      "update_source": {
+        "source_id": "claim-updates",
+        "page": 1
+      },
+      "superseded_decision_ids": [
+        "D-C09-1-claim-administration-1",
+        "D-C09-1-claim-budget_owner-1"
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "revision": 1,
+      "trip_id": "T10",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-10",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 9000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 9000,
+      "paid_cents": 0,
+      "balance_cents": 9000,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C11",
+      "revision": 1,
+      "trip_id": "T11",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-11",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6000,
+      "paid_cents": 6000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C11-1-claim-administration-1",
+        "D-C11-1-claim-budget_owner-1",
+        "D-C11-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C12",
+      "revision": 2,
+      "trip_id": "T12",
+      "trip_revision": 1,
+      "status": "ready",
+      "lines": [
+        {
+          "cost_id": "COST-12",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 7000,
+          "reason": "Matched paid proof and policy amount; Finance exception applied"
+        }
+      ],
+      "allowed_cents": 7000,
+      "paid_cents": 0,
+      "balance_cents": 7000,
+      "decision_ids": [
+        "D-C12-2-claim-administration-3",
+        "D-C12-2-claim-budget_owner-3",
+        "D-C12-2-claim-supervisor-3"
+      ],
+      "next_owner": "Finance",
+      "reason": "Current reviews and accepted request agree",
+      "update_source": {
+        "source_id": "claim-updates",
+        "page": 5
+      },
+      "superseded_decision_ids": [],
+      "finance_exception": {
+        "officer": "FIN-01",
+        "cost_id": "COST-12",
+        "allowed_original_cents": 7000,
+        "covered_issues": "Late filing",
+        "cancellation_id": null,
+        "source_page": 5
+      }
+    },
+    {
+      "claim_id": "C13",
+      "revision": 1,
+      "trip_id": "T13",
+      "trip_revision": 1,
+      "status": "withdrawn",
+      "lines": [
+        {
+          "cost_id": "COST-13",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 0,
+      "paid_cents": 0,
+      "balance_cents": 0,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Withdrawn in Initial Claim Binder page 13"
+    },
+    {
+      "claim_id": "C14",
+      "revision": 1,
+      "trip_id": "T14",
+      "trip_revision": 1,
+      "status": "rejected",
+      "lines": [
+        {
+          "cost_id": "COST-14",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 0,
+      "paid_cents": 0,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C14-1-claim-administration-1",
+        "D-C14-1-claim-budget_owner-1"
+      ],
+      "next_owner": null,
+      "reason": "Rejected by budget_owner: Client work was cancelled."
+    },
+    {
+      "claim_id": "C15",
+      "revision": 1,
+      "trip_id": "T15",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-15",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "excluded",
+          "allowed_cents": 0,
+          "reason": "Personal purchase"
+        }
+      ],
+      "allowed_cents": 0,
+      "paid_cents": 0,
+      "balance_cents": 0,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C16",
+      "revision": 1,
+      "trip_id": "T16",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-16",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 10000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C16-1-claim-administration-1",
+        "D-C16-1-claim-budget_owner-1",
+        "D-C16-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C17",
+      "revision": 1,
+      "trip_id": "T17",
+      "trip_revision": 1,
+      "status": "ready",
+      "lines": [
+        {
+          "cost_id": "COST-17",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 0,
+      "balance_cents": 10000,
+      "decision_ids": [
+        "D-C17-1-claim-administration-1",
+        "D-C17-1-claim-budget_owner-1",
+        "D-C17-1-claim-supervisor-1"
+      ],
+      "next_owner": "Finance",
+      "reason": "Current reviews and accepted request agree"
+    },
+    {
+      "claim_id": "C18",
+      "revision": 2,
+      "trip_id": "T18B",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-18B",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Matched paid proof and policy amount"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 0,
+      "balance_cents": 10000,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing",
+      "update_source": {
+        "source_id": "claim-updates",
+        "page": 4
+      },
+      "superseded_decision_ids": [
+        "D-C18-1-claim-administration-1",
+        "D-C18-1-claim-budget_owner-1",
+        "D-C18-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "claim_id": "C19",
+      "revision": 2,
+      "trip_id": "T19",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-19",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 8000,
+          "reason": "Matched paid proof and policy amount; Finance exception applied"
+        }
+      ],
+      "allowed_cents": 8000,
+      "paid_cents": 10000,
+      "balance_cents": -2000,
+      "decision_ids": [
+        "D-C19-2-claim-administration-3",
+        "D-C19-2-claim-budget_owner-3",
+        "D-C19-2-claim-supervisor-3"
+      ],
+      "next_owner": "Finance",
+      "reason": "Current cancellation cost disposition or cancellation-aware review missing",
+      "update_source": {
+        "source_id": "claim-updates",
+        "page": 2
+      },
+      "superseded_decision_ids": [
+        "D-C19-1-claim-administration-1",
+        "D-C19-1-claim-budget_owner-1",
+        "D-C19-1-claim-supervisor-1"
+      ],
+      "finance_exception": {
+        "officer": "FIN-01",
+        "cost_id": "COST-19",
+        "allowed_original_cents": 8000,
+        "covered_issues": "None",
+        "cancellation_id": null,
+        "source_page": 2
+      }
+    },
+    {
+      "claim_id": "C20",
+      "revision": 1,
+      "trip_id": "T20",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-20",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 10000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C20-1-claim-administration-1",
+        "D-C20-1-claim-budget_owner-1",
+        "D-C20-1-claim-supervisor-1"
+      ],
+      "next_owner": "Finance",
+      "reason": "Post-payment adjustment or overpayment requires explicit Finance resolution"
+    },
+    {
+      "claim_id": "C21",
+      "revision": 1,
+      "trip_id": "T21",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-21",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 8000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8000,
+      "paid_cents": 0,
+      "balance_cents": 8000,
+      "decision_ids": [
+        "D-C21-1-claim-administration-1",
+        "D-C21-1-claim-budget_owner-1"
+      ],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C22",
+      "revision": 1,
+      "trip_id": "T22",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-22",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Exact Finance FX rate for employee payment date missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C23",
+      "revision": 1,
+      "trip_id": "T23",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-23",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Applicable cap or positive documented units missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C25",
+      "revision": 1,
+      "trip_id": "T25",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-25",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 0,
+      "balance_cents": 10000,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C26",
+      "revision": 1,
+      "trip_id": "T26",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-26",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 10000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 10000,
+      "paid_cents": 0,
+      "balance_cents": 10000,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C27",
+      "revision": 1,
+      "trip_id": "T27",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-27-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-27-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C27-1-claim-administration-1",
+        "D-C27-1-claim-budget_owner-1",
+        "D-C27-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C28",
+      "revision": 1,
+      "trip_id": "T28",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-28-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-28-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C28-1-claim-administration-1",
+        "D-C28-1-claim-budget_owner-1",
+        "D-C28-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C29",
+      "revision": 1,
+      "trip_id": "T29",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-29-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-29-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C29-1-claim-administration-1",
+        "D-C29-1-claim-budget_owner-1",
+        "D-C29-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C30",
+      "revision": 1,
+      "trip_id": "T30",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-30-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-30-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C30-1-claim-administration-1",
+        "D-C30-1-claim-budget_owner-1",
+        "D-C30-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C31",
+      "revision": 1,
+      "trip_id": "T31",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-31-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-31-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C31-1-claim-administration-1",
+        "D-C31-1-claim-budget_owner-1",
+        "D-C31-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C32",
+      "revision": 1,
+      "trip_id": "T32",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-32-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-32-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C32-1-claim-administration-1",
+        "D-C32-1-claim-budget_owner-1",
+        "D-C32-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C33",
+      "revision": 1,
+      "trip_id": "T33",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-33-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-33-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C33-1-claim-administration-1",
+        "D-C33-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C34",
+      "revision": 1,
+      "trip_id": "T34",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-34-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-34-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C34-1-claim-administration-1",
+        "D-C34-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C35",
+      "revision": 1,
+      "trip_id": "T35",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-35-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-35-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C35-1-claim-administration-1",
+        "D-C35-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C36",
+      "revision": 1,
+      "trip_id": "T36",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-36-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-36-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C36-1-claim-administration-1",
+        "D-C36-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C37",
+      "revision": 1,
+      "trip_id": "T37",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-37-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-37-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C37-1-claim-administration-1",
+        "D-C37-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C38",
+      "revision": 1,
+      "trip_id": "T38",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-38-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-38-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C38-1-claim-administration-1",
+        "D-C38-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C39",
+      "revision": 1,
+      "trip_id": "T39",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-39-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-39-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C39-1-claim-administration-1",
+        "D-C39-1-claim-budget_owner-1",
+        "D-C39-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C40",
+      "revision": 1,
+      "trip_id": "T40",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-40-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-40-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C40-1-claim-administration-1",
+        "D-C40-1-claim-budget_owner-1",
+        "D-C40-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C41",
+      "revision": 1,
+      "trip_id": "T41",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-41-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-41-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C41-1-claim-administration-1",
+        "D-C41-1-claim-budget_owner-1",
+        "D-C41-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C42",
+      "revision": 1,
+      "trip_id": "T42",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-42-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-42-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C42-1-claim-administration-1",
+        "D-C42-1-claim-budget_owner-1",
+        "D-C42-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C43",
+      "revision": 1,
+      "trip_id": "T43",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-43-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-43-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C43-1-claim-administration-1",
+        "D-C43-1-claim-budget_owner-1",
+        "D-C43-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C44",
+      "revision": 1,
+      "trip_id": "T44",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-44-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-44-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C44-1-claim-administration-1",
+        "D-C44-1-claim-budget_owner-1",
+        "D-C44-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C45",
+      "revision": 1,
+      "trip_id": "T45",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-45-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-45-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C45-1-claim-administration-1",
+        "D-C45-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C46",
+      "revision": 1,
+      "trip_id": "T46",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-46-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-46-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C46-1-claim-administration-1",
+        "D-C46-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C47",
+      "revision": 1,
+      "trip_id": "T47",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-47-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-47-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C47-1-claim-administration-1",
+        "D-C47-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C48",
+      "revision": 1,
+      "trip_id": "T48",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-48-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-48-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C48-1-claim-administration-1",
+        "D-C48-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C49",
+      "revision": 1,
+      "trip_id": "T49",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-49-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-49-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C49-1-claim-administration-1",
+        "D-C49-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C50",
+      "revision": 1,
+      "trip_id": "T50",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-50-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-50-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C50-1-claim-administration-1",
+        "D-C50-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C51",
+      "revision": 1,
+      "trip_id": "T51",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-51-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-51-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C51-1-claim-administration-1",
+        "D-C51-1-claim-budget_owner-1",
+        "D-C51-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C52",
+      "revision": 1,
+      "trip_id": "T52",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-52-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-52-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C52-1-claim-administration-1",
+        "D-C52-1-claim-budget_owner-1",
+        "D-C52-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C53",
+      "revision": 1,
+      "trip_id": "T53",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-53-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-53-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C53-1-claim-administration-1",
+        "D-C53-1-claim-budget_owner-1",
+        "D-C53-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C54",
+      "revision": 1,
+      "trip_id": "T54",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-54-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-54-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C54-1-claim-administration-1",
+        "D-C54-1-claim-budget_owner-1",
+        "D-C54-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C55",
+      "revision": 1,
+      "trip_id": "T55",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-55-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-55-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C55-1-claim-administration-1",
+        "D-C55-1-claim-budget_owner-1",
+        "D-C55-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C56",
+      "revision": 1,
+      "trip_id": "T56",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-56-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-56-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C56-1-claim-administration-1",
+        "D-C56-1-claim-budget_owner-1",
+        "D-C56-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C57",
+      "revision": 1,
+      "trip_id": "T57",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-57-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-57-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C57-1-claim-administration-1",
+        "D-C57-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C58",
+      "revision": 1,
+      "trip_id": "T58",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-58-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-58-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C58-1-claim-administration-1",
+        "D-C58-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C59",
+      "revision": 1,
+      "trip_id": "T59",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-59-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-59-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C59-1-claim-administration-1",
+        "D-C59-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C60",
+      "revision": 1,
+      "trip_id": "T60",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-60-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-60-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C60-1-claim-administration-1",
+        "D-C60-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C61",
+      "revision": 1,
+      "trip_id": "T61",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-61-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-61-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C61-1-claim-administration-1",
+        "D-C61-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C62",
+      "revision": 1,
+      "trip_id": "T62",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-62-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-62-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C62-1-claim-administration-1",
+        "D-C62-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C63",
+      "revision": 1,
+      "trip_id": "T63",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-63-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-63-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C63-1-claim-administration-1",
+        "D-C63-1-claim-budget_owner-1",
+        "D-C63-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C64",
+      "revision": 1,
+      "trip_id": "T64",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-64-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-64-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C64-1-claim-administration-1",
+        "D-C64-1-claim-budget_owner-1",
+        "D-C64-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C65",
+      "revision": 1,
+      "trip_id": "T65",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-65-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-65-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C65-1-claim-administration-1",
+        "D-C65-1-claim-budget_owner-1",
+        "D-C65-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C66",
+      "revision": 1,
+      "trip_id": "T66",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-66-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-66-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C66-1-claim-administration-1",
+        "D-C66-1-claim-budget_owner-1",
+        "D-C66-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C67",
+      "revision": 1,
+      "trip_id": "T67",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-67-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-67-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C67-1-claim-administration-1",
+        "D-C67-1-claim-budget_owner-1",
+        "D-C67-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C68",
+      "revision": 1,
+      "trip_id": "T68",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-68-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-68-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C68-1-claim-administration-1",
+        "D-C68-1-claim-budget_owner-1",
+        "D-C68-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C69",
+      "revision": 1,
+      "trip_id": "T69",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-69-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-69-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C69-1-claim-administration-1",
+        "D-C69-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C70",
+      "revision": 1,
+      "trip_id": "T70",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-70-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-70-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C70-1-claim-administration-1",
+        "D-C70-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C71",
+      "revision": 1,
+      "trip_id": "T71",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-71-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-71-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C71-1-claim-administration-1",
+        "D-C71-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C72",
+      "revision": 1,
+      "trip_id": "T72",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-72-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-72-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C72-1-claim-administration-1",
+        "D-C72-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C73",
+      "revision": 1,
+      "trip_id": "T73",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-73-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-73-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C73-1-claim-administration-1",
+        "D-C73-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C74",
+      "revision": 1,
+      "trip_id": "T74",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-74-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-74-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C74-1-claim-administration-1",
+        "D-C74-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C75",
+      "revision": 1,
+      "trip_id": "T75",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-75-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-75-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C75-1-claim-administration-1",
+        "D-C75-1-claim-budget_owner-1",
+        "D-C75-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C76",
+      "revision": 1,
+      "trip_id": "T76",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-76-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-76-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C76-1-claim-administration-1",
+        "D-C76-1-claim-budget_owner-1",
+        "D-C76-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C77",
+      "revision": 1,
+      "trip_id": "T77",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-77-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-77-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C77-1-claim-administration-1",
+        "D-C77-1-claim-budget_owner-1",
+        "D-C77-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C78",
+      "revision": 1,
+      "trip_id": "T78",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-78-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-78-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C78-1-claim-administration-1",
+        "D-C78-1-claim-budget_owner-1",
+        "D-C78-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C79",
+      "revision": 1,
+      "trip_id": "T79",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-79-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-79-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C79-1-claim-administration-1",
+        "D-C79-1-claim-budget_owner-1",
+        "D-C79-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C80",
+      "revision": 1,
+      "trip_id": "T80",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-80-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-80-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C80-1-claim-administration-1",
+        "D-C80-1-claim-budget_owner-1",
+        "D-C80-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C81",
+      "revision": 1,
+      "trip_id": "T81",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-81-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-81-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C81-1-claim-administration-1",
+        "D-C81-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C82",
+      "revision": 1,
+      "trip_id": "T82",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-82-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-82-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C82-1-claim-administration-1",
+        "D-C82-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C83",
+      "revision": 1,
+      "trip_id": "T83",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-83-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-83-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C83-1-claim-administration-1",
+        "D-C83-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C84",
+      "revision": 1,
+      "trip_id": "T84",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-84-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-84-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C84-1-claim-administration-1",
+        "D-C84-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C85",
+      "revision": 1,
+      "trip_id": "T85",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-85-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-85-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C85-1-claim-administration-1",
+        "D-C85-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C86",
+      "revision": 1,
+      "trip_id": "T86",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-86-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-86-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C86-1-claim-administration-1",
+        "D-C86-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C87",
+      "revision": 1,
+      "trip_id": "T87",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-87-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-87-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C87-1-claim-administration-1",
+        "D-C87-1-claim-budget_owner-1",
+        "D-C87-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C88",
+      "revision": 1,
+      "trip_id": "T88",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-88-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-88-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C88-1-claim-administration-1",
+        "D-C88-1-claim-budget_owner-1",
+        "D-C88-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C89",
+      "revision": 1,
+      "trip_id": "T89",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-89-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-89-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C89-1-claim-administration-1",
+        "D-C89-1-claim-budget_owner-1",
+        "D-C89-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C90",
+      "revision": 1,
+      "trip_id": "T90",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-90-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-90-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C90-1-claim-administration-1",
+        "D-C90-1-claim-budget_owner-1",
+        "D-C90-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C91",
+      "revision": 1,
+      "trip_id": "T91",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-91-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-91-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C91-1-claim-administration-1",
+        "D-C91-1-claim-budget_owner-1",
+        "D-C91-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C92",
+      "revision": 1,
+      "trip_id": "T92",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-92-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-92-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C92-1-claim-administration-1",
+        "D-C92-1-claim-budget_owner-1",
+        "D-C92-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C93",
+      "revision": 1,
+      "trip_id": "T93",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-93-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-93-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3500,
+      "paid_cents": 3500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C93-1-claim-administration-1",
+        "D-C93-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C94",
+      "revision": 1,
+      "trip_id": "T94",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-94-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-94-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4500,
+      "paid_cents": 4500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C94-1-claim-administration-1",
+        "D-C94-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C95",
+      "revision": 1,
+      "trip_id": "T95",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-95-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-95-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 5500,
+      "paid_cents": 5500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C95-1-claim-administration-1",
+        "D-C95-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C96",
+      "revision": 1,
+      "trip_id": "T96",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-96-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-96-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 6500,
+      "paid_cents": 6500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C96-1-claim-administration-1",
+        "D-C96-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C97",
+      "revision": 1,
+      "trip_id": "T97",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-97-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 6000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-97-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C97-1-claim-administration-1",
+        "D-C97-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C98",
+      "revision": 1,
+      "trip_id": "T98",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-98-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-98-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 8500,
+      "paid_cents": 8500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C98-1-claim-administration-1",
+        "D-C98-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C99",
+      "revision": 1,
+      "trip_id": "T99",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-99-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 99999,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 99999,
+      "paid_cents": 99999,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C99-1-claim-administration-1",
+        "D-C99-1-claim-budget_owner-1",
+        "D-C99-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C100",
+      "revision": 1,
+      "trip_id": "T100",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-100-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 100000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 100000,
+      "paid_cents": 100000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C100-1-claim-administration-1",
+        "D-C100-1-claim-budget_owner-1",
+        "D-C100-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C101",
+      "revision": 1,
+      "trip_id": "T101",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-101-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 100001,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 100001,
+      "paid_cents": 100001,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C101-1-claim-administration-1",
+        "D-C101-1-claim-budget_owner-1",
+        "D-C101-1-claim-supervisor-1",
+        "D-C101-1-claim-director-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C102",
+      "revision": 1,
+      "trip_id": "T102",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-102-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 14999,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 14999,
+      "paid_cents": 14999,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C102-1-claim-administration-1",
+        "D-C102-1-claim-budget_owner-1",
+        "D-C102-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C103",
+      "revision": 1,
+      "trip_id": "T103",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-103-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 15000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 15000,
+      "paid_cents": 15000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C103-1-claim-administration-1",
+        "D-C103-1-claim-budget_owner-1",
+        "D-C103-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C104",
+      "revision": 1,
+      "trip_id": "T104",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-104-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 15000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 15000,
+      "paid_cents": 15000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C104-1-claim-administration-1",
+        "D-C104-1-claim-budget_owner-1",
+        "D-C104-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C105",
+      "revision": 1,
+      "trip_id": "T105",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-105-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 3999,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 3999,
+      "paid_cents": 3999,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C105-1-claim-administration-1",
+        "D-C105-1-claim-budget_owner-1",
+        "D-C105-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C106",
+      "revision": 1,
+      "trip_id": "T106",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-106-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4000,
+      "paid_cents": 4000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C106-1-claim-administration-1",
+        "D-C106-1-claim-budget_owner-1",
+        "D-C106-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C107",
+      "revision": 1,
+      "trip_id": "T107",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-107-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 4000,
+      "paid_cents": 4000,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C107-1-claim-administration-1",
+        "D-C107-1-claim-budget_owner-1",
+        "D-C107-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C108",
+      "revision": 1,
+      "trip_id": "T108",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-108-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 104,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-108-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 104,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 208,
+      "paid_cents": 208,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C108-1-claim-administration-1",
+        "D-C108-1-claim-budget_owner-1",
+        "D-C108-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C109",
+      "revision": 1,
+      "trip_id": "T109",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-109-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 104,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-109-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 104,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 208,
+      "paid_cents": 208,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C109-1-claim-administration-1",
+        "D-C109-1-claim-budget_owner-1",
+        "D-C109-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C110",
+      "revision": 1,
+      "trip_id": "T110",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-110-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Exact Finance FX rate for employee payment date missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 2500,
+      "balance_cents": null,
+      "decision_ids": [
+        "D-C110-1-claim-administration-1",
+        "D-C110-1-claim-budget_owner-1",
+        "D-C110-1-claim-supervisor-1"
+      ],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C111",
+      "revision": 1,
+      "trip_id": "T111",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-111-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Exact Finance FX rate for employee payment date missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 2500,
+      "balance_cents": null,
+      "decision_ids": [
+        "D-C111-1-claim-administration-1",
+        "D-C111-1-claim-budget_owner-1",
+        "D-C111-1-claim-supervisor-1"
+      ],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C112",
+      "revision": 1,
+      "trip_id": "T112",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-112-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Exact Finance FX rate for employee payment date missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C113",
+      "revision": 1,
+      "trip_id": "T113",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-113-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Exact Finance FX rate for employee payment date missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C114",
+      "revision": 1,
+      "trip_id": "T114",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-114-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-114-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Trip, directory, receipt or settled merchant proof missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C115",
+      "revision": 1,
+      "trip_id": "T115",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-115-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "excluded",
+          "allowed_cents": 0,
+          "reason": "Personal purchase"
+        },
+        {
+          "cost_id": "COST-115-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 1500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 1500,
+      "paid_cents": 1500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C115-1-claim-administration-1",
+        "D-C115-1-claim-budget_owner-1",
+        "D-C115-1-claim-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C116",
+      "revision": 1,
+      "trip_id": "T116",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-116-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Applicable cap or positive documented units missing"
+        },
+        {
+          "cost_id": "COST-116-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Exact Finance FX rate for employee payment date missing"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C117",
+      "revision": 1,
+      "trip_id": "T117",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-117-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Unknown category entertainment; Finance disposition needed"
+        },
+        {
+          "cost_id": "COST-117-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 4000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Line evidence or monetary basis unresolved"
+    },
+    {
+      "claim_id": "C118",
+      "revision": 1,
+      "trip_id": "T118",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-118-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "excluded",
+          "allowed_cents": 0,
+          "reason": "Personal purchase"
+        },
+        {
+          "cost_id": "COST-118-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "excluded",
+          "allowed_cents": 0,
+          "reason": "Personal purchase"
+        }
+      ],
+      "allowed_cents": 0,
+      "paid_cents": 0,
+      "balance_cents": 0,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C119",
+      "revision": 1,
+      "trip_id": "T119",
+      "trip_revision": 1,
+      "status": "held",
+      "lines": [
+        {
+          "cost_id": "COST-119-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 100001,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 100001,
+      "paid_cents": 0,
+      "balance_cents": 100001,
+      "decision_ids": [
+        "D-C119-1-claim-administration-1",
+        "D-C119-1-claim-budget_owner-1",
+        "D-C119-1-claim-supervisor-1"
+      ],
+      "next_owner": "Travel Administration",
+      "reason": "Required current claim approvals missing"
+    },
+    {
+      "claim_id": "C120",
+      "revision": 1,
+      "trip_id": "T120",
+      "trip_revision": 1,
+      "status": "closed-reimbursed",
+      "lines": [
+        {
+          "cost_id": "COST-120-1",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        },
+        {
+          "cost_id": "COST-120-2",
+          "source_ids": [
+            "initial-claims",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2500,
+          "reason": "Receipt and settled merchant proof match; policy amount calculated"
+        }
+      ],
+      "allowed_cents": 7500,
+      "paid_cents": 7500,
+      "balance_cents": 0,
+      "decision_ids": [
+        "D-C120-1-claim-administration-1",
+        "D-C120-1-claim-budget_owner-supervisor-1"
+      ],
+      "next_owner": null,
+      "reason": "Current reviews, obligation, confirmed net paid and Finance resolutions agree"
+    },
+    {
+      "claim_id": "C121",
+      "revision": 2,
+      "trip_id": "T121",
+      "trip_revision": 1,
+      "status": "ready",
+      "lines": [
+        {
+          "cost_id": "COST-121",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 2000,
+          "reason": "Matched paid proof and policy amount; Finance exception applied"
+        }
+      ],
+      "allowed_cents": 2000,
+      "paid_cents": 0,
+      "balance_cents": 2000,
+      "decision_ids": [
+        "D-C121-2-claim-administration-3",
+        "D-C121-2-claim-budget_owner-3",
+        "D-C121-2-claim-supervisor-3"
+      ],
+      "next_owner": "Finance",
+      "reason": "Current reviews and accepted request agree",
+      "update_source": {
+        "source_id": "claim-updates",
+        "page": 6
+      },
+      "superseded_decision_ids": [
+        "D-C121-1-claim-administration-1",
+        "D-C121-1-claim-budget_owner-1",
+        "D-C121-1-claim-supervisor-1"
+      ],
+      "finance_exception": {
+        "officer": "FIN-01",
+        "cost_id": "COST-121",
+        "allowed_original_cents": 2000,
+        "covered_issues": "Travel cancellation",
+        "cancellation_id": "TC121",
+        "source_page": 6
+      }
+    },
+    {
+      "claim_id": "C24",
+      "revision": 1,
+      "trip_id": "T03",
+      "trip_revision": 1,
+      "status": "ready",
+      "lines": [
+        {
+          "cost_id": "COST-03",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "excluded",
+          "allowed_cents": 0,
+          "reason": "Prior cost obligation retained under C03; no duplicate reimbursement"
+        },
+        {
+          "cost_id": "COST-24",
+          "source_ids": [
+            "claim-updates",
+            "receipts",
+            "registers"
+          ],
+          "status": "supported",
+          "allowed_cents": 5000,
+          "reason": "Matched paid proof and policy amount"
+        }
+      ],
+      "allowed_cents": 5000,
+      "paid_cents": 0,
+      "balance_cents": 5000,
+      "decision_ids": [
+        "D-C24-1-claim-administration-3",
+        "D-C24-1-claim-budget_owner-3",
+        "D-C24-1-claim-supervisor-3"
+      ],
+      "next_owner": "Finance",
+      "reason": "Current reviews and accepted request agree",
+      "update_source": {
+        "source_id": "claim-updates",
+        "page": 3
+      },
+      "superseded_decision_ids": []
+    }
+  ],
+  "requests": [
+    {
+      "request_id": "REQ-C01",
+      "claim_id": "C01",
+      "revision": 1,
+      "amount_cents": 10000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C01-1-claim-administration-1",
+        "D-C01-1-claim-budget_owner-1",
+        "D-C01-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C02",
+      "claim_id": "C02",
+      "revision": 1,
+      "amount_cents": 54000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C02-1-claim-administration-1",
+        "D-C02-1-claim-budget_owner-1",
+        "D-C02-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C03",
+      "claim_id": "C03",
+      "revision": 1,
+      "amount_cents": 20000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C03-1-claim-administration-1",
+        "D-C03-1-claim-budget_owner-1",
+        "D-C03-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C04",
+      "claim_id": "C04",
+      "revision": 1,
+      "amount_cents": 10000,
+      "payee": "EMP-02",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C04-1-claim-administration-1",
+        "D-C04-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C05",
+      "claim_id": "C05",
+      "revision": 1,
+      "amount_cents": 100000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C05-1-claim-administration-1",
+        "D-C05-1-claim-budget_owner-1",
+        "D-C05-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C06",
+      "claim_id": "C06",
+      "revision": 1,
+      "amount_cents": 100001,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C06-1-claim-administration-1",
+        "D-C06-1-claim-budget_owner-1",
+        "D-C06-1-claim-supervisor-1",
+        "D-C06-1-claim-director-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C07",
+      "claim_id": "C07",
+      "revision": 1,
+      "amount_cents": 30000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C07-1-claim-administration-1",
+        "D-C07-1-claim-budget_owner-1",
+        "D-C07-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C11",
+      "claim_id": "C11",
+      "revision": 1,
+      "amount_cents": 6000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C11-1-claim-administration-1",
+        "D-C11-1-claim-budget_owner-1",
+        "D-C11-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C16",
+      "claim_id": "C16",
+      "revision": 1,
+      "amount_cents": 10000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C16-1-claim-administration-1",
+        "D-C16-1-claim-budget_owner-1",
+        "D-C16-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C17",
+      "claim_id": "C17",
+      "revision": 1,
+      "amount_cents": 10000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "accepted",
+      "decision_ids": [
+        "D-C17-1-claim-administration-1",
+        "D-C17-1-claim-budget_owner-1",
+        "D-C17-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C18",
+      "claim_id": "C18",
+      "revision": 1,
+      "amount_cents": 10000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "cancelled",
+      "decision_ids": [
+        "D-C18-1-claim-administration-1",
+        "D-C18-1-claim-budget_owner-1",
+        "D-C18-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C19",
+      "claim_id": "C19",
+      "revision": 1,
+      "amount_cents": 8000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C19-1-claim-administration-1",
+        "D-C19-1-claim-budget_owner-1",
+        "D-C19-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C20",
+      "claim_id": "C20",
+      "revision": 1,
+      "amount_cents": 10000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C20-1-claim-administration-1",
+        "D-C20-1-claim-budget_owner-1",
+        "D-C20-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C27",
+      "claim_id": "C27",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C27-1-claim-administration-1",
+        "D-C27-1-claim-budget_owner-1",
+        "D-C27-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C28",
+      "claim_id": "C28",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C28-1-claim-administration-1",
+        "D-C28-1-claim-budget_owner-1",
+        "D-C28-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C29",
+      "claim_id": "C29",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C29-1-claim-administration-1",
+        "D-C29-1-claim-budget_owner-1",
+        "D-C29-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C30",
+      "claim_id": "C30",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C30-1-claim-administration-1",
+        "D-C30-1-claim-budget_owner-1",
+        "D-C30-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C31",
+      "claim_id": "C31",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C31-1-claim-administration-1",
+        "D-C31-1-claim-budget_owner-1",
+        "D-C31-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C32",
+      "claim_id": "C32",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C32-1-claim-administration-1",
+        "D-C32-1-claim-budget_owner-1",
+        "D-C32-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C33",
+      "claim_id": "C33",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C33-1-claim-administration-1",
+        "D-C33-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C34",
+      "claim_id": "C34",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C34-1-claim-administration-1",
+        "D-C34-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C35",
+      "claim_id": "C35",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C35-1-claim-administration-1",
+        "D-C35-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C36",
+      "claim_id": "C36",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C36-1-claim-administration-1",
+        "D-C36-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C37",
+      "claim_id": "C37",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C37-1-claim-administration-1",
+        "D-C37-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C38",
+      "claim_id": "C38",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C38-1-claim-administration-1",
+        "D-C38-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C39",
+      "claim_id": "C39",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-05",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C39-1-claim-administration-1",
+        "D-C39-1-claim-budget_owner-1",
+        "D-C39-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C40",
+      "claim_id": "C40",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-05",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C40-1-claim-administration-1",
+        "D-C40-1-claim-budget_owner-1",
+        "D-C40-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C41",
+      "claim_id": "C41",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-05",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C41-1-claim-administration-1",
+        "D-C41-1-claim-budget_owner-1",
+        "D-C41-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C42",
+      "claim_id": "C42",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-05",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C42-1-claim-administration-1",
+        "D-C42-1-claim-budget_owner-1",
+        "D-C42-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C43",
+      "claim_id": "C43",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-05",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C43-1-claim-administration-1",
+        "D-C43-1-claim-budget_owner-1",
+        "D-C43-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C44",
+      "claim_id": "C44",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-05",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C44-1-claim-administration-1",
+        "D-C44-1-claim-budget_owner-1",
+        "D-C44-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C45",
+      "claim_id": "C45",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-06",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C45-1-claim-administration-1",
+        "D-C45-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C46",
+      "claim_id": "C46",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-06",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C46-1-claim-administration-1",
+        "D-C46-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C47",
+      "claim_id": "C47",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-06",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C47-1-claim-administration-1",
+        "D-C47-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C48",
+      "claim_id": "C48",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-06",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C48-1-claim-administration-1",
+        "D-C48-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C49",
+      "claim_id": "C49",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-06",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C49-1-claim-administration-1",
+        "D-C49-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C50",
+      "claim_id": "C50",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-06",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C50-1-claim-administration-1",
+        "D-C50-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C51",
+      "claim_id": "C51",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-07",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C51-1-claim-administration-1",
+        "D-C51-1-claim-budget_owner-1",
+        "D-C51-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C52",
+      "claim_id": "C52",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-07",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C52-1-claim-administration-1",
+        "D-C52-1-claim-budget_owner-1",
+        "D-C52-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C53",
+      "claim_id": "C53",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-07",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C53-1-claim-administration-1",
+        "D-C53-1-claim-budget_owner-1",
+        "D-C53-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C54",
+      "claim_id": "C54",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-07",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C54-1-claim-administration-1",
+        "D-C54-1-claim-budget_owner-1",
+        "D-C54-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C55",
+      "claim_id": "C55",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-07",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C55-1-claim-administration-1",
+        "D-C55-1-claim-budget_owner-1",
+        "D-C55-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C56",
+      "claim_id": "C56",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-07",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C56-1-claim-administration-1",
+        "D-C56-1-claim-budget_owner-1",
+        "D-C56-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C57",
+      "claim_id": "C57",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-08",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C57-1-claim-administration-1",
+        "D-C57-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C58",
+      "claim_id": "C58",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-08",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C58-1-claim-administration-1",
+        "D-C58-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C59",
+      "claim_id": "C59",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-08",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C59-1-claim-administration-1",
+        "D-C59-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C60",
+      "claim_id": "C60",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-08",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C60-1-claim-administration-1",
+        "D-C60-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C61",
+      "claim_id": "C61",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-08",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C61-1-claim-administration-1",
+        "D-C61-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C62",
+      "claim_id": "C62",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-08",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C62-1-claim-administration-1",
+        "D-C62-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C63",
+      "claim_id": "C63",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-09",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C63-1-claim-administration-1",
+        "D-C63-1-claim-budget_owner-1",
+        "D-C63-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C64",
+      "claim_id": "C64",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-09",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C64-1-claim-administration-1",
+        "D-C64-1-claim-budget_owner-1",
+        "D-C64-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C65",
+      "claim_id": "C65",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-09",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C65-1-claim-administration-1",
+        "D-C65-1-claim-budget_owner-1",
+        "D-C65-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C66",
+      "claim_id": "C66",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-09",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C66-1-claim-administration-1",
+        "D-C66-1-claim-budget_owner-1",
+        "D-C66-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C67",
+      "claim_id": "C67",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-09",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C67-1-claim-administration-1",
+        "D-C67-1-claim-budget_owner-1",
+        "D-C67-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C68",
+      "claim_id": "C68",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-09",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C68-1-claim-administration-1",
+        "D-C68-1-claim-budget_owner-1",
+        "D-C68-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C69",
+      "claim_id": "C69",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-10",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C69-1-claim-administration-1",
+        "D-C69-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C70",
+      "claim_id": "C70",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-10",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C70-1-claim-administration-1",
+        "D-C70-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C71",
+      "claim_id": "C71",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-10",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C71-1-claim-administration-1",
+        "D-C71-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C72",
+      "claim_id": "C72",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-10",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C72-1-claim-administration-1",
+        "D-C72-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C73",
+      "claim_id": "C73",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-10",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C73-1-claim-administration-1",
+        "D-C73-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C74",
+      "claim_id": "C74",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-10",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C74-1-claim-administration-1",
+        "D-C74-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C75",
+      "claim_id": "C75",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-11",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C75-1-claim-administration-1",
+        "D-C75-1-claim-budget_owner-1",
+        "D-C75-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C76",
+      "claim_id": "C76",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-11",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C76-1-claim-administration-1",
+        "D-C76-1-claim-budget_owner-1",
+        "D-C76-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C77",
+      "claim_id": "C77",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-11",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C77-1-claim-administration-1",
+        "D-C77-1-claim-budget_owner-1",
+        "D-C77-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C78",
+      "claim_id": "C78",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-11",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C78-1-claim-administration-1",
+        "D-C78-1-claim-budget_owner-1",
+        "D-C78-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C79",
+      "claim_id": "C79",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-11",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C79-1-claim-administration-1",
+        "D-C79-1-claim-budget_owner-1",
+        "D-C79-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C80",
+      "claim_id": "C80",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-11",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C80-1-claim-administration-1",
+        "D-C80-1-claim-budget_owner-1",
+        "D-C80-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C81",
+      "claim_id": "C81",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-12",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C81-1-claim-administration-1",
+        "D-C81-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C82",
+      "claim_id": "C82",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-12",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C82-1-claim-administration-1",
+        "D-C82-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C83",
+      "claim_id": "C83",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-12",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C83-1-claim-administration-1",
+        "D-C83-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C84",
+      "claim_id": "C84",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-12",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C84-1-claim-administration-1",
+        "D-C84-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C85",
+      "claim_id": "C85",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-12",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C85-1-claim-administration-1",
+        "D-C85-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C86",
+      "claim_id": "C86",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-12",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C86-1-claim-administration-1",
+        "D-C86-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C87",
+      "claim_id": "C87",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-13",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C87-1-claim-administration-1",
+        "D-C87-1-claim-budget_owner-1",
+        "D-C87-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C88",
+      "claim_id": "C88",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-13",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C88-1-claim-administration-1",
+        "D-C88-1-claim-budget_owner-1",
+        "D-C88-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C89",
+      "claim_id": "C89",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-13",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C89-1-claim-administration-1",
+        "D-C89-1-claim-budget_owner-1",
+        "D-C89-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C90",
+      "claim_id": "C90",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-13",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C90-1-claim-administration-1",
+        "D-C90-1-claim-budget_owner-1",
+        "D-C90-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C91",
+      "claim_id": "C91",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-13",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C91-1-claim-administration-1",
+        "D-C91-1-claim-budget_owner-1",
+        "D-C91-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C92",
+      "claim_id": "C92",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-13",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C92-1-claim-administration-1",
+        "D-C92-1-claim-budget_owner-1",
+        "D-C92-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C93",
+      "claim_id": "C93",
+      "revision": 1,
+      "amount_cents": 3500,
+      "payee": "EMP-14",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C93-1-claim-administration-1",
+        "D-C93-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C94",
+      "claim_id": "C94",
+      "revision": 1,
+      "amount_cents": 4500,
+      "payee": "EMP-14",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C94-1-claim-administration-1",
+        "D-C94-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C95",
+      "claim_id": "C95",
+      "revision": 1,
+      "amount_cents": 5500,
+      "payee": "EMP-14",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C95-1-claim-administration-1",
+        "D-C95-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C96",
+      "claim_id": "C96",
+      "revision": 1,
+      "amount_cents": 6500,
+      "payee": "EMP-14",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C96-1-claim-administration-1",
+        "D-C96-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C97",
+      "claim_id": "C97",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-14",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C97-1-claim-administration-1",
+        "D-C97-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C98",
+      "claim_id": "C98",
+      "revision": 1,
+      "amount_cents": 8500,
+      "payee": "EMP-14",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C98-1-claim-administration-1",
+        "D-C98-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C99",
+      "claim_id": "C99",
+      "revision": 1,
+      "amount_cents": 99999,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C99-1-claim-administration-1",
+        "D-C99-1-claim-budget_owner-1",
+        "D-C99-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C100",
+      "claim_id": "C100",
+      "revision": 1,
+      "amount_cents": 100000,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C100-1-claim-administration-1",
+        "D-C100-1-claim-budget_owner-1",
+        "D-C100-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C101",
+      "claim_id": "C101",
+      "revision": 1,
+      "amount_cents": 100001,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C101-1-claim-administration-1",
+        "D-C101-1-claim-budget_owner-1",
+        "D-C101-1-claim-supervisor-1",
+        "D-C101-1-claim-director-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C102",
+      "claim_id": "C102",
+      "revision": 1,
+      "amount_cents": 14999,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C102-1-claim-administration-1",
+        "D-C102-1-claim-budget_owner-1",
+        "D-C102-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C103",
+      "claim_id": "C103",
+      "revision": 1,
+      "amount_cents": 15000,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C103-1-claim-administration-1",
+        "D-C103-1-claim-budget_owner-1",
+        "D-C103-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C104",
+      "claim_id": "C104",
+      "revision": 1,
+      "amount_cents": 15000,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C104-1-claim-administration-1",
+        "D-C104-1-claim-budget_owner-1",
+        "D-C104-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C105",
+      "claim_id": "C105",
+      "revision": 1,
+      "amount_cents": 3999,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C105-1-claim-administration-1",
+        "D-C105-1-claim-budget_owner-1",
+        "D-C105-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C106",
+      "claim_id": "C106",
+      "revision": 1,
+      "amount_cents": 4000,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C106-1-claim-administration-1",
+        "D-C106-1-claim-budget_owner-1",
+        "D-C106-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C107",
+      "claim_id": "C107",
+      "revision": 1,
+      "amount_cents": 4000,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C107-1-claim-administration-1",
+        "D-C107-1-claim-budget_owner-1",
+        "D-C107-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C108",
+      "claim_id": "C108",
+      "revision": 1,
+      "amount_cents": 208,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C108-1-claim-administration-1",
+        "D-C108-1-claim-budget_owner-1",
+        "D-C108-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C109",
+      "claim_id": "C109",
+      "revision": 1,
+      "amount_cents": 208,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C109-1-claim-administration-1",
+        "D-C109-1-claim-budget_owner-1",
+        "D-C109-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C110",
+      "claim_id": "C110",
+      "revision": 1,
+      "amount_cents": 2500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C110-1-claim-administration-1",
+        "D-C110-1-claim-budget_owner-1",
+        "D-C110-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C111",
+      "claim_id": "C111",
+      "revision": 1,
+      "amount_cents": 2500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C111-1-claim-administration-1",
+        "D-C111-1-claim-budget_owner-1",
+        "D-C111-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C115",
+      "claim_id": "C115",
+      "revision": 1,
+      "amount_cents": 1500,
+      "payee": "EMP-03",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C115-1-claim-administration-1",
+        "D-C115-1-claim-budget_owner-1",
+        "D-C115-1-claim-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C120",
+      "claim_id": "C120",
+      "revision": 1,
+      "amount_cents": 7500,
+      "payee": "EMP-04",
+      "currency": "EUR",
+      "status": "settled",
+      "decision_ids": [
+        "D-C120-1-claim-administration-1",
+        "D-C120-1-claim-budget_owner-supervisor-1"
+      ]
+    },
+    {
+      "request_id": "REQ-C09",
+      "claim_id": "C09",
+      "revision": 2,
+      "amount_cents": 8000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "accepted",
+      "decision_ids": [
+        "D-C09-2-claim-administration-3",
+        "D-C09-2-claim-budget_owner-3",
+        "D-C09-2-claim-supervisor-3"
+      ]
+    },
+    {
+      "request_id": "REQ-C12",
+      "claim_id": "C12",
+      "revision": 2,
+      "amount_cents": 7000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "accepted",
+      "decision_ids": [
+        "D-C12-2-claim-administration-3",
+        "D-C12-2-claim-budget_owner-3",
+        "D-C12-2-claim-supervisor-3"
+      ]
+    },
+    {
+      "request_id": "REQ-C24",
+      "claim_id": "C24",
+      "revision": 1,
+      "amount_cents": 5000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "accepted",
+      "decision_ids": [
+        "D-C24-1-claim-administration-3",
+        "D-C24-1-claim-budget_owner-3",
+        "D-C24-1-claim-supervisor-3"
+      ]
+    },
+    {
+      "request_id": "REQ-C121",
+      "claim_id": "C121",
+      "revision": 2,
+      "amount_cents": 2000,
+      "payee": "EMP-01",
+      "currency": "EUR",
+      "status": "accepted",
+      "decision_ids": [
+        "D-C121-2-claim-administration-3",
+        "D-C121-2-claim-budget_owner-3",
+        "D-C121-2-claim-supervisor-3"
+      ]
+    }
+  ],
+  "travel_cancellations": [
+    {
+      "cancellation_id": "TC122",
+      "target_type": "trip",
+      "trip_id": "T122",
+      "trip_revision": 1,
+      "permit_id": "P122",
+      "permit_revision": 1,
+      "status": "confirmed",
+      "admitted_cancellation_event_ids": [
+        "TC122-requested",
+        "TC122-confirmed"
+      ],
+      "requested_at": "2026-09-10T09:00:00Z",
+      "confirmed_at": "2026-09-12T09:00:00Z",
+      "effective_at": "2026-09-12T09:00:00Z",
+      "affected_claim_ids": [],
+      "original_request_ids": [],
+      "financial_status": "no-financial-effect",
+      "next_owner": null,
+      "reason": "Supervisor confirmed; no financial effect observed",
+      "issue_record_ids": []
+    },
+    {
+      "cancellation_id": "TC121",
+      "target_type": "permit",
+      "trip_id": "T121",
+      "trip_revision": 1,
+      "permit_id": "P121",
+      "permit_revision": 1,
+      "status": "confirmed",
+      "admitted_cancellation_event_ids": [
+        "TC121-requested",
+        "TC121-confirmed"
+      ],
+      "requested_at": "2026-09-10T10:00:00Z",
+      "confirmed_at": "2026-09-12T10:00:00Z",
+      "effective_at": "2026-09-12T10:00:00Z",
+      "affected_claim_ids": [
+        "C121"
+      ],
+      "original_request_ids": [],
+      "financial_status": "resolved",
+      "next_owner": null,
+      "reason": "Bound cost disposition, current reviews and Finance state agree",
+      "issue_record_ids": []
+    },
+    {
+      "cancellation_id": "TC018",
+      "target_type": "trip",
+      "trip_id": "T18",
+      "trip_revision": 1,
+      "permit_id": null,
+      "permit_revision": null,
+      "status": "confirmed",
+      "admitted_cancellation_event_ids": [
+        "TC018-requested",
+        "TC018-confirmed"
+      ],
+      "requested_at": "2026-09-12T09:00:00Z",
+      "confirmed_at": "2026-09-12T10:00:00Z",
+      "effective_at": "2026-09-12T10:00:00Z",
+      "affected_claim_ids": [
+        "C18"
+      ],
+      "original_request_ids": [
+        "REQ-C18"
+      ],
+      "financial_status": "unresolved",
+      "next_owner": "Finance",
+      "reason": "Supervisor confirmed; Finance disposition pending",
+      "issue_record_ids": [
+        "cancellation-TC018-costs"
+      ]
+    },
+    {
+      "cancellation_id": "TC019",
+      "target_type": "trip",
+      "trip_id": "T19",
+      "trip_revision": 1,
+      "permit_id": null,
+      "permit_revision": null,
+      "status": "confirmed",
+      "admitted_cancellation_event_ids": [
+        "TC019-requested",
+        "TC019-confirmed"
+      ],
+      "requested_at": "2026-09-13T08:00:00Z",
+      "confirmed_at": "2026-09-13T09:00:00Z",
+      "effective_at": "2026-09-13T09:00:00Z",
+      "affected_claim_ids": [
+        "C19"
+      ],
+      "original_request_ids": [
+        "REQ-C19"
+      ],
+      "financial_status": "unresolved",
+      "next_owner": "Finance",
+      "reason": "Supervisor confirmed; financial disposition pending",
+      "issue_record_ids": [
+        "cancellation-TC019-costs"
+      ]
+    }
+  ],
+  "admitted_event_ids": [
+    "F-C01-accepted",
+    "F-C02-accepted",
+    "F-C03-accepted",
+    "F-C04-accepted",
+    "F-C05-accepted",
+    "F-C06-accepted",
+    "F-C07-accepted",
+    "F-C11-accepted",
+    "F-C16-accepted",
+    "F-C17-accepted",
+    "F-C18-accepted",
+    "F-C19-accepted",
+    "F-C20-accepted",
+    "F-C27-accepted",
+    "F-C28-accepted",
+    "F-C29-accepted",
+    "F-C30-accepted",
+    "F-C31-accepted",
+    "F-C32-accepted",
+    "F-C33-accepted",
+    "F-C34-accepted",
+    "F-C35-accepted",
+    "F-C36-accepted",
+    "F-C37-accepted",
+    "F-C38-accepted",
+    "F-C39-accepted",
+    "F-C40-accepted",
+    "F-C41-accepted",
+    "F-C42-accepted",
+    "F-C43-accepted",
+    "F-C44-accepted",
+    "F-C45-accepted",
+    "F-C46-accepted",
+    "F-C47-accepted",
+    "F-C48-accepted",
+    "F-C49-accepted",
+    "F-C50-accepted",
+    "F-C51-accepted",
+    "F-C52-accepted",
+    "F-C53-accepted",
+    "F-C54-accepted",
+    "F-C55-accepted",
+    "F-C56-accepted",
+    "F-C57-accepted",
+    "F-C58-accepted",
+    "F-C59-accepted",
+    "F-C60-accepted",
+    "F-C61-accepted",
+    "F-C62-accepted",
+    "F-C63-accepted",
+    "F-C64-accepted",
+    "F-C65-accepted",
+    "F-C66-accepted",
+    "F-C67-accepted",
+    "F-C68-accepted",
+    "F-C69-accepted",
+    "F-C70-accepted",
+    "F-C71-accepted",
+    "F-C72-accepted",
+    "F-C73-accepted",
+    "F-C74-accepted",
+    "F-C75-accepted",
+    "F-C76-accepted",
+    "F-C77-accepted",
+    "F-C78-accepted",
+    "F-C79-accepted",
+    "F-C80-accepted",
+    "F-C81-accepted",
+    "F-C82-accepted",
+    "F-C83-accepted",
+    "F-C84-accepted",
+    "F-C85-accepted",
+    "F-C86-accepted",
+    "F-C87-accepted",
+    "F-C88-accepted",
+    "F-C89-accepted",
+    "F-C90-accepted",
+    "F-C91-accepted",
+    "F-C92-accepted",
+    "F-C93-accepted",
+    "F-C94-accepted",
+    "F-C95-accepted",
+    "F-C96-accepted",
+    "F-C97-accepted",
+    "F-C98-accepted",
+    "F-C99-accepted",
+    "F-C100-accepted",
+    "F-C101-accepted",
+    "F-C102-accepted",
+    "F-C103-accepted",
+    "F-C104-accepted",
+    "F-C105-accepted",
+    "F-C106-accepted",
+    "F-C107-accepted",
+    "F-C108-accepted",
+    "F-C109-accepted",
+    "F-C110-accepted",
+    "F-C111-accepted",
+    "F-C115-accepted",
+    "F-C120-accepted",
+    "F-C01-1",
+    "F-C02-1",
+    "F-C03-1",
+    "F-C04-1",
+    "F-C05-1",
+    "F-C06-1",
+    "F-C07-1",
+    "F-C11-1",
+    "F-C16-1",
+    "F-C17-1",
+    "F-C18-1",
+    "F-C19-1",
+    "F-C20-1",
+    "F-C27-1",
+    "F-C28-1",
+    "F-C29-1",
+    "F-C30-1",
+    "F-C31-1",
+    "F-C32-1",
+    "F-C33-1",
+    "F-C34-1",
+    "F-C35-1",
+    "F-C36-1",
+    "F-C37-1",
+    "F-C38-1",
+    "F-C39-1",
+    "F-C40-1",
+    "F-C41-1",
+    "F-C42-1",
+    "F-C43-1",
+    "F-C44-1",
+    "F-C45-1",
+    "F-C46-1",
+    "F-C47-1",
+    "F-C48-1",
+    "F-C49-1",
+    "F-C50-1",
+    "F-C51-1",
+    "F-C52-1",
+    "F-C53-1",
+    "F-C54-1",
+    "F-C55-1",
+    "F-C56-1",
+    "F-C57-1",
+    "F-C58-1",
+    "F-C59-1",
+    "F-C60-1",
+    "F-C61-1",
+    "F-C62-1",
+    "F-C63-1",
+    "F-C64-1",
+    "F-C65-1",
+    "F-C66-1",
+    "F-C67-1",
+    "F-C68-1",
+    "F-C69-1",
+    "F-C70-1",
+    "F-C71-1",
+    "F-C72-1",
+    "F-C73-1",
+    "F-C74-1",
+    "F-C75-1",
+    "F-C76-1",
+    "F-C77-1",
+    "F-C78-1",
+    "F-C79-1",
+    "F-C80-1",
+    "F-C81-1",
+    "F-C82-1",
+    "F-C83-1",
+    "F-C84-1",
+    "F-C85-1",
+    "F-C86-1",
+    "F-C87-1",
+    "F-C88-1",
+    "F-C89-1",
+    "F-C90-1",
+    "F-C91-1",
+    "F-C92-1",
+    "F-C93-1",
+    "F-C94-1",
+    "F-C95-1",
+    "F-C96-1",
+    "F-C97-1",
+    "F-C98-1",
+    "F-C99-1",
+    "F-C100-1",
+    "F-C101-1",
+    "F-C102-1",
+    "F-C103-1",
+    "F-C104-1",
+    "F-C105-1",
+    "F-C106-1",
+    "F-C107-1",
+    "F-C108-1",
+    "F-C109-1",
+    "F-C110-1",
+    "F-C111-1",
+    "F-C115-1",
+    "F-C120-1",
+    "F-C16-2",
+    "F-C17-2",
+    "F-C18-2",
+    "F-C19-2",
+    "F-C20-2",
+    "F-C09-accepted",
+    "F-C12-accepted",
+    "F-C24-accepted",
+    "F-C120-2",
+    "F-C121-accepted"
+  ],
+  "issues": [
+    {
+      "record_id": "claim-C08-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C10-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C15-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C21-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C22-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C23-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C25-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C26-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C110-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C111-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C112-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C113-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C114-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C116-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C117-r1",
+      "reason": "Line evidence or monetary basis unresolved",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C118-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C119-r1",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "cancellation-TC018-costs",
+      "reason": "Cancellation has an affected cost or commitment",
+      "owner": "Finance",
+      "resolution_needed": "Provide cost and accepted-request disposition after supervisor confirmation"
+    },
+    {
+      "record_id": "finance-C20-overpayment",
+      "reason": "Confirmed payment exceeds current supported obligation",
+      "owner": "Finance",
+      "resolution_needed": "Confirm overpayment resolution or authorized adjustment"
+    },
+    {
+      "record_id": "claim-C20-r1",
+      "reason": "Post-payment adjustment or overpayment requires explicit Finance resolution",
+      "owner": "Finance",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "finance-C110-unknown-entitlement",
+      "reason": "Confirmed payment has no supported entitlement yet",
+      "owner": "Finance",
+      "resolution_needed": "Reconcile actual transfer after Travel Administration establishes entitlement"
+    },
+    {
+      "record_id": "finance-C111-unknown-entitlement",
+      "reason": "Confirmed payment has no supported entitlement yet",
+      "owner": "Finance",
+      "resolution_needed": "Reconcile actual transfer after Travel Administration establishes entitlement"
+    },
+    {
+      "record_id": "cancellation-TC019-costs",
+      "reason": "Cancellation affects paid costs or commitments",
+      "owner": "Finance",
+      "resolution_needed": "Provide current cost disposition and required Finance resolution"
+    },
+    {
+      "record_id": "claim-C18-r2",
+      "reason": "Required current claim approvals missing",
+      "owner": "Travel Administration",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    },
+    {
+      "record_id": "claim-C19-r2",
+      "reason": "Current cancellation cost disposition or cancellation-aware review missing",
+      "owner": "Finance",
+      "resolution_needed": "Supply current evidence, approval or Finance resolution"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261127-stage6-replay",
+  "source_snapshot": "batches/batch-4.json",
+  "reason": "Stage 6 output and verification code now derives counts and wording from the run rather than embedding case-specific results; retained source bytes are identical",
+  "superseded_sha256": "9296ee1b51ef6ce8bc62d72e7e1243226473471c9b27bb39ff1224fcd98bc48b"
+}
