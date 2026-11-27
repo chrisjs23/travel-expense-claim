@@ -4,7 +4,7 @@ A local [Agent Skill](skills/travel-expense-claim/SKILL.md) for Alderbridge Cons
 
 The original [Project D task](https://private-pecorino-70e.notion.site/Travel-expense-claim-Task-and-submission-3da0b700541e81249039eff895f77c98), [template repository](https://github.com/GitRollTraining/travel-expense-claim), [snapshot schema](snapshot.schema.json), [Entire setup lesson](https://classroom.google.com/c/ODcyMjA4NTkwNDk2/m/ODc0NzI2NzQzMzQ2/details), and [Project D in Work Sim](https://work-sim.catalyte.ai/s/project-d-travel-expense-claim) remain the entry points for scope and assessment.
 
-**Interview rule.** You conduct the stakeholder interview yourself, and the questions are yours. Do not connect a coding agent or any other AI to the interview to run, script, or automate it. Export each session as its original complete Work Sim Markdown under `interviews/`; do not rewrite it. If an export is unavailable, contact the facilitator. The retained [first interview export](interviews/project-d-travel-expense-claim-interview1.md) is the only session currently in scope.
+**Interview rule.** You conduct the stakeholder interview yourself, and the questions are yours. Do not connect a coding agent or any other AI to the interview to run, script, or automate it. Export each session as its original complete Work Sim Markdown under `interviews/`; do not rewrite it. If an export is unavailable, contact the facilitator. The [complete interview export](interviews/project-d-travel-expense-claim-interview2.md) includes the five source locations and the follow-up on Finance decisions, handoff totals and workbook revisions.
 
 ## Setup
 
@@ -18,6 +18,8 @@ python3 -m venv .venv
 The pinned dependencies are `pypdf`, `openpyxl`, `jsonschema` and `pytest`. Processing uses local files and does not send requests or payments. `capture.py` needs network access to the five public native locations and attempts each one independently.
 
 ## Current retained result
+
+The [audit revision plan](PLAN.md#audit-revision-process) tracks corrections to the results below. The Stage 6 figures describe the sealed historical replay. Stage 8 provides regression tests for the discrepancies found in that replay.
 
 [`run-20261127-stage6-final-replay`](artifacts/runs/run-20261127-stage6-final-replay/report.md) is the current labelled offline replay. Its `sources.json` binds all five retained source bytes; `replay.json` links the earlier sealed runs and explains the corrected snapshot chain. `batches/batch-1-intake.json` has a null predecessor; batches 1–4 each bind the preceding snapshot. [claims.csv](artifacts/runs/run-20261127-stage6-final-replay/claims.csv), [report.md](artifacts/runs/run-20261127-stage6-final-replay/report.md), and [repair-queue-history.json](artifacts/runs/run-20261127-stage6-final-replay/repair-queue-history.json) are derived from the same final state. Per-batch queue views are named `repair-queue-batch-1.json` through `repair-queue-batch-4.json`.
 
@@ -34,7 +36,7 @@ PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-cl
 PYTHONPATH=skills/travel-expense-claim .venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261127-stage6-final-replay
 ```
 
-Expect 45 passing tests, `Verified 5/5 retained sources`, a five-snapshot/121-claim inventory with `byte-identical offline replay`, and `Verified or wrote 7 outputs`. The last command is an idempotent retry when outputs match. Manually compare C01, C18, C110 and C111 in the CSV with batch 4; inspect the report's totals and unresolved owners; compare the cited events with the retained workbook and PDF binders. Automated hashes establish byte identity, not semantic completeness of native exports.
+At the Stage 8 baseline, pytest reports 46 passes and five expected failures from the new audit regressions. Its exit status is 1. The [Stage 8 manual checks](PLAN.md#stage-8) identify each failure and its source records. The retained-run commands should report `Verified 5/5 retained sources`, a five-snapshot/121-claim inventory with `byte-identical offline replay`, and `Verified or wrote 7 outputs`. The last command verifies matching outputs on retry. Compare C01, C18, C110 and C111 in the CSV with batch 4 and the underlying workbook and PDF binders.
 
 ## Start a fresh run
 

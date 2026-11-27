@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-INTERVIEW = Path("interviews/project-d-travel-expense-claim-interview1.md")
+INTERVIEW = Path("interviews/project-d-travel-expense-claim-interview2.md")
 SOURCES = (
     ("policy", "Travel Reimbursement Policy", "notion", "policy.json"),
     ("initial-claims", "Initial Claim Binder", "pdf", "initial-claims.pdf"),

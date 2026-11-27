@@ -32,10 +32,17 @@ class Response:
 
 
 class CaptureTest(unittest.TestCase):
+    def test_interview_links_match_the_five_retained_native_locations(self):
+        root = Path(__file__).resolve().parents[1]
+        manifest_path = root / "artifacts/runs/run-20261127-stage6-final-replay/sources.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(capture.source_links(root / capture.INTERVIEW),
+                         {item["source_id"]: item["url"] for item in manifest["files"]})
+
     def test_all_five_attempted_and_failures_do_not_stop_capture(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            interview = root / "interviews/project-d-travel-expense-claim-interview1.md"
+            interview = root / capture.INTERVIEW
             interview.parent.mkdir()
             interview.write_text("\n".join(
                 f"[{label}](https://example.org/{'spreadsheets/d/' if kind == 'xlsx' else 'file/d/'}"

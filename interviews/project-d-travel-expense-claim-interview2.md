@@ -1,6 +1,6 @@
 # Project D — Travel Expense Claim Interview
 
-Participant: Chris · Exported: 11/27/2026, 1:57:44 PM
+Participant: Chris · Exported: 11/27/2026, 5:22:50 PM
 
 ## Travel Administration Lead · Travel Administration Lead
 
@@ -229,3 +229,35 @@ That's all for now.
 **Travel Administration Lead** · Voice · 01:57 PM
 
 Thank you for your questions today, and feel free to reach out if you need anything else.
+
+**Chris** · Voice · 05:19 PM
+
+Hello again. I need to ask some follow-up questions.
+
+**Travel Administration Lead** · Voice · 05:19 PM
+
+I'm ready for your follow-up questions. Which part of the workflow would you like to dive into now?
+
+**Chris** · Voice · 05:20 PM
+
+I need some clarification on who records an employee explanation, who verifies it, and then when finance must issue a disposition. I'd also like to confirm which handoff totals operation uses.
+
+**Travel Administration Lead** · Voice · 05:20 PM
+
+I record the employee explanation during my administration review, but Finance verifies it and makes the discretionary decision. Finance must issue a disposition when a cancellation affects paid costs or for eligibility exceptions. For handoffs, I use the net confirmed payment less refunds compared to the authorized entitlement.
+
+**Chris** · Voice · 05:21 PM
+
+What native workbook revision evidence is available beyond the internal SRCD3 label?
+
+**Travel Administration Lead** · Voice · 05:21 PM
+
+The SRC-D-3 label applies to the entire business record set. There are no separate version dimensions for the workbook tabs themselves, unlike the claim or decision updates.
+
+**Chris** · Voice · 05:22 PM
+
+Okay, that's all I need.
+
+**Travel Administration Lead** · Voice · 05:22 PM
+
+Goodbye, and I hope your project goes smoothly.

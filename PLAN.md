@@ -1,6 +1,6 @@
 # Travel expense claim implementation plan
 
-**Status: Approved. Stages 1–7 complete.**
+**Stages 1–7 complete. Audit revisions underway. Stage 8 is ready for manual verification.**
 
 ## Project overview and objectives
 
@@ -9,7 +9,7 @@ Build a reusable local Agent Skill for Alderbridge Travel Administration. Given 
 ## Current implementation status
 
 - [README.md](README.md) now documents setup, fresh capture, retained replay, verification and handoff while preserving the original entry links and human-only interview rule. [REQUIREMENTS.md](REQUIREMENTS.md) defines delivery scope; [snapshot.schema.json](snapshot.schema.json) is the supplied Draft 2020-12 contract for `travel-claim-snapshot/2`.
-- [Chris’s first interview export](interviews/project-d-travel-expense-claim-interview1.md) is tracked and is the only session currently in scope. It retains the original Work Sim wording, metadata and five native source links.
+- The [cumulative interview export](interviews/project-d-travel-expense-claim-interview2.md) contains the original participant messages, five native source links and the follow-up. Stage 8 uses this final Work Sim export for the session.
 - The local Skill, pinned dependency manifest, tests and all supplied batch outputs exist. `run-20261127-stage6-final-replay` is the current hash-bound result; earlier runs remain linked history. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
 - Project instructions, configured implementer and Entire hooks are present. Stage commits through `9fd67ac` have actual `Entire-Checkpoint` trailers. Verify the final checkpoint and remote availability with the submitted revision.
 
@@ -42,6 +42,20 @@ Four choices belong to Chris in the captured coding conversation. Before impleme
 | 6. Verify full delivery and replay · needs 1–5 | Run across every supplied record and batch. Deliver sealed snapshots, current `claims.csv`, operations `report.md` and linked repair history. Verify labelled offline replay, retries, prior-state failures and partial results. | Apply the checks below to the primary run. Compare the retained source inventory with processed subjects/events and owned issues. Demonstrate stable event/obligation identity and money on replay, and a linked new run when sealed content would change. | Complete and manually verified in `run-20261127-stage6-final-replay`. |
 | 7. Package and hand off · needs 6 | Finish `skills/travel-expense-claim/SKILL.md` and README with setup, invocation, exact batch/replay/check commands, boundaries, failure behavior and support. Include original interviews and outputs in the submitted revision. | Exercise documented commands from a clean checkout with documented dependencies. Verify facilitator-readable exports in the pushed revision, matching Entire checkpoint/session evidence, and an honest list of partial results, limitations and unrun checks. | Complete; clean checkout and pushed-revision evidence recorded below. |
 
+## Audit revision process
+
+Use commit `7c3b22d` and `run-20261127-stage6-final-replay` as the pre-fix baseline. The [follow-up interview](interviews/project-d-travel-expense-claim-interview2.md) assigns recording of employee explanations to Administration and verification and discretionary disposition to Finance. Paid costs affected by cancellation and eligibility exceptions require Finance disposition. Operations compares authorized entitlement with confirmed transfers less linked confirmed refunds. The workbook belongs to record set SRC-D-3. Its tabs share that revision, while claim and decision revisions are independent.
+
+For each major change, run the targeted checks, record results under the next Stage heading after Stage 7, and give Chris the exact commands, expected results and source records to inspect. Wait for his manual verification before starting the next stage. The primary agent owns business interpretation, reviews any delegated diff and runs final checks. The configured lower-cost implementer can take a bounded parser, renderer or test change once inputs and acceptance criteria are known. Record Chris’s own choices as they occur in the coding conversation, including his accepted delivery scope after inspecting the corrected financial result.
+
+| Stage | Implementation | Manual verification before advancing |
+| --- | --- | --- |
+| 8. Interview and audit baseline | Switch fresh capture to the cumulative export and confirm its five URLs. Reproduce the priority eligibility, Finance and reporting failures against temporary rebuilt snapshots. | Compare the export to its predecessor and compare C110/C111, F-C01-1, F-C19-3 and the five held balances with the binders, registers and report. Commands and observed failures appear in the Stage 8 entry below. |
+| 9. Eligibility, permits and budget | Apply EUR at 1, exact payment-date FX for other currencies, per-cost first filing dates, payment-before-filing checks and scoped exceptions consistently across revisions. Preserve concurrent findings. Validate permit timing, exact subject, reviewer and packet. Compute available funds from allocation, net settlements and remaining commitments including accepted requests. Close fully excluded, financially clean claims with a non-payment reason. | Trace C110/C111 at EUR 25 each. Compare C12 before and after its exception, C112 after the deadline, C113 before payment, T10’s late permit, T25’s missing permit and C15/C118’s zeroes. Reconcile the Budget tab with Finance acceptances, avoiding double counting of settled commitments. Check C01/C02 and director threshold cases as controls. |
+| 10. Finance, corrections and cancellations | Compare immutable event payloads within and across batches. Keep admitted money and block closure on an open conflict. Check current authority, obligation, net paid and required resolution together. Tie duplicate-cost exclusions to a committed or settled obligation. Pause readiness on a requested cancellation and observe original requests across reassignment or cancellation. | Compare the exact and conflicting F-C01-1 redeliveries, F-C19-3 refund, C24’s C03 obligation and C18’s late EUR 100 transfer. Compare requested and confirmed cancellation snapshots. TC122 must stay claimless. |
+| 11. Repair queue and handoff | Preserve the return, missing fact, owner and expected evidence for each item. Record ownership and reason changes under stable IDs. Validate a partial response against a retained record. Report approved entitlement, net paid and their difference, separately identifying held estimates, accepted commitments and outstanding accepted balances. Show permit IDs and actual fresh/replay provenance. | Trace C21’s funding return to LEAD-01, C117’s eligibility question to Finance, C08’s missing payment proof and C119’s missing director response. Compare a partial queue update before and after its source batch. Reconcile report amounts to dated Finance events and request IDs. Verify permit P121 and the report wording for both input modes. |
+| 12. Corrective delivery and provenance | Verify the complete replay ancestry. Document the Stage 4 path/hash correction in a linked erratum. Produce a new labelled run from retained inputs, preserve source observation times, render the delivery, and update the README and Skill from verified results. Record the set-wide workbook revision separately from HTTP metadata. | Resolve each predecessor and replay path/hash, including the Stage 4 batch-2 hash. Compare all changed claims with sources, reconcile CSV/report/queues and verify repeatability from a clean checkout. Record outstanding human decisions, including C18, and verify the interview and checkpoint against the submitted revision at handoff. |
+
 ## Acceptance criteria and verification strategy
 
 - Validate every snapshot with the unmodified schema. Recompute source and predecessor path/hash pairs from retained bytes. No file hashes itself. Verify source-piece IDs, decision/request relationships, original request IDs and issue references against their targets. Finance `admitted_event_ids` and cancellation activity IDs stay separate.
@@ -56,7 +70,7 @@ The primary agent owns source interpretation, the four conversations with Chris,
 
 ## Known risks, assumptions, and unresolved questions
 
-- **Export coverage.** Chris confirmed the existing interview is the only session in scope for now. If Chris later supplies an updated original export for that session, use its final complete version. If a follow-up is a separate session, retain its own complete export alongside the first. Revisit affected plan decisions when new evidence arrives.
+- **Export coverage.** The cumulative export includes the 05:19–05:22 PM follow-up. Revisit any affected rule if a future interview or authorized source changes it.
 - **Access and interpretation.** All five links are known. Page/tab completeness, source versions, exact calendar/deadline and FX/cap rules, event ordering, authorized identities, and actual exception coverage need native evidence. Confirm these during stage 1 and raise specific residual gaps with the lead or facilitator. Never infer missing business rules from the schema.
 - **Implementation assumption.** Python and local files should suffice. Confirm native exports preserve workbook precision/history and readable PDF/Notion content before selecting parsers. If a route yields only previews or partial fields, retain the usable portion and explicitly identify the missing scope.
 - **Authority and delivery.** Later batches are fixed inputs, independent of local drafts. Chris owns the four evidence-based choices. If a real case cannot finish, record the unresolved step, owner and resumption evidence in the handoff.
@@ -134,3 +148,27 @@ Completed after Chris verified Stage 6; Stage 6 was committed as `9fd67ac`. `ski
 The documented commands were exercised from a clean local Git clone at commit `c82ed87`: Python 3.10 virtual environment creation, installation from `requirements-stage2.txt`, 45 passing tests, five verified retained sources, five-snapshot byte-identical offline replay, and idempotent verification of seven outputs. The initial dependency install failed under network sandboxing; the same command succeeded with network permission. No fresh native capture was claimed during this clean-checkout replay. `c82ed87` has actual Entire checkpoint `01M8FENKJ0Q1G6HFX7CECCCCQC`, visible through `entire checkpoint explain`. The submission was pushed through `a9a45dc`; remote `refs/heads/main` matched that commit, and `git ls-remote` showed its Entire checkpoint ref `refs/entire/checkpoints/BX/01M8FEX7V7J7KFCPJ24BS735BX` plus the earlier stage checkpoints. `entire checkpoint list --outgoing --json` then showed an empty queue. `git ls-tree` confirmed the original interview, Skill, final CSV and report in the pushed revision. The final PLAN-only progress commit and its push follow this recorded checkpoint.
 
 For every stage, record the run, batch, check or commit reference. If blocked, record the affected scope, owner and next evidence needed.
+
+### Stage 8
+
+Implemented the interview update and first audit regression checks against the Stage 7 baseline at `7c3b22d`. The 5:22 PM export has all earlier participant messages and the follow-up in one original file. Its SHA-256 is `b479b8ab1cde8e5ab6c7762a954cbe7d0b7a305304dffcdd4139b1027a3e51ba`. Capture now uses that export. The new capture test compares its five native URLs with the retained manifest. The configured lower-cost implementer was assigned the bounded regression tests and returned without edits. The primary agent implemented and checked them directly.
+
+`tests/test_audit_regressions.py` rebuilds all four batches in a temporary directory from the retained inputs. The EUR cases check exact claim decisions, payees, request amounts and Finance event IDs. The two Finance replay variations change in-memory copies of source rows. The handoff check confirms the five held subjects have no request and each active final obligation in the fixture is paid. All five regression cases reproduced the expected defects. The other 46 tests passed, including the new capture test, and all five retained sources verified. The sealed run remains the historical comparison. Stage 9 awaits Chris’s manual verification.
+
+Run these commands from the repository root using the Python environment in the [README setup](README.md#setup).
+
+```bash
+sha256sum interviews/project-d-travel-expense-claim-interview2.md
+git show 7c3b22d:interviews/project-d-travel-expense-claim-interview1.md | diff -u - interviews/project-d-travel-expense-claim-interview2.md
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests --ignore=tests/test_audit_regressions.py
+.venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage6-final-replay
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests/test_audit_regressions.py --tb=short
+```
+
+The first two commands should show the recorded hash, a later export timestamp and eight appended participant messages. The diff exits 1 for those differences. Expect 46 passing tests, five verified files, then five failing audit cases. Verify the failure reasons as follows before authorizing Stage 9.
+
+1. In the retained Receipt binder (pages 93–94) and workbook, check C110/C111 against Merchant payments rows 190–191, Review ledger rows 284–289 and Finance activity rows 215–218. Each has EUR 25 paid in the source currency, approvals, acceptance and settlement. POL-2026.2 specifies EUR uses 1. The current result for each has 2,500 cents paid, blank entitlement and a hold.
+2. In Finance activity, compare rows 6 and 31 for F-C01-1. The actual deliveries both say EUR 100. The test changes only the later amount to EUR 101 and reproduces an open Finance issue alongside a closed claim. Row 24 contains the EUR 20 F-C19-3 refund. Delivering it twice within batch 4 currently raises `KeyError` for that ID.
+3. In the retained [claims CSV](artifacts/runs/run-20261127-stage6-final-replay/claims.csv), sum the positive balances for C10, C21, C25, C26 and C119. They total 137,001 cents. Cross-check the five IDs against the [final request list](artifacts/runs/run-20261127-stage6-final-replay/batches/batch-4.json). None has an accepted request. Compare with the [report](artifacts/runs/run-20261127-stage6-final-replay/report.md), which gives EUR 1,370.01 in positive balances and omits the zero outstanding on accepted requests.
+
+Chris manually verified the Stage 8 tests and compared the listed records with the expected findings before Stage 9.
