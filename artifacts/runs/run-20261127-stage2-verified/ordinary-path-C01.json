@@ -1,0 +1,244 @@
+{
+  "run_id": "run-20261127-stage2-verified",
+  "batch_id": "batch-1",
+  "snapshot_path": "batches/batch-1.json",
+  "source_binding": {
+    "path": "../sources.json",
+    "sha256": "4dc3e17f63f11cbaaa470c2c6a8afb1efda002b15acc25663de3225be36b1cca"
+  },
+  "claim": {
+    "claim_id": "C01",
+    "revision": 1,
+    "trip_id": "T01",
+    "trip_revision": 1,
+    "status": "ready",
+    "lines": [
+      {
+        "cost_id": "COST-01",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "status": "supported",
+        "allowed_cents": 10000,
+        "reason": "Receipt and settled merchant proof match; policy amount calculated"
+      }
+    ],
+    "allowed_cents": 10000,
+    "paid_cents": 0,
+    "balance_cents": 10000,
+    "decision_ids": [
+      "D-C01-1-claim-administration-1",
+      "D-C01-1-claim-budget_owner-1",
+      "D-C01-1-claim-supervisor-1"
+    ],
+    "next_owner": "Finance",
+    "reason": "Supported amount and observed claim approvals align; Finance accepted request"
+  },
+  "employee": {
+    "Employee ID": "EMP-01",
+    "Department": "Consulting",
+    "Project": "Client-A",
+    "Budget period": "2026",
+    "Payee ID": "EMP-01",
+    "Administration reviewer": "ADMIN-01",
+    "Budget owner": "LEAD-01",
+    "Supervisor": "SUP-01",
+    "Director": "DIR-01",
+    "Finance officer": "FIN-01"
+  },
+  "trip": {
+    "Trip reference": "T01",
+    "Employee ID": "EMP-01",
+    "Destination": "NL",
+    "International": false,
+    "Start date": "2026-09-02 00:00:00",
+    "End date": "2026-09-05 00:00:00",
+    "First commitment date": "2026-09-01 00:00:00",
+    "Estimate (EUR)": 100.0,
+    "Business purpose": "Client workshop and delivery planning",
+    "Client": "Client-A",
+    "Schedule coverage": "Team colleague covers routine support",
+    "Alternatives considered": "Remote participation considered; onsite workshop requested",
+    "Permit reference": null,
+    "Trip revision": 1.0,
+    "Permit revision": null
+  },
+  "lines": [
+    {
+      "finding": {
+        "cost_id": "COST-01",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "status": "supported",
+        "allowed_cents": 10000,
+        "reason": "Receipt and settled merchant proof match; policy amount calculated"
+      },
+      "receipt": {
+        "expense_reference": "COST-01",
+        "receipt_id": "R-COST-01",
+        "employee": "EMP-01",
+        "trip": "T01",
+        "category": "transport",
+        "currency": "EUR",
+        "gross_amount": "100.00",
+        "documented_units": "1",
+        "issued_date": "2026-09-01",
+        "source_page": 1
+      },
+      "merchant_payment": {
+        "Transaction reference": "M-COST-01",
+        "Expense reference": "COST-01",
+        "Employee ID": "EMP-01",
+        "Trip reference": "T01",
+        "Currency": "EUR",
+        "Gross amount": 100.0,
+        "Paid date": "2026-09-01 00:00:00",
+        "Payment status": "settled",
+        "Receipt reference": "R-COST-01"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "ledger": {
+        "Decision reference": "D-C01-1-claim-administration-1",
+        "Arrival batch": 1.0,
+        "Subject type": "claim",
+        "Subject reference": "C01",
+        "Revision": 1.0,
+        "Review roles": "administration",
+        "Reviewer": "ADMIN-01",
+        "Outcome": "approve",
+        "Reason": "Business purpose, evidence and review packet accepted.",
+        "Repair requested": null,
+        "Source revisions": "DW-D-2\nPOL-2026.2\nSRC-D-3",
+        "Affected fields": "trip\namount\nevidence",
+        "Decision time (UTC)": "2026-09-03 12:00:00"
+      },
+      "packet": {
+        "Decision reference": "D-C01-1-claim-administration-1",
+        "Employee ID": "EMP-01",
+        "Trip reference": "T01",
+        "Business purpose": "Client workshop and delivery planning",
+        "Client": "Client-A",
+        "Schedule coverage": "Team colleague covers routine support",
+        "Alternatives considered": "Remote participation considered; onsite workshop requested",
+        "Permit reference": null,
+        "Expense references": "COST-01",
+        "Policy revision": "POL-2026.2",
+        "Budget record references": "B-ALLOC\nB-OLD1\nB-OLD2",
+        "Reviewed estimate (EUR)": null,
+        "Budget owner position": "Approved",
+        "Trip revision": 1.0,
+        "Permit revision": null,
+        "Travel cancellation references": null
+      }
+    },
+    {
+      "ledger": {
+        "Decision reference": "D-C01-1-claim-budget_owner-1",
+        "Arrival batch": 1.0,
+        "Subject type": "claim",
+        "Subject reference": "C01",
+        "Revision": 1.0,
+        "Review roles": "budget_owner",
+        "Reviewer": "LEAD-01",
+        "Outcome": "approve",
+        "Reason": "Business purpose, evidence and review packet accepted.",
+        "Repair requested": null,
+        "Source revisions": "DW-D-2\nPOL-2026.2\nSRC-D-3",
+        "Affected fields": "trip\namount\nevidence",
+        "Decision time (UTC)": "2026-09-03 12:00:00"
+      },
+      "packet": {
+        "Decision reference": "D-C01-1-claim-budget_owner-1",
+        "Employee ID": "EMP-01",
+        "Trip reference": "T01",
+        "Business purpose": "Client workshop and delivery planning",
+        "Client": "Client-A",
+        "Schedule coverage": "Team colleague covers routine support",
+        "Alternatives considered": "Remote participation considered; onsite workshop requested",
+        "Permit reference": null,
+        "Expense references": "COST-01",
+        "Policy revision": "POL-2026.2",
+        "Budget record references": "B-ALLOC\nB-OLD1\nB-OLD2",
+        "Reviewed estimate (EUR)": null,
+        "Budget owner position": "Approved",
+        "Trip revision": 1.0,
+        "Permit revision": null,
+        "Travel cancellation references": null
+      }
+    },
+    {
+      "ledger": {
+        "Decision reference": "D-C01-1-claim-supervisor-1",
+        "Arrival batch": 1.0,
+        "Subject type": "claim",
+        "Subject reference": "C01",
+        "Revision": 1.0,
+        "Review roles": "supervisor",
+        "Reviewer": "SUP-01",
+        "Outcome": "approve",
+        "Reason": "Business purpose, evidence and review packet accepted.",
+        "Repair requested": null,
+        "Source revisions": "DW-D-2\nPOL-2026.2\nSRC-D-3",
+        "Affected fields": "trip\namount\nevidence",
+        "Decision time (UTC)": "2026-09-03 12:00:00"
+      },
+      "packet": {
+        "Decision reference": "D-C01-1-claim-supervisor-1",
+        "Employee ID": "EMP-01",
+        "Trip reference": "T01",
+        "Business purpose": "Client workshop and delivery planning",
+        "Client": "Client-A",
+        "Schedule coverage": "Team colleague covers routine support",
+        "Alternatives considered": "Remote participation considered; onsite workshop requested",
+        "Permit reference": null,
+        "Expense references": "COST-01",
+        "Policy revision": "POL-2026.2",
+        "Budget record references": "B-ALLOC\nB-OLD1\nB-OLD2",
+        "Reviewed estimate (EUR)": null,
+        "Budget owner position": "Approved",
+        "Trip revision": 1.0,
+        "Permit revision": null,
+        "Travel cancellation references": null
+      }
+    }
+  ],
+  "request": {
+    "request_id": "REQ-C01",
+    "claim_id": "C01",
+    "revision": 1,
+    "amount_cents": 10000,
+    "payee": "EMP-01",
+    "currency": "EUR",
+    "status": "accepted",
+    "decision_ids": [
+      "D-C01-1-claim-administration-1",
+      "D-C01-1-claim-budget_owner-1",
+      "D-C01-1-claim-supervisor-1"
+    ]
+  },
+  "finance_events": [
+    {
+      "Activity reference": "F-C01-accepted",
+      "Arrival batch": 1.0,
+      "Activity type": "accepted",
+      "Request reference": "REQ-C01",
+      "Claim reference": "C01",
+      "Finance officer": "FIN-01",
+      "Payee ID": "EMP-01",
+      "Currency": "EUR",
+      "Amount (EUR)": null,
+      "Original activity reference": null,
+      "Obligation (EUR)": 100.0,
+      "Reason": "Finance confirmed accepted",
+      "Activity time (UTC)": "2026-09-11 12:00:00"
+    }
+  ]
+}

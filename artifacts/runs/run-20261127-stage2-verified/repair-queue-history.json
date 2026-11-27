@@ -1,0 +1,33 @@
+[
+  {
+    "run_id": "run-20261127-stage2-verified",
+    "batch_id": "batch-1",
+    "snapshot_sha256": "bea0cfa034a0bf20bce0b4733f6e74ba41925e9bf5273d158d65ffd5a8cfb3c5",
+    "action": "initialized",
+    "open_items": 22,
+    "item_ids": [
+      "claim:C08:r1:line:COST-08",
+      "claim:C09:r1:reason",
+      "claim:C10:r1:reason",
+      "claim:C12:r1:reason",
+      "claim:C15:r1:reason",
+      "claim:C21:r1:reason",
+      "claim:C22:r1:line:COST-22",
+      "claim:C23:r1:line:COST-23",
+      "claim:C25:r1:reason",
+      "claim:C26:r1:reason",
+      "claim:C110:r1:line:COST-110-1",
+      "claim:C111:r1:line:COST-111-1",
+      "claim:C112:r1:line:COST-112-1",
+      "claim:C113:r1:line:COST-113-1",
+      "claim:C114:r1:line:COST-114-2",
+      "claim:C116:r1:line:COST-116-1",
+      "claim:C116:r1:line:COST-116-2",
+      "claim:C117:r1:line:COST-117-1",
+      "claim:C118:r1:reason",
+      "claim:C119:r1:reason",
+      "claim:C121:r1:reason",
+      "cancellation:TC121:cancellation-TC121-costs"
+    ]
+  }
+]
