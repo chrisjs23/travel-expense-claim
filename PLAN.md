@@ -8,10 +8,10 @@ Build a reusable local Agent Skill for Alderbridge Travel Administration. Given 
 
 ## Current implementation status
 
-- [README.md](README.md) is the template entry point. Preserve its links and human-only interview rule when adding operating instructions. [REQUIREMENTS.md](REQUIREMENTS.md) defines delivery scope. [snapshot.schema.json](snapshot.schema.json) is the supplied Draft 2020-12 contract for `travel-claim-snapshot/2`.
-- [Chris’s first interview export](interviews/project-d-travel-expense-claim-interview1.md) is present and untracked. It names and links the Notion policy, Initial Claim and Claim Updates PDF binders, Receipt PDF binder and Travel Registers workbook. It contains export metadata and a closing exchange. Confirm the original export and session inventory before submission.
-- Project instructions, implementer configuration and Entire hooks exist. Commit `cfc7a30` has a previously verified remote checkpoint. The final submitted revision will need its own capture evidence.
-- No Skill, application code, dependency manifest, tests, retained native inputs or run outputs were found. No prior plan was present. Native source availability and contents have not been verified during planning.
+- [README.md](README.md) now documents setup, fresh capture, retained replay, verification and handoff while preserving the original entry links and human-only interview rule. [REQUIREMENTS.md](REQUIREMENTS.md) defines delivery scope; [snapshot.schema.json](snapshot.schema.json) is the supplied Draft 2020-12 contract for `travel-claim-snapshot/2`.
+- [Chris’s first interview export](interviews/project-d-travel-expense-claim-interview1.md) is tracked and is the only session currently in scope. It retains the original Work Sim wording, metadata and five native source links.
+- The local Skill, pinned dependency manifest, tests and all supplied batch outputs exist. `run-20261127-stage6-final-replay` is the current hash-bound result; earlier runs remain linked history. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
+- Project instructions, configured implementer and Entire hooks are present. Stage commits through `9fd67ac` have actual `Entire-Checkpoint` trailers. Verify the final checkpoint and remote availability with the submitted revision.
 
 ## Requirements and constraints
 
@@ -24,7 +24,7 @@ Build a reusable local Agent Skill for Alderbridge Travel Administration. Given 
 
 ## Proposed architecture and technical decisions
 
-Use one Python CLI under `skills/travel-expense-claim/`, with fresh-run and offline-replay modes. Start with files, standard-library JSON/CSV, SHA-256 and decimal arithmetic, plus a Draft 2020-12 validator. Select only the PDF/workbook extraction tools needed after inspecting actual exports. Use the same processing functions for fresh and replayed evidence.
+Use small Python CLIs under `skills/travel-expense-claim/` for capture, batch processing, verification and rendering. They use files, standard-library JSON/CSV, SHA-256 and decimal arithmetic, a Draft 2020-12 validator, `pypdf` and `openpyxl`. The same processing functions support fresh and retained offline inputs.
 
 Keep capture, batch processing and rendering separate. Capture seals a run manifest before the first snapshot. Processing consumes only facts visible at the supplied case clock and batch boundary. Preserve native IDs and revisions; derive stable local IDs only where needed. Validate the next snapshot and its links before publishing it. Render the CSV, queue and report from the same retained state. A database, service and external messaging integration are unnecessary for the stated local workflow.
 
