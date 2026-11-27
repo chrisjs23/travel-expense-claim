@@ -1,0 +1,8 @@
+[
+  {
+    "source_id": "registers",
+    "scope": "native revision/version metadata",
+    "reason": "No ETag or Last-Modified header; content hash retained",
+    "owner": "Travel Administration / source owner"
+  }
+]

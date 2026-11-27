@@ -1,0 +1,5 @@
+{
+  "replaces_run": "../run-20261127-stage2-final",
+  "earlier_attempt": "../run-20261127-stage2",
+  "reason": "The earlier Stage 2 snapshots were sealed before correcting the physical workbook header row, shared-role approvals, and the unresolved financial effect of cancellation TC121. This run freshly captured all five locations and retained the corrected snapshot without altering earlier bytes."
+}
