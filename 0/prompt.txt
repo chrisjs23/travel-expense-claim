@@ -1,0 +1,170 @@
+# Project D — Post-Submission Requirements and Evidence Audit
+
+The current project received 77.9/100 on its second submission and 75.6/100 on its first submission. The second submission met 67 of 86 checkpoints:
+
+- Automation: 19/25
+- Workflow: 37/47
+- Artifact: 11/14
+
+All remaining checkpoints were classified as "No evidence." The individual checkpoint wording is private.
+
+## Objective
+
+Conduct an independent audit of the existing implementation against the published assignment requirements, native business sources, snapshot schema, stakeholder interview, submitted artifacts, and actual coding-session evidence.
+
+Do not assume that passing existing tests demonstrates business correctness or complete assessment coverage.
+
+## Audit constraints
+
+- Do not modify implementation files or regenerate submitted artifacts during this audit.
+- Do not reconstruct or fabricate historical conversations or human decisions.
+- Do not attempt to infer private grading checkpoint wording.
+- Distinguish confirmed defects from suspected evidence gaps and unverified concerns.
+- Preserve all sealed historical artifacts.
+- Derive expected business outcomes independently from the native records and policy rather than from existing implementation behavior.
+
+## Audit scope
+
+1. Compare the exact submitted revisions and run packages for both attempts.
+2. Verify that the submitted commits, interview exports, run IDs, report paths, and actual Entire checkpoint references are consistent and accessible.
+3. Audit the captured coding conversation for the four required source-grounded human decisions. Verify their timing, rationale, connection to actual records, and demonstrated implementation consequences.
+4. Review source manifest compatibility, source version handling, case clock enforcement, and completeness of native source acquisition.
+5. Evaluate whether the additional batch-1-intake snapshot is compatible with the published snapshot contract.
+6. Verify that local payment requests are explicitly prepared before Finance acceptance and retain stable obligation identity.
+7. Audit decision validation for identity, authority, revisions, reviewed amounts, source versions, and temporal validity.
+8. Audit all material correction, cancellation, financial reconciliation, and partial-response branches.
+9. Verify that previously unresolved work is reconsidered when supporting evidence arrives.
+10. Compare claims.csv, batch snapshots, repair queue history, and report.md against independently derived source expectations.
+
+## Required output
+
+Create AUDIT.md containing:
+
+- Executive summary.
+- Confirmed implementation defects.
+- Confirmed deliverable or artifact contract mismatches.
+- Missing or insufficiently demonstrated assessment evidence.
+- Unverified concerns requiring human inspection or facilitator clarification.
+- Source, record, code, run, and capture references supporting each finding.
+- A prioritized remediation plan with expected verification procedures.
+- Explicit decisions requiring my involvement before implementation.
+
+For each finding, explain the requirement, current behavior, expected behavior, evidence, impact, confidence, proposed correction, and independent acceptance test.
+
+Use lower-cost agents for bounded inspection tasks where appropriate. The primary agent must independently validate their findings and resolve conflicting interpretations.
+
+Stop after completing the audit. Do not implement fixes until I have reviewed the findings and approved the remediation plan.
+
+---
+
+<send_user_message_question_reply>
+[{"answer":"as far as I know, there is no submission comments or receipts","question":"If you have the two original Classroom submission comments or receipts, can you share their commit IDs, run IDs, report paths and checkpoint references? I can verify the published Git objects independently, but the comments establish exactly what the facilitator received.","questionItemId":"[\"request_user_input_async\",\"call_805f237514824aefbcaa253985e7ad8e\",0]"}]
+</send_user_message_question_reply>
+
+---
+
+Can you explain this portion of the audit in plain terms:
+
+Resolve evidence access and business definitions first. Chris or the facilitator confirms the submission tuples, session inventory, admissibility of a new demonstration, version convention and balance/review basis. Preserve all prior exports, commits and sealed runs. Acceptance is an attributable answer or an explicitly owned open question.
+
+---
+
+For the first one, the code commit and entire checkpoint that wuld be received are assumed to be the most recent at the time of submission. The repository is built upon the previous attempts. The final interview export includes every work sim session. The whole conversation exports as one file, and there are no other sessions. I can turn this in as many times as I want, so there is no question of admitting a new demonstration. I don't understand the version convention question, so explain that to me
+
+---
+
+Can you explain the issue you referenced here:
+
+What should a claim show when its costs have been calculated but nobody has approved the current revision? For C18, Finance paid €100 on the old request, and the revised claim has an unapproved €100 estimate. Showing a €0 balance makes it look settled. A related question is what evidence establishes the amount a reviewer actually saw
+
+---
+
+So what did the original implementation miss that it should have done here?
+
+---
+
+so it just decided that money was approved with no evidence?
+
+---
+
+What would we need to change to address the information noted in the prioritized remediation plan?
+
+---
+
+What do you mean about four source-grounded choices?
+
+---
+
+Make sure to present these choices when I need to make those decisions. Let's use AUDIT.md to track the progress for the remediation plan. Let's begin with the first changes that need to be made
+
+---
+
+So C01 has reviewers approving it but c18 has no pprovals?
+
+---
+
+So the claim we would close would be the one that has explicit approval and not the one that needs fresh approvals?
+
+---
+
+A zero balance for C01 would visually indicate that it is sorted. A blank balance can then be flagged as an issue that needs to be addressed
+
+---
+
+Is payment handled in batches?
+
+---
+
+I would hesitate to prepare other complete claims from the same batch when one is missing proof. WOuld newly provided proof necessarily impact the other parts of the batch?
+
+---
+
+Would we assume the scenario where new records revealed a connection between two claim extends across batches?
+
+---
+
+So the link could be followed back for fresh approval regardless of the timing of finding a connection like that?
+
+---
+
+Yes, proceeding with C01 on that basis while C08 waits for proof is acceptable.
+
+---
+
+I would think rechecking the whole revised claim would be appropriate in this instance.
+
+---
+
+The payment history shows 100 and then 20 refunded, but how is the refund verified to be for that 100 payment?
+
+---
+
+In that case, C19 would be considered settled, considering the refund traces back to that payment
+
+---
+
+At a glance, seeing two names shown under who needs to act could cause confusion. But one case ensures that the connection between those actions is retained?
+
+---
+
+Yes, related actions in one case, show who's next, and each reply completes only what it proves
+
+---
+
+What would you suggest might still need to be seen first before operational handoff?
+
+---
+
+yes, I agree. Having some portion of the handoff pointing to next steps like with the C18 example is appropriate. Can you clarify what you mean with the second point?
+
+---
+
+A demonstration of that functionality would be appropriate then before handoff
+
+---
+
+Does anything else remain before we can submit again?
+
+---
+
+Let's implement these final changes then
