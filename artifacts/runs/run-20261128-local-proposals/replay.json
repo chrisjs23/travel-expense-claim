@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261128-authorized-balances",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "9505cb661a3227ea43cc3ce58b1d6b998e068984006ce0a4471c5a80ea0d8f3e",
+  "reason": "Prepare independent reviewed claims while missing proof holds the affected claim; match Finance acceptance to the retained proposal"
+}

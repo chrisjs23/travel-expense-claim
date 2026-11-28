@@ -6,18 +6,47 @@ import json
 import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 from jsonschema import Draft202012Validator
 
+from payment_proposals import accept_proposal, prepare_proposals
 from permit import apply_permit_review, permit_reviews
 from event_history import deliveries
-from review_context import record_review_context
+from review_context import record_decision_evidence, record_review_context
 from budget import budget_review
+from snapshot_chain import business_layout, check_prefix, intake_path as intake_file
 from workbook import load_registers
 from receipts import load_receipts
 from pypdf import PdfReader
 from eligibility import review_line
+from first_batch import field
+from event_rules import within_case_clock
+
+
+def original_claim_lines(path):
+    """Read the original line facts by claim and cost from the initial binder."""
+    records = {}
+    for page in PdfReader(path).pages:
+        text = page.extract_text() or ""
+        claim_id = field(text, "Claim reference")
+        lines = re.findall(
+            r"^\d+\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s+([A-Z]{3})$",
+            text, re.MULTILINE)
+        costs = {
+            cost_id: dict(cost_id=cost_id, receipt_id=receipt_id,
+                          first_submitted_date=date.fromisoformat(submitted),
+                          original_amount=Decimal(amount), currency=currency)
+            for cost_id, receipt_id, submitted, amount, currency in lines
+        }
+        if claim_id in records or len(costs) != len(lines) or not costs:
+            raise ValueError(f"Ambiguous original claim or costs for {claim_id}")
+        records[claim_id] = dict(revision=int(field(text, "Revision")), trip_id=field(text, "Trip reference"),
+                                 trip_revision=int(field(text, "Trip revision")), employee=field(text, "Employee"),
+                                 submitted_date=date.fromisoformat(field(text, "Submitted date")),
+                                 lines=costs)
+    return records
 
 
 def cents(value):
@@ -32,10 +61,11 @@ def cents(value):
 
 def batch_one(root, run_id, write=True):
     run = root / "artifacts/runs" / run_id
-    intake_path = run / "batches/batch-1-intake.json"
+    source = json.loads((run / "sources.json").read_text())
+    check_prefix(run, source, 0)
+    intake_path = intake_file(run, source)
     intake_bytes = intake_path.read_bytes()
     intake = json.loads(intake_bytes)
-    source = json.loads((run / "sources.json").read_text())
     workbook_item = next(item for item in source["files"] if item["source_id"] == "registers")
     workbook_path = run / workbook_item["path"]
     if hashlib.sha256(workbook_path.read_bytes()).hexdigest() != workbook_item["sha256"]:
@@ -47,11 +77,12 @@ def batch_one(root, run_id, write=True):
         raise ValueError("Receipt binder hash mismatch")
     receipts = load_receipts(receipts_path)
     claims_item = next(item for item in source["files"] if item["source_id"] == "initial-claims")
-    claim_pages = PdfReader(run / claims_item["path"]).pages
     people = {row["Employee ID"]: row for row in sheets["People"]}
     trips = {row["Trip reference"]: row for row in sheets["Trips"]}
     packets = {row["Decision reference"]: row for row in sheets["Review packets"]}
     claims = {claim["claim_id"]: claim for claim in intake["claims"]}
+    strict_decisions = "http_last_modified" in workbook_item
+    original_facts = original_claim_lines(run / claims_item["path"])
     issues = []
     def issue(record_id, reason, owner, needed, **links):
         item = dict(record_id=record_id, reason=reason, owner=owner,
@@ -61,16 +92,20 @@ def batch_one(root, run_id, write=True):
             issues.append(item)
 
     merchant = {row["Expense reference"]: row for row in sheets["Merchant payments"]}
-    for page in claim_pages:
-        text = page.extract_text() or ""
-        claim_id = re.search(r"^Claim reference:\s*(\S+)", text, re.MULTILINE).group(1)
+    for claim_id, original in original_facts.items():
         claim = claims[claim_id]
+        if strict_decisions:
+            claim["submitted_date"] = original["submitted_date"].isoformat()
         trip = trips.get(claim["trip_id"])
         person = people.get(trip["Employee ID"]) if trip else None
-        original_lines = re.findall(
-            r"^\d+\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s+([A-Z]{3})$",
-            text, re.MULTILINE)
-        for line, (cost_id, receipt_id, submitted, claimed, currency) in zip(claim["lines"], original_lines):
+        if strict_decisions and (not trip or original["employee"] != trip["Employee ID"]):
+            claim.update(status="held", next_owner="Travel Administration",
+                         reason="Claimant identity differs from the employee on the linked trip")
+            issue(claim_id, "Claimant identity differs from the employee on the linked trip",
+                  "Travel Administration", "Verify claimant and trip identity", claim_id=claim_id)
+        for line in claim["lines"]:
+            facts = original["lines"][line["cost_id"]]
+            cost_id = facts["cost_id"]
             receipt = receipts.get(cost_id)
             payment = merchant.get(cost_id)
             source_ids = ["initial-claims"]
@@ -78,8 +113,6 @@ def batch_one(root, run_id, write=True):
                 source_ids.append("receipts")
             if payment:
                 source_ids.append("registers")
-            facts = dict(cost_id=cost_id, receipt_id=receipt_id, original_amount=Decimal(claimed),
-                         currency=currency, first_submitted_date=date.fromisoformat(submitted))
             line.update(review_line(facts, trip, person, receipt, payment, sheets, source_ids))
         if all(line["allowed_cents"] is not None for line in claim["lines"]):
             claim["allowed_cents"] = sum(line["allowed_cents"] for line in claim["lines"])
@@ -109,7 +142,17 @@ def batch_one(root, run_id, write=True):
                         "budget_owner": "Budget owner", "supervisor": "Supervisor",
                         "director": "Director"}
         roles = str(role).splitlines()
-        valid = (person is not None and bool(roles)
+        packet_fields = ("Employee ID", "Trip reference", "Trip revision", "Business purpose", "Client",
+                         "Schedule coverage", "Alternatives considered", "Permit reference", "Permit revision")
+        packet_problem = None
+        if strict_decisions and trip is not None:
+            mismatched = [name for name in packet_fields if packet[name] != trip[name]]
+            if packet.get("Reviewed estimate (EUR)") is not None:
+                mismatched.append("permit-only Reviewed estimate (EUR)")
+            if mismatched:
+                packet_problem = "Review packet disagrees with current trip facts: " + ", ".join(mismatched)
+        permitted_roles = (len(roles) == 1 or set(roles) == {"budget_owner", "supervisor"})
+        valid = (person is not None and bool(roles) and permitted_roles
                  and all(part in role_columns and row["Reviewer"] == person[role_columns[part]]
                          for part in roles)
                  and int(row["Revision"]) == claim["revision"]
@@ -121,11 +164,39 @@ def batch_one(root, run_id, write=True):
                  == {line["cost_id"] for line in claim["lines"]}
                  and set(str(packet["Budget record references"] or "").splitlines())
                  == expected_ledger)
+        if strict_decisions:
+            valid = (valid and packet_problem is None
+                     and row["Outcome"] in ("approve", "return", "reject")
+                     and (row["Outcome"] == "approve" or bool(str(row["Reason"] or "").strip())))
+        if strict_decisions:
+            when = row["Decision time (UTC)"]
+            if isinstance(when, datetime):
+                when = when.replace(tzinfo=timezone.utc).astimezone(
+                    ZoneInfo(source["case_clock"]["timezone"])).date()
+                valid = (valid and original_facts[claim["claim_id"]]["submitted_date"] <= when
+                         <= date.fromisoformat(source["case_clock"]["date"]))
+            else:
+                valid = False
+            revisions = set(str(row["Source revisions"] or "").splitlines())
+            valid = (valid and source["source_version"] in revisions
+                     and (workbook_item.get("version") or workbook_item.get("business_version")) in revisions)
+            acceptance_times = [event["Activity time (UTC)"] for event in sheets["Finance activity"]
+                                if event["Activity type"] == "accepted"
+                                and event["Claim reference"] == claim["claim_id"]
+                                and isinstance(event["Activity time (UTC)"], datetime)]
+            if acceptance_times:
+                decision_time = row["Decision time (UTC)"].replace(tzinfo=timezone.utc)
+                first_acceptance = min(t.replace(tzinfo=timezone.utc) for t in acceptance_times)
+                valid = valid and decision_time < first_acceptance
         if not valid:
-            issue(row["Decision reference"], "Decision actor, revision or packet mismatch",
-                  "Travel Administration", "Verify current review authority and facts")
+            issue(row["Decision reference"], packet_problem or
+                  "Decision actor, role, revision, source, outcome or packet mismatch",
+                  "Travel Administration", "Verify current review authority and facts",
+                  claim_id=claim["claim_id"])
             continue
         claim["decision_ids"].append(row["Decision reference"])
+        if strict_decisions:
+            record_decision_evidence(claim, row)
         if row["Outcome"] == "return":
             claim.update(status="held", next_owner="Travel Administration",
                          reason=f"Returned by {role}: {row['Reason']}")
@@ -137,10 +208,22 @@ def batch_one(root, run_id, write=True):
     admitted = []
     claim_decisions = {}
     reviews = permit_reviews(sheets, 1, source)
+    for trip_id, review in reviews.items():
+        if not review.get("invalid_decision_ids"):
+            continue
+        for claim in claims.values():
+            if claim["trip_id"] == trip_id:
+                issue(f"permit-review-{review['permit_id']}-{claim['claim_id']}",
+                      "Invalid permit decision records: " + ", ".join(review["invalid_decision_ids"]),
+                      "Travel Administration", "Verify permit reviewers, packet identity and source revisions for "
+                      + ", ".join(review["invalid_decision_ids"]),
+                      claim_id=claim["claim_id"], permit_id=review["permit_id"])
     for row in sheets["Review ledger"]:
         if row["Arrival batch"] == 1 and row["Subject type"] == "claim":
             claim_decisions[row["Decision reference"]] = row
-    for row, conflict in deliveries(sheets["Finance activity"], "Activity reference", 1):
+    finance = list(deliveries(sheets["Finance activity"], "Activity reference", 1))
+    # Reproduce sealed runs written before local proposals were retained.
+    for row, conflict in (finance if "payment_proposals" not in intake else []):
         event_id = row["Activity reference"]
         if conflict:
             issue(event_id, "Conflicting Finance event payload", "Finance",
@@ -231,6 +314,13 @@ def batch_one(root, run_id, write=True):
                  and row["Acting employee or supervisor"] == person["Employee ID"]
                  and int(row["Trip revision"]) == int(trip["Trip revision"])
                  and row["Permit reference"] == trip["Permit reference"])
+        if strict_decisions:
+            valid = (valid and within_case_clock(row["Activity time (UTC)"], source)
+                     and row["Permit revision"] == trip["Permit revision"]
+                     and row["Cancelled subject"] in ("trip", "permit")
+                     and (row["Cancelled subject"] != "permit" or bool(trip["Permit reference"]))
+                     and row["Initiation activity reference"] is None
+                     and row["Effective time (UTC)"] is None)
         if not valid:
             issue(event_id, "Cancellation initiation invalid",
                   "Travel Administration", "Verify initiator and exact trip/permit revision",
@@ -264,6 +354,28 @@ def batch_one(root, run_id, write=True):
             if claims[claim_id]["status"] in ("pending", "ready"):
                 claims[claim_id].update(status="held", next_owner=person["Supervisor"],
                                         reason=f"Cancellation {cancellation_id} requested; confirmation pending")
+    if "payment_proposals" in intake:
+        prepare_proposals(dict(intake, claims=list(claims.values()), requests=requests, issues=issues,
+                               permit_reviews=reviews, travel_cancellations=cancellations,
+                               intake_workpaper=business_layout(source)), sheets, "batch-1")
+        for row, conflict in finance:
+            event_id = row["Activity reference"]
+            record = conflict or row
+            claim = claims.get(record["Claim reference"])
+            trip = trips.get(claim["trip_id"]) if claim else None
+            person = people.get(trip["Employee ID"]) if trip else None
+            timely = not strict_decisions or within_case_clock(row["Activity time (UTC)"], source)
+            request = None if conflict or not timely else accept_proposal(intake["payment_proposals"], row, person)
+            if request:
+                requests.append(request)
+                admitted.append(event_id)
+                claim.update(next_owner="Finance", reason="Finance accepted the locally prepared payment request")
+            else:
+                reason = "Conflicting Finance event payload" if conflict else "Finance acceptance has no matching local proposal"
+                issue(event_id, reason, "Finance", "Reconcile the event with the reviewed local obligation",
+                      claim_id=record["Claim reference"], request_id=record["Request reference"])
+                if claim:
+                    claim.update(status="held", next_owner="Finance", reason=reason)
     for claim in claims.values():
         if claim["status"] == "held":
             issue(f"claim-{claim['claim_id']}-r{claim['revision']}", claim["reason"],
@@ -271,16 +383,20 @@ def batch_one(root, run_id, write=True):
                   "Supply or validate the missing evidence, authority or Finance status")
     snapshot = dict(intake)
     snapshot.update(batch_id="batch-1", permit_reviews=reviews,
-                    predecessor=dict(path="batch-1-intake.json",
+                    predecessor=None if business_layout(source) else dict(path="batch-1-intake.json",
                                      sha256=hashlib.sha256(intake_bytes).hexdigest()),
                     claims=list(claims.values()), requests=requests,
                     travel_cancellations=cancellations,
                     admitted_event_ids=admitted, issues=issues)
+    if business_layout(source):
+        snapshot["intake_workpaper"] = dict(path="workpapers/batch-1-intake.json",
+                                           sha256=hashlib.sha256(intake_bytes).hexdigest())
     record_review_context(snapshot, sheets)
     snapshot["budget_review"] = budget_review(snapshot, sheets)
     Draft202012Validator(json.loads((root / "snapshot.schema.json").read_text())).validate(snapshot)
     output = run / "batches/batch-1.json"
     if write:
+        output.parent.mkdir(exist_ok=True)
         with output.open("xb") as file:
             file.write((json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n").encode())
     return output, snapshot

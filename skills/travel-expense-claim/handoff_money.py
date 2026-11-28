@@ -31,6 +31,25 @@ def _request_payments(snapshot, sheets):
     return paid
 
 
+def payments_on_current_revision(snapshot, paid_by_request):
+    """Group cash only where the original request or its Finance resolution binds this revision."""
+    revisions = {claim["claim_id"]: claim["revision"] for claim in snapshot["claims"]}
+    paid = {}
+    for request in snapshot["requests"]:
+        claim_id = request["claim_id"]
+        revision = revisions[claim_id]
+        if revision in (request["revision"], request.get("resolution_revision")):
+            paid[claim_id] = paid.get(claim_id, 0) + paid_by_request.get(request["request_id"], 0)
+    return paid
+
+
+def record_authorized_balances(snapshot, sheets):
+    paid = payments_on_current_revision(snapshot, _request_payments(snapshot, sheets))
+    for claim in snapshot["claims"]:
+        authorized = claim["authorized_cents"]
+        claim["balance_cents"] = None if authorized is None else authorized - paid.get(claim["claim_id"], 0)
+
+
 def handoff_totals(snapshot, sheets):
     """Return integer-cent totals and request-level outstanding reconciliation.
 
@@ -65,7 +84,10 @@ def handoff_totals(snapshot, sheets):
             + paid_by_request.get(request["request_id"], 0))
 
     authorized_cents = sum(authorized.values())
-    paid_cents = sum(paid_by_claim.get(claim_id, 0) for claim_id in authorized)
+    applicable_paid = paid_by_claim
+    if snapshot.get("balance_basis") == "current-authorization":
+        applicable_paid = payments_on_current_revision(snapshot, paid_by_request)
+    paid_cents = sum(applicable_paid.get(claim_id, 0) for claim_id in authorized)
     total_paid = sum(paid_by_claim.values())
     accepted_cents = 0
     outstanding_cents = 0

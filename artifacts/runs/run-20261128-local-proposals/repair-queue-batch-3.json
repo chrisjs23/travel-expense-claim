@@ -1,0 +1,717 @@
+[
+  {
+    "item_id": "claim:C08:r1:line:COST-08:merchant",
+    "subject_type": "claim",
+    "subject_id": "C08",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-08",
+    "source_ids": [
+      "initial-claims",
+      "receipts"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Settled merchant payment proof missing",
+    "missing_fact": "Settled merchant payment proof missing",
+    "owner": "EMP-01",
+    "next_action": "Supply settled merchant payment proof",
+    "status": "open",
+    "issue_record_id": "claim-C08-r1"
+  },
+  {
+    "item_id": "claim:C10:r1:approval:administration",
+    "subject_type": "claim",
+    "subject_id": "C10",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current administration approval missing",
+    "missing_fact": "Approved administration decision for claim revision 1",
+    "owner": "ADMIN-01",
+    "next_action": "Obtain current administration decision",
+    "required_role": "administration",
+    "status": "open",
+    "issue_record_id": "claim-C10-r1"
+  },
+  {
+    "item_id": "claim:C10:r1:approval:budget_owner",
+    "subject_type": "claim",
+    "subject_id": "C10",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current budget owner approval missing",
+    "missing_fact": "Approved budget owner decision for claim revision 1",
+    "owner": "LEAD-01",
+    "next_action": "Obtain current budget owner decision",
+    "required_role": "budget_owner",
+    "status": "open",
+    "issue_record_id": "claim-C10-r1"
+  },
+  {
+    "item_id": "claim:C10:r1:approval:supervisor",
+    "subject_type": "claim",
+    "subject_id": "C10",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current supervisor approval missing",
+    "missing_fact": "Approved supervisor decision for claim revision 1",
+    "owner": "SUP-01",
+    "next_action": "Obtain current supervisor decision",
+    "required_role": "supervisor",
+    "status": "open",
+    "issue_record_id": "claim-C10-r1"
+  },
+  {
+    "item_id": "claim:C10:r1:permit:late_permit",
+    "subject_type": "claim",
+    "subject_id": "C10",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "claim-updates"
+    ],
+    "reason": "late_permit",
+    "missing_fact": "Finance disposition for P10 (late_permit)",
+    "owner": "FIN-01",
+    "next_action": "Obtain a scoped Finance eligibility exception or document the hold",
+    "status": "open",
+    "issue_record_id": "claim-C10-r1"
+  },
+  {
+    "item_id": "claim:C18:r2:approval:administration",
+    "subject_type": "claim",
+    "subject_id": "C18",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current administration approval missing",
+    "missing_fact": "Approved administration decision for claim revision 2",
+    "owner": "ADMIN-01",
+    "next_action": "Obtain current administration decision",
+    "required_role": "administration",
+    "status": "open",
+    "issue_record_id": "claim-C18-r2"
+  },
+  {
+    "item_id": "claim:C18:r2:approval:budget_owner",
+    "subject_type": "claim",
+    "subject_id": "C18",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current budget owner approval missing",
+    "missing_fact": "Approved budget owner decision for claim revision 2",
+    "owner": "LEAD-01",
+    "next_action": "Obtain current budget owner decision",
+    "required_role": "budget_owner",
+    "status": "open",
+    "issue_record_id": "claim-C18-r2"
+  },
+  {
+    "item_id": "claim:C18:r2:approval:supervisor",
+    "subject_type": "claim",
+    "subject_id": "C18",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current supervisor approval missing",
+    "missing_fact": "Approved supervisor decision for claim revision 2",
+    "owner": "SUP-01",
+    "next_action": "Obtain current supervisor decision",
+    "required_role": "supervisor",
+    "status": "open",
+    "issue_record_id": "claim-C18-r2"
+  },
+  {
+    "item_id": "claim:C19:r2:approval:administration",
+    "subject_type": "claim",
+    "subject_id": "C19",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current administration approval missing",
+    "missing_fact": "Approved administration decision for claim revision 2",
+    "owner": "ADMIN-01",
+    "next_action": "Obtain current administration decision",
+    "required_role": "administration",
+    "status": "open",
+    "issue_record_id": "claim-C19-r2"
+  },
+  {
+    "item_id": "claim:C19:r2:approval:budget_owner",
+    "subject_type": "claim",
+    "subject_id": "C19",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current budget owner approval missing",
+    "missing_fact": "Approved budget owner decision for claim revision 2",
+    "owner": "LEAD-01",
+    "next_action": "Obtain current budget owner decision",
+    "required_role": "budget_owner",
+    "status": "open",
+    "issue_record_id": "claim-C19-r2"
+  },
+  {
+    "item_id": "claim:C19:r2:approval:supervisor",
+    "subject_type": "claim",
+    "subject_id": "C19",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current supervisor approval missing",
+    "missing_fact": "Approved supervisor decision for claim revision 2",
+    "owner": "SUP-01",
+    "next_action": "Obtain current supervisor decision",
+    "required_role": "supervisor",
+    "status": "open",
+    "issue_record_id": "claim-C19-r2"
+  },
+  {
+    "item_id": "claim:C19:r2:reason",
+    "subject_type": "claim",
+    "subject_id": "C19",
+    "revision": 2,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "claim-updates",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Current cancellation cost disposition or cancellation-aware review missing",
+    "missing_fact": "Current cancellation cost disposition or cancellation-aware review missing",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open",
+    "issue_record_id": "claim-C19-r2"
+  },
+  {
+    "item_id": "claim:C20:r1:reason",
+    "subject_type": "claim",
+    "subject_id": "C20",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "reason": "Post-payment adjustment or overpayment requires explicit Finance resolution",
+    "missing_fact": "Post-payment adjustment or overpayment requires explicit Finance resolution",
+    "expected_source_ids": [
+      "registers"
+    ],
+    "owner": "ADMIN-01",
+    "next_action": "Address the recorded hold or return reason",
+    "status": "open",
+    "issue_record_id": "claim-C20-r1"
+  },
+  {
+    "item_id": "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+    "subject_type": "claim",
+    "subject_id": "C21",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Budget owner requests a funding review before committing.",
+    "missing_fact": "Obtain funding decision.",
+    "owner": "LEAD-01",
+    "next_action": "Obtain funding decision.",
+    "decision_id": "D-C21-1-claim-budget_owner-1",
+    "required_role": "budget_owner",
+    "status": "open",
+    "issue_record_id": "claim-C21-r1"
+  },
+  {
+    "item_id": "claim:C22:r1:line:COST-22:fx",
+    "subject_type": "claim",
+    "subject_id": "C22",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-22",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply the exact Finance rate on the employee payment date",
+    "status": "open",
+    "issue_record_id": "claim-C22-r1"
+  },
+  {
+    "item_id": "claim:C23:r1:line:COST-23:cap",
+    "subject_type": "claim",
+    "subject_id": "C23",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-23",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Applicable cap or positive documented units missing",
+    "missing_fact": "Applicable cap or positive documented units missing",
+    "owner": "FIN-01",
+    "next_action": "Confirm the applicable cap for the destination, category, currency and paid date",
+    "status": "open",
+    "issue_record_id": "claim-C23-r1"
+  },
+  {
+    "item_id": "claim:C25:r1:approval:administration",
+    "subject_type": "claim",
+    "subject_id": "C25",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current administration approval missing",
+    "missing_fact": "Approved administration decision for claim revision 1",
+    "owner": "ADMIN-01",
+    "next_action": "Obtain current administration decision",
+    "required_role": "administration",
+    "status": "open",
+    "issue_record_id": "claim-C25-r1"
+  },
+  {
+    "item_id": "claim:C25:r1:approval:budget_owner",
+    "subject_type": "claim",
+    "subject_id": "C25",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current budget owner approval missing",
+    "missing_fact": "Approved budget owner decision for claim revision 1",
+    "owner": "LEAD-01",
+    "next_action": "Obtain current budget owner decision",
+    "required_role": "budget_owner",
+    "status": "open",
+    "issue_record_id": "claim-C25-r1"
+  },
+  {
+    "item_id": "claim:C25:r1:approval:supervisor",
+    "subject_type": "claim",
+    "subject_id": "C25",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current supervisor approval missing",
+    "missing_fact": "Approved supervisor decision for claim revision 1",
+    "owner": "SUP-01",
+    "next_action": "Obtain current supervisor decision",
+    "required_role": "supervisor",
+    "status": "open",
+    "issue_record_id": "claim-C25-r1"
+  },
+  {
+    "item_id": "claim:C25:r1:permit:permit_unapproved",
+    "subject_type": "claim",
+    "subject_id": "C25",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "claim-updates"
+    ],
+    "reason": "permit_unapproved",
+    "missing_fact": "Finance disposition for P25 (permit_unapproved)",
+    "owner": "FIN-01",
+    "next_action": "Obtain a scoped Finance eligibility exception or document the hold",
+    "status": "open",
+    "issue_record_id": "claim-C25-r1"
+  },
+  {
+    "item_id": "claim:C26:r1:approval:administration",
+    "subject_type": "claim",
+    "subject_id": "C26",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current administration approval missing",
+    "missing_fact": "Approved administration decision for claim revision 1",
+    "owner": "ADMIN-01",
+    "next_action": "Obtain current administration decision",
+    "required_role": "administration",
+    "status": "open",
+    "issue_record_id": "claim-C26-r1"
+  },
+  {
+    "item_id": "claim:C26:r1:approval:budget_owner",
+    "subject_type": "claim",
+    "subject_id": "C26",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current budget owner approval missing",
+    "missing_fact": "Approved budget owner decision for claim revision 1",
+    "owner": "LEAD-01",
+    "next_action": "Obtain current budget owner decision",
+    "required_role": "budget_owner",
+    "status": "open",
+    "issue_record_id": "claim-C26-r1"
+  },
+  {
+    "item_id": "claim:C26:r1:approval:supervisor",
+    "subject_type": "claim",
+    "subject_id": "C26",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current supervisor approval missing",
+    "missing_fact": "Approved supervisor decision for claim revision 1",
+    "owner": "SUP-01",
+    "next_action": "Obtain current supervisor decision",
+    "required_role": "supervisor",
+    "status": "open",
+    "issue_record_id": "claim-C26-r1"
+  },
+  {
+    "item_id": "claim:C112:r1:line:COST-112-1:late-filing",
+    "subject_type": "claim",
+    "subject_id": "C112",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-112-1",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "claim-updates"
+    ],
+    "reason": "Late filing requires version-bound Finance exception",
+    "missing_fact": "Late filing requires version-bound Finance exception",
+    "owner": "FIN-01",
+    "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+    "status": "open",
+    "issue_record_id": "claim-C112-r1"
+  },
+  {
+    "item_id": "claim:C113:r1:line:COST-113-1:filing",
+    "subject_type": "claim",
+    "subject_id": "C113",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-113-1",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "claim-updates"
+    ],
+    "reason": "Cost was submitted before employee payment",
+    "missing_fact": "Cost was submitted before employee payment",
+    "owner": "EMP-03",
+    "next_action": "Provide a valid submission after employee payment",
+    "status": "open",
+    "issue_record_id": "claim-C113-r1"
+  },
+  {
+    "item_id": "claim:C114:r1:line:COST-114-2:merchant",
+    "subject_type": "claim",
+    "subject_id": "C114",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-114-2",
+    "source_ids": [
+      "initial-claims",
+      "receipts"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Settled merchant payment proof missing",
+    "missing_fact": "Settled merchant payment proof missing",
+    "owner": "EMP-03",
+    "next_action": "Supply settled merchant payment proof",
+    "status": "open",
+    "issue_record_id": "claim-C114-r1"
+  },
+  {
+    "item_id": "claim:C116:r1:line:COST-116-1:cap",
+    "subject_type": "claim",
+    "subject_id": "C116",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-116-1",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Applicable cap or positive documented units missing",
+    "missing_fact": "Applicable cap or positive documented units missing",
+    "owner": "FIN-01",
+    "next_action": "Confirm the applicable cap for the destination, category, currency and paid date",
+    "status": "open",
+    "issue_record_id": "claim-C116-r1"
+  },
+  {
+    "item_id": "claim:C116:r1:line:COST-116-2:fx",
+    "subject_type": "claim",
+    "subject_id": "C116",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-116-2",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Exact Finance FX rate for employee payment date missing",
+    "missing_fact": "Exact Finance FX rate for employee payment date missing",
+    "owner": "FIN-01",
+    "next_action": "Supply the exact Finance rate on the employee payment date",
+    "status": "open",
+    "issue_record_id": "claim-C116-r1"
+  },
+  {
+    "item_id": "claim:C117:r1:line:COST-117-1:category",
+    "subject_type": "claim",
+    "subject_id": "C117",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "cost_id": "COST-117-1",
+    "source_ids": [
+      "initial-claims",
+      "receipts",
+      "registers"
+    ],
+    "expected_source_ids": [
+      "claim-updates"
+    ],
+    "reason": "Unknown category entertainment; Finance disposition needed",
+    "missing_fact": "Unknown category entertainment; Finance disposition needed",
+    "owner": "FIN-01",
+    "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+    "status": "open",
+    "issue_record_id": "claim-C117-r1"
+  },
+  {
+    "item_id": "claim:C119:r1:approval:director",
+    "subject_type": "claim",
+    "subject_id": "C119",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Current director approval missing",
+    "missing_fact": "Approved director decision for claim revision 1",
+    "owner": "DIR-01",
+    "next_action": "Obtain current director decision",
+    "required_role": "director",
+    "status": "open",
+    "issue_record_id": "claim-C119-r1"
+  },
+  {
+    "item_id": "cancellation:TC018:cancellation-TC018-costs",
+    "subject_type": "trip",
+    "subject_id": "T18",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "cancellation_event_ids": [
+      "TC018-requested",
+      "TC018-confirmed"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Cancellation has an affected cost or commitment",
+    "missing_fact": "Provide cost and accepted-request disposition after supervisor confirmation",
+    "owner": "FIN-01",
+    "next_action": "Provide cost and accepted-request disposition after supervisor confirmation",
+    "status": "open",
+    "issue_record_id": "cancellation-TC018-costs"
+  },
+  {
+    "item_id": "cancellation:TC019:cancellation-TC019-costs",
+    "subject_type": "trip",
+    "subject_id": "T19",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "cancellation_event_ids": [
+      "TC019-requested",
+      "TC019-confirmed"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Cancellation affects paid costs or commitments",
+    "missing_fact": "Provide current cost disposition and required Finance resolution",
+    "owner": "FIN-01",
+    "next_action": "Provide current cost disposition and required Finance resolution",
+    "status": "open",
+    "issue_record_id": "cancellation-TC019-costs"
+  },
+  {
+    "item_id": "issue:finance-C20-overpayment",
+    "issue_record_id": "claim-C20-r1",
+    "subject_type": "claim",
+    "subject_id": "C20",
+    "revision": 1,
+    "run_id": "run-20261128-local-proposals",
+    "batch_id": "batch-3",
+    "source_ids": [
+      "registers"
+    ],
+    "expected_source_ids": [
+      "registers"
+    ],
+    "reason": "Confirmed payment exceeds current supported obligation",
+    "missing_fact": "Confirm overpayment resolution or authorized adjustment",
+    "owner": "FIN-01",
+    "next_action": "Confirm overpayment resolution or authorized adjustment",
+    "status": "open"
+  }
+]

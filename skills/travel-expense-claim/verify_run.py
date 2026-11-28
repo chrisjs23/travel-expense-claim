@@ -12,10 +12,15 @@ from jsonschema import Draft202012Validator
 
 from batch1 import batch_one, cents
 from batch2 import batch_two
+from event_history import native_arrivals
 from first_batch import first_batch
+from fx_delivery import merge_rate, read_bound_rate
 from later_batches import apply_batch
 from receipts import load_receipts
 from updates import read_updates
+from source_inventory import source_index
+from verify_capture import require_compatible
+from snapshot_chain import business_layout, check_prefix, intake_path
 from workbook import load_registers
 
 
@@ -36,14 +41,50 @@ def _require(condition, message):
         raise ValueError(message)
 
 
+def _verify_proposals(snapshot, prior, requests, finance):
+    proposals = snapshot["payment_proposals"]
+    by_id = {p["request_id"]: p for p in proposals}
+    _require(len(by_id) == len(proposals), "Duplicate local proposal")
+    for old in prior:
+        current = by_id.get(old["request_id"])
+        _require(current and all(current[key] == value for key, value in old.items()
+                                 if key not in ("status", "acceptance_event_id")), "Proposal basis changed")
+        if old["acceptance_event_id"]:
+            _require(current == old, "Original proposal acceptance changed")
+    claims = {c["claim_id"]: c for c in snapshot["claims"]}
+    accepted = set()
+    for p in proposals:
+        if p["prepared_in"] == snapshot["batch_id"]:
+            c = claims[p["claim_id"]]
+            _require(all(c[key] == p[key] for key in ("revision", "trip_id", "trip_revision", "decision_ids"))
+                     and c["authorized_cents"] == p["amount_cents"] > 0
+                     and p["cost_ids"] == [line["cost_id"] for line in c["lines"] if line["allowed_cents"]],
+                     f"Proposal differs from reviewed claim: {p['request_id']}")
+        if p["status"] == "accepted":
+            event = finance.get(p["acceptance_event_id"])
+            request = requests.get(p["request_id"])
+            _require(event and event["Activity type"] == "accepted"
+                     and event["Activity reference"] in snapshot["admitted_event_ids"]
+                     and event["Request reference"] == p["request_id"]
+                     and cents(event["Obligation (EUR)"]) == p["amount_cents"]
+                     and request and all(request[key] == p[key] for key in
+                                         ("claim_id", "revision", "currency", "payee", "decision_ids")),
+                     f"Acceptance differs from proposal: {p['request_id']}")
+            accepted.add(p["request_id"])
+        else:
+            _require(p["status"] in ("proposed", "held", "superseded") and p["acceptance_event_id"] is None,
+                     f"Invalid local proposal status: {p['request_id']}")
+    _require(accepted == set(requests), "Finance commitments differ from accepted proposals")
+
+
 def verify_run(root, run_id):
     run = root / "artifacts/runs" / run_id
     manifest_path = run / "sources.json"
     manifest = json.loads(manifest_path.read_text())
     _require(manifest["run_id"] == run_id, "Source manifest run ID mismatch")
-    sources = {x["source_id"]: x for x in manifest["files"]}
-    _require(set(sources) == {"policy", "initial-claims", "claim-updates", "receipts", "registers"},
-             "Five-source inventory mismatch")
+    sources = source_index(manifest)
+    if business_layout(manifest):
+        require_compatible(run, manifest)
     for source_id, item in sources.items():
         _require(item["status"] == "read" and item["path"] and item["sha256"],
                  f"Source unavailable: {source_id}")
@@ -59,17 +100,40 @@ def verify_run(root, run_id):
     trip_ids = set()
     decisions = set()
     batches = _batches(run)
+    balance_basis = None
+    fx_by_hash = {}
+    modern = business_layout(manifest)
+    if modern:
+        _require(not (run / "batches/batch-1-intake.json").exists(), "Extra intake in business batches")
+        check_prefix(run, manifest, len(batches) - 1)
+    arrivals = native_arrivals(sheets, updates)
     for index, batch_id in enumerate(batches):
-        path = run / "batches" / f"{batch_id}.json"
+        path = intake_path(run, manifest) if index == 0 else run / "batches" / f"{batch_id}.json"
         _require(path.exists(), f"Missing prior or current snapshot: {path}")
         snapshot = json.loads(path.read_text())
         validator.validate(snapshot)
+        if index > 4 and (run / "replies" / f"{batch_id}.json").exists():
+            rate = read_bound_rate(run, snapshot, manifest)
+            merge_rate(sheets, rate)
+            fx_by_hash[snapshot["fx_delivery"]["sha256"]] = rate
+        else:
+            _require("fx_delivery" not in snapshot, f"Missing or unexpected supplemental rate: {batch_id}")
+            if index > 4:
+                _require(modern and index in arrivals, f"No native arrival for {batch_id}")
+        if index == 0:
+            balance_basis = snapshot.get("balance_basis")
+            queue_view = snapshot.get("repair_queue_view")
+            _require(queue_view in (None, "cases"), "Unknown repair queue view")
+            _require(balance_basis in (None, "current-authorization"), "Unknown balance basis")
+        else:
+            _require(snapshot.get("repair_queue_view") == queue_view, f"Repair queue view changed: {batch_id}")
+            _require(snapshot.get("balance_basis") == balance_basis, f"Balance basis changed: {batch_id}")
         _require(snapshot["run_id"] == run_id and snapshot["batch_id"] == batch_id,
                  f"Snapshot identity mismatch: {batch_id}")
         binding = snapshot["source_binding"]
         _require(_hash(path.parent / binding["path"]) == binding["sha256"],
                  f"Source binding mismatch: {batch_id}")
-        if index == 0:
+        if index == 0 or (modern and index == 1):
             _require(snapshot["predecessor"] is None, "Intake predecessor must be null")
         else:
             predecessor = snapshot["predecessor"]
@@ -91,9 +155,17 @@ def verify_run(root, run_id):
                 cost_ids.add(line["cost_id"])
                 _require(set(line["source_ids"]) <= set(sources),
                          f"Unknown line source: {claim['claim_id']}")
-            _require(claim["balance_cents"] == (None if claim["allowed_cents"] is None else
-                                                   claim["allowed_cents"] - claim["paid_cents"]),
-                     f"Balance mismatch: {batch_id}/{claim['claim_id']}")
+                if "fx_evidence" in line:
+                    evidence = line["fx_evidence"]
+                    rate = fx_by_hash.get(evidence["delivery_sha256"])
+                    _require(rate and evidence["reference"] == rate["Rate reference"]
+                             and evidence["currency"] == rate["Currency"]
+                             and evidence["eur_per_unit"] == str(rate["EUR per currency unit"])
+                             and evidence["rate_date"] == rate["Rate date"].date().isoformat(),
+                             f"FX calculation lacks its source record: {line['cost_id']}")
+            if balance_basis is None or index == 0:
+                expected = None if claim["allowed_cents"] is None else claim["allowed_cents"] - claim["paid_cents"]
+                _require(claim["balance_cents"] == expected, f"Balance mismatch: {batch_id}/{claim['claim_id']}")
             if claim["status"] == "held":
                 _require(claim["next_owner"] and
                          f"claim-{claim['claim_id']}-r{claim['revision']}" in issue_ids,
@@ -155,14 +227,31 @@ def verify_run(root, run_id):
                      f"Cancellation event missing from source: {batch_id}")
             _require(set(cancellation_rows) - set(cancellation_events) <= issue_ids,
                      f"Unowned unadmitted cancellation event: {batch_id}")
+            _require(("payment_proposals" in snapshot) == ("payment_proposals" in snapshots[0]),
+                     "Missing or unexpected proposal history")
+            if "payment_proposals" in snapshot:
+                _verify_proposals(snapshot, snapshots[-1]["payment_proposals"], request_by_id, finance_rows)
             paid = Counter()
+            current_paid = Counter()
             for event_id in snapshot["admitted_event_ids"]:
                 row = finance_rows[event_id]
-                if row["Activity type"] == "settled":
-                    paid[row["Claim reference"]] += cents(row["Amount (EUR)"])
-                elif row["Activity type"] == "refund":
-                    paid[row["Claim reference"]] -= cents(row["Amount (EUR)"])
+                if row["Activity type"] not in ("settled", "refund"):
+                    continue
+                amount = cents(row["Amount (EUR)"])
+                if row["Activity type"] == "refund":
+                    amount = -amount
+                claim_id = row["Claim reference"]
+                paid[claim_id] += amount
+                request = request_by_id[row["Request reference"]]
+                if claim_by_id[claim_id]["revision"] in (request["revision"], request.get("resolution_revision")):
+                    current_paid[claim_id] += amount
             for claim_id, claim in claim_by_id.items():
+                if balance_basis == "current-authorization":
+                    authorized = claim["authorized_cents"]
+                    if authorized is None:
+                        _require(claim["status"] == "held", f"Unknown balance without a hold: {batch_id}/{claim_id}")
+                    expected = None if authorized is None else authorized - current_paid[claim_id]
+                    _require(claim["balance_cents"] == expected, f"Authorized balance mismatch: {batch_id}/{claim_id}")
                 _require(claim["paid_cents"] == paid[claim_id],
                          f"Net paid mismatch: {batch_id}/{claim_id}")
         snapshots.append(snapshot)
@@ -185,7 +274,7 @@ def verify_run(root, run_id):
                  or f"update-{update['claim_id']}-r{update['revision']}" in
                  {x["record_id"] for x in state["issues"]},
                  f"Update not represented or owned: {update['claim_id']} r{update['revision']}")
-    return dict(snapshots=len(snapshots), claims=len(snapshots[-1]["claims"]),
+    return dict(snapshots=len(snapshots) - int(modern), claims=len(snapshots[-1]["claims"]),
                 costs=len(cost_ids), receipts=len(receipts),
                 finance_events=len(snapshots[-1]["admitted_event_ids"]),
                 cancellation_events=len(cancellation_events), issues=len(snapshots[-1]["issues"]))
@@ -202,15 +291,23 @@ def replay_run(root, run_id):
         shutil.copy2(root / "snapshot.schema.json", scratch / "snapshot.schema.json")
         shutil.copy2(run / "sources.json", scratch_run / "sources.json")
         shutil.copytree(run / "retained", scratch_run / "retained")
-        first_batch(scratch, run_id)
+        if (run / "replies").is_dir():
+            shutil.copytree(run / "replies", scratch_run / "replies")
+        manifest = json.loads((run / "sources.json").read_bytes())
+        intake = json.loads(intake_path(run, manifest).read_bytes())
+        first_batch(scratch, run_id, authorized_balances="balance_basis" in intake,
+                    local_proposals="payment_proposals" in intake,
+                    full_revision_review=intake.get("revision_review") == "full",
+                    case_queue=intake.get("repair_queue_view") == "cases")
         batch_one(scratch, run_id)
         batch_two(scratch, run_id)
-        apply_batch(scratch, run_id, 3)
-        apply_batch(scratch, run_id, 4)
+        for number in range(3, len(_batches(run))):
+            apply_batch(scratch, run_id, number)
         for batch_id in _batches(run):
             name = f"{batch_id}.json"
-            _require((scratch_run / "batches" / name).read_bytes() ==
-                     (run / "batches" / name).read_bytes(),
+            folder = intake_path(run, manifest).parent.name if batch_id == "batch-1-intake" else "batches"
+            _require((scratch_run / folder / name).read_bytes() ==
+                     (run / folder / name).read_bytes(),
                      f"Offline replay changed sealed snapshot: {name}")
     return True
 

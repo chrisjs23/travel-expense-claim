@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from handoff_money import handoff_totals
+from handoff_money import handoff_totals, record_authorized_balances
 from workbook import load_registers
 
 
@@ -56,3 +56,20 @@ def test_authorized_finance_hold_is_only_counted_once():
     totals = handoff_totals(snapshot, {})
     assert totals["authorized_cents"] == totals["difference_cents"] == 1000
     assert totals["held_estimate_cents"] == 0
+
+
+def test_old_transfer_stays_on_original_request_after_new_revision_is_approved():
+    snapshot = {"balance_basis": "current-authorization", "claims": [
+        {"claim_id": "C", "revision": 2, "status": "ready", "authorized_cents": 10000, "paid_cents": 10000}
+    ], "requests": [
+        {"claim_id": "C", "revision": 1, "request_id": "original", "amount_cents": 10000, "status": "cancelled"}
+    ], "admitted_event_ids": ["transfer"]}
+    sheets = {"Finance activity": [
+        {"Activity reference": "transfer", "Arrival batch": 4, "Activity type": "settled",
+         "Request reference": "original", "Amount (EUR)": 100}
+    ]}
+    record_authorized_balances(snapshot, sheets)
+    assert snapshot["claims"][0]["balance_cents"] == 10000
+    assert snapshot["claims"][0]["paid_cents"] == 10000
+    totals = handoff_totals(snapshot, sheets)
+    assert totals["difference_cents"] == totals["paid_without_current_authority_cents"] == 10000

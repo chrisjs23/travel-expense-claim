@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261128-local-proposals",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "5f4b5df7c21a4759187105f0777d4691d86431dd59533cf64a557e2795dab8a7",
+  "reason": "Recheck corrected claims against native trip, cost and decision records. Bind post-payment cancellation settlement to the original request, confirmed net transfers and current Finance resolution."
+}

@@ -1,24 +1,32 @@
-"""Apply retained claim revisions, human decisions and Finance/cancellation batches 3–4."""
+"""Apply later claim and Finance batches, including retained supplemental FX evidence."""
 
 import argparse
 import hashlib
 import json
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from jsonschema import Draft202012Validator
 
 from batch1 import cents
+from capture import workbook_business_version
 from receipts import load_receipts
 from updates import read_updates
+from payment_proposals import accept_proposal, prepare_proposals
 from permit import apply_permit_review, permit_reviews
-from event_history import deliveries
-from review_context import record_review_context
+from event_history import cancellation_deliveries, deliveries, native_arrivals
+from fx_delivery import merge_rate, rate_binding, read_bound_rate
+from fx_recheck import recheck_fx
+from review_context import current_role_decisions, record_decision_evidence, record_review_context
+from revision_review import cancellation_costs_covered, packet_issue, record_cancellation_findings
 from budget import budget_review
+from snapshot_chain import check_prefix
 from workbook import load_registers
 from eligibility import review_line
+from event_rules import current_source_format, finance_order, late_transfers, within_case_clock
 
 
 ROLES = {"administration": "Administration reviewer", "budget_owner": "Budget owner",
@@ -71,14 +79,21 @@ def _line(update, line, trip, person, sheets, receipts, claims, requests):
 
 
 def apply_batch(root, run_id, batch_number, write=True):
-    if batch_number not in (3, 4):
-        raise ValueError("Only supplied later batches 3 and 4 are supported")
+    if batch_number < 3:
+        raise ValueError("Later batch processing starts at batch 3")
     run = root / "artifacts/runs" / run_id
     prior_path = run / "batches" / f"batch-{batch_number - 1}.json"
     prior_bytes = prior_path.read_bytes()
     snapshot = deepcopy(json.loads(prior_bytes))
     source = json.loads((run / "sources.json").read_text())
-    sheets = load_registers(_read_bound(run, source, "registers"))
+    check_prefix(run, source, batch_number - 1)
+    current_format = current_source_format(source)
+    register_path = _read_bound(run, source, "registers")
+    sheets = load_registers(register_path)
+    full_review = snapshot.get("revision_review") == "full" or current_format
+    register_version = workbook_business_version(register_path) if full_review else None
+    case_day = date.fromisoformat(source["case_clock"]["date"])
+    case_zone = ZoneInfo(source["case_clock"]["timezone"])
     receipts = load_receipts(_read_bound(run, source, "receipts"))
     updates = read_updates(_read_bound(run, source, "claim-updates"))
     claims = {x["claim_id"]: x for x in snapshot["claims"]}
@@ -88,6 +103,26 @@ def apply_batch(root, run_id, batch_number, write=True):
     trips = {x["Trip reference"]: x for x in sheets["Trips"]}
     people = {x["Employee ID"]: x for x in sheets["People"]}
     packets = {x["Decision reference"]: x for x in sheets["Review packets"]}
+    revalued_claim_ids = None
+    if batch_number > 4:
+        # Earlier snapshots and the native workbook keep exactly the rates available to them.
+        for number in range(5, batch_number):
+            old = json.loads((run / "batches" / f"batch-{number}.json").read_bytes())
+            if "fx_delivery" in old:
+                merge_rate(sheets, read_bound_rate(run, old, source))
+        snapshot.pop("fx_delivery", None)
+        reply = run / "replies" / f"batch-{batch_number}.json"
+        native = current_format and batch_number in native_arrivals(sheets, updates)
+        if reply.exists():
+            binding, rate = rate_binding(reply.read_bytes(), batch_number, source)
+            merge_rate(sheets, rate)
+            snapshot["fx_delivery"] = binding
+            changed = recheck_fx(snapshot, sheets, receipts, updates, _read_bound(run, source, "initial-claims"),
+                                 rate, binding)
+            if not native:
+                revalued_claim_ids = changed
+        elif not native:
+            raise ValueError(f"No native arrival or retained FX delivery for batch {batch_number}")
 
     def issue(key, reason, owner, needed, **links):
         issues[key] = dict(record_id=key, reason=reason, owner=owner, resolution_needed=needed, **links)
@@ -121,7 +156,9 @@ def apply_batch(root, run_id, batch_number, write=True):
                 or update["trip_revision"] != int(trip["Trip revision"])
                 or update["status"] not in ("submitted", "withdrawn")
                 or update["revision"] != (old["revision"] + 1 if old else 1)
-                or (old and people[trips[old["trip_id"]]["Employee ID"]]["Employee ID"] != update["employee_id"])):
+                or (old and not current_format
+                    and people[trips[old["trip_id"]]["Employee ID"]]["Employee ID"] != update["employee_id"])
+                or (current_format and update["submitted_date"] > case_day)):
             issue(f"update-{claim_id}-r{update['revision']}", "Claim update identity or revision invalid",
                   "Travel Administration", "Verify source claim, employee and trip revision")
             continue
@@ -153,6 +190,8 @@ def apply_batch(root, run_id, batch_number, write=True):
                      reason="Material revision requires current evidence and reviews",
                      update_source=dict(source_id="claim-updates", page=update["page_number"]),
                      superseded_decision_ids=old["decision_ids"] if old else [])
+        if full_review:
+            claim["submitted_date"] = update["submitted_date"].isoformat()
         if update["status"] == "withdrawn":
             claim.update(status="withdrawn", next_owner="Finance" if claim["paid_cents"] else None,
                          reason="Withdrawn revision; prior transfers retained for Finance reconciliation"
@@ -167,50 +206,24 @@ def apply_batch(root, run_id, batch_number, write=True):
                                               covered_issues=exception["covered_issues"],
                                               cancellation_id=exception["cancellation_id"],
                                               source_page=update["page_number"])
+            if full_review:
+                claim["finance_exception"]["reason"] = exception["reason"]
         if old:
             snapshot["claims"][snapshot["claims"].index(old)] = claim
         else:
             snapshot["claims"].append(claim)
         claims[claim_id] = claim
 
-    # A new claim revision invalidates old claim decisions; only this batch's
-    # exact current revision/packet/actor can restore current authorization.
-    for row in sheets["Review ledger"]:
-        if row["Arrival batch"] != batch_number or row["Subject type"] != "claim":
-            continue
-        claim = claims.get(row["Subject reference"])
-        packet = packets.get(row["Decision reference"])
-        trip = trips.get(claim["trip_id"]) if claim else None
-        person = people.get(trip["Employee ID"]) if trip else None
-        roles = str(row["Review roles"] or "").splitlines()
-        ledgers = {x["Ledger reference"] for x in sheets["Budget"]
-                   if person and x["Department"] == person["Department"]
-                   and x["Project"] == person["Project"]
-                   and str(x["Budget period"]) == str(person["Budget period"])}
-        valid = (claim and packet and person and int(row["Revision"]) == claim["revision"]
-                 and roles and all(role in ROLES and row["Reviewer"] == person[ROLES[role]] for role in roles)
-                 and packet["Employee ID"] == person["Employee ID"]
-                 and packet["Trip reference"] == claim["trip_id"]
-                 and int(packet["Trip revision"]) == claim["trip_revision"]
-                 and packet["Policy revision"] == source["source_version"]
-                 and source["source_version"] in str(row["Source revisions"] or "").splitlines()
-                 and set(str(packet["Expense references"] or "").splitlines()) == {x["cost_id"] for x in claim["lines"]}
-                 and set(str(packet["Budget record references"] or "").splitlines()) == ledgers)
-        if not valid:
-            issue(row["Decision reference"], "Current decision, actor or packet invalid",
-                  "Travel Administration", "Verify current subject, revision, authority and packet")
-            continue
-        claim["decision_ids"].append(row["Decision reference"])
-        if row["Outcome"] == "return":
-            claim.update(status="held", reason=f"Returned by {roles}: {row['Reason']}",
-                         next_owner="Travel Administration")
-        elif row["Outcome"] == "reject":
-            claim.update(status="rejected", reason=f"Rejected by {roles}: {row['Reason']}", next_owner=None)
-
     # Exact redelivery is idempotent. A different payload under the same ID
     # remains an owned issue and cannot erase the first admitted event.
-    current_cancellations = deliveries(sheets["Travel cancellations"], "Cancellation activity reference", batch_number)
-    for row, conflict in sorted(current_cancellations, key=lambda pair: pair[0]["Action"] != "requested"):
+    rows = sheets["Travel cancellations"]
+    if current_format:
+        admitted_cancellations = {event for c in cancellations.values() for event in c["admitted_cancellation_event_ids"]}
+        current_cancellations = cancellation_deliveries(rows, batch_number, admitted_cancellations, issues)
+    else:
+        current_cancellations = sorted(deliveries(rows, "Cancellation activity reference", batch_number),
+                                       key=lambda pair: pair[0]["Action"] != "requested")
+    for row, conflict in current_cancellations:
         event_id = row["Cancellation activity reference"]
         if conflict:
             issue(event_id, "Conflicting cancellation event replay", "Travel Administration",
@@ -223,12 +236,17 @@ def apply_batch(root, run_id, batch_number, write=True):
         valid = (trip and person and row["Trip revision"] == trip["Trip revision"]
                  and row["Permit reference"] == trip["Permit reference"]
                  and row["Permit revision"] == trip["Permit revision"])
+        if current_format:
+            valid = bool(valid and within_case_clock(row["Activity time (UTC)"], source))
         if row["Action"] == "requested":
-            if not valid or prior or row["Acting employee or supervisor"] != person["Employee ID"]:
+            if (not valid or prior or row["Acting employee or supervisor"] != person["Employee ID"]
+                    or (current_format and (row["Initiation activity reference"] is not None
+                                            or row["Effective time (UTC)"] is not None))):
                 issue(event_id, "Cancellation initiation invalid", "Travel Administration",
                       "Verify employee and exact trip/permit revision")
                 continue
-            affected = [x["claim_id"] for x in snapshot["claims"] if x["trip_id"] == row["Trip reference"]]
+            affected = [x["claim_id"] for x in snapshot["claims"] if x["trip_id"] == row["Trip reference"]
+                        and (not full_review or x["trip_revision"] == row["Trip revision"])]
             original = [x["request_id"] for x in snapshot["requests"] if x["claim_id"] in affected]
             unresolved = bool(affected or original or trip["First commitment date"])
             issue_id = f"cancellation-{cancellation_id}-costs" if unresolved else None
@@ -253,6 +271,9 @@ def apply_batch(root, run_id, batch_number, write=True):
                     or row["Initiation activity reference"] != prior["admitted_cancellation_event_ids"][0]
                     or row["Cancelled subject"] != prior["target_type"]
                     or row["Trip reference"] != prior["trip_id"]
+                    or (current_format and (row["Trip revision"] != prior["trip_revision"]
+                                            or row["Permit reference"] != prior["permit_id"]
+                                            or row["Permit revision"] != prior["permit_revision"]))
                     or _iso(row["Activity time (UTC)"]) <= prior["requested_at"]
                     or row["Effective time (UTC)"] != row["Activity time (UTC)"]):
                 issue(event_id, "Cancellation confirmation invalid", "Travel Administration",
@@ -264,11 +285,79 @@ def apply_batch(root, run_id, batch_number, write=True):
                          reason="Supervisor confirmed; financial disposition pending" if prior["financial_status"] == "unresolved"
                                 else "Supervisor confirmed; no financial effect")
             prior["admitted_cancellation_event_ids"].append(event_id)
+            issues.pop(event_id, None)
         else:
             issue(event_id, "Unknown cancellation action", "Travel Administration", "Verify source action")
             continue
 
-    for row, conflict in deliveries(sheets["Finance activity"], "Activity reference", batch_number):
+    # A new claim revision invalidates old claim decisions; only this batch's
+    # exact current revision/packet/actor can restore current authorization.
+    for row in sheets["Review ledger"]:
+        if row["Arrival batch"] != batch_number or row["Subject type"] != "claim":
+            continue
+        claim = claims.get(row["Subject reference"])
+        packet = packets.get(row["Decision reference"])
+        trip = trips.get(claim["trip_id"]) if claim else None
+        person = people.get(trip["Employee ID"]) if trip else None
+        roles = str(row["Review roles"] or "").splitlines()
+        ledgers = {x["Ledger reference"] for x in sheets["Budget"]
+                   if person and x["Department"] == person["Department"]
+                   and x["Project"] == person["Project"]
+                   and str(x["Budget period"]) == str(person["Budget period"])}
+        valid = (claim and packet and person and row["Revision"] == claim["revision"]
+                 and roles and all(role in ROLES and row["Reviewer"] == person[ROLES[role]] for role in roles)
+                 and packet["Employee ID"] == person["Employee ID"]
+                 and packet["Trip reference"] == claim["trip_id"]
+                 and packet["Trip revision"] == claim["trip_revision"]
+                 and packet["Policy revision"] == source["source_version"]
+                 and source["source_version"] in str(row["Source revisions"] or "").splitlines()
+                 and set(str(packet["Expense references"] or "").splitlines()) == {x["cost_id"] for x in claim["lines"]}
+                 and set(str(packet["Budget record references"] or "").splitlines()) == ledgers)
+        problem = None
+        if valid and (full_review or current_format) and "submitted_date" in claim:
+            problem = packet_issue(row, packet, trip, claim, cancellations.values(), register_version,
+                                   source["case_clock"])
+            if current_format and problem is None:
+                if packet["Reviewed estimate (EUR)"] is not None:
+                    problem = "Claim review packet contains permit-only estimate, not a reviewed claim amount"
+            if current_format and problem is None:
+                accepted_ids = {proposal["request_id"] for proposal in snapshot.get("payment_proposals", [])
+                                if proposal["claim_id"] == claim["claim_id"]
+                                and proposal["revision"] == claim["revision"]
+                                and proposal["status"] == "accepted"}
+                decision_time = row["Decision time (UTC)"].replace(tzinfo=timezone.utc)
+                if any(event["Activity type"] == "accepted"
+                       and event["Request reference"] in accepted_ids
+                       and isinstance(event["Activity time (UTC)"], datetime)
+                       and event["Activity time (UTC)"].replace(tzinfo=timezone.utc) <= decision_time
+                       for event in sheets["Finance activity"]):
+                    problem = "Review decision occurred after Finance accepted this claim revision"
+            if (row["Outcome"] not in ("approve", "return", "reject") or not row["Reason"]
+                    or (len(roles) > 1 and set(roles) != {"budget_owner", "supervisor"})):
+                problem = "Review decision has invalid roles, outcome or reason"
+        if not valid or problem:
+            issue(row["Decision reference"], problem or "Current decision, actor or packet invalid",
+                  "Travel Administration", "Verify current subject, revision, authority and packet")
+            continue
+        claim["decision_ids"].append(row["Decision reference"])
+        if current_format:
+            record_decision_evidence(claim, row)
+        if row["Outcome"] == "return":
+            claim.update(status="held", reason=f"Returned by {roles}: {row['Reason']}",
+                         next_owner="Travel Administration")
+        elif row["Outcome"] == "reject":
+            claim.update(status="rejected", reason=f"Rejected by {roles}: {row['Reason']}", next_owner=None)
+
+    reviews = permit_reviews(sheets, batch_number, source)
+    snapshot["permit_reviews"] = reviews
+    if full_review:
+        record_cancellation_findings(snapshot, sheets, source["case_clock"]["timezone"])
+    if "payment_proposals" in snapshot:
+        prepare_proposals(dict(snapshot, issues=list(issues.values())), sheets, f"batch-{batch_number}")
+    finance_deliveries = list(deliveries(sheets["Finance activity"], "Activity reference", batch_number))
+    if current_format:
+        finance_deliveries.sort(key=finance_order)
+    for row, conflict in finance_deliveries:
         event_id = row["Activity reference"]
         if conflict:
             issue(event_id, "Conflicting Finance event replay", "Finance",
@@ -280,10 +369,35 @@ def apply_batch(root, run_id, batch_number, write=True):
         trip = trips.get(claim["trip_id"]) if claim else None
         person = people.get(trip["Employee ID"]) if trip else None
         event_type = row["Activity type"]
-        valid = (claim and person and row["Finance officer"] == person["Finance officer"]
-                 and row["Payee ID"] == person["Payee ID"]
-                 and row["Currency"] == "EUR" and row["Activity time (UTC)"] is not None)
-        if event_type == "accepted":
+        event_problem = None
+        if current_format and event_type == "accepted" and "payment_proposals" in snapshot:
+            valid = (claim is not None and row["Currency"] == "EUR"
+                     and row["Activity time (UTC)"] is not None)
+        elif current_format and event_type != "accepted" and request:
+            original_person = people.get(request.get("employee_id"))
+            valid = (claim is not None and request["claim_id"] == claim["claim_id"]
+                     and original_person is not None
+                     and request.get("finance_officer") == original_person["Finance officer"]
+                     and row["Finance officer"] == request["finance_officer"]
+                     and row["Payee ID"] == request["payee"] == original_person["Payee ID"]
+                     and row["Currency"] == request["currency"] == "EUR"
+                     and row["Activity time (UTC)"] is not None)
+        else:
+            valid = (claim and person and row["Finance officer"] == person["Finance officer"]
+                     and row["Payee ID"] == person["Payee ID"]
+                     and row["Currency"] == "EUR" and row["Activity time (UTC)"] is not None)
+        if valid and full_review:
+            when = row["Activity time (UTC)"]
+            valid = isinstance(when, datetime) and when.replace(tzinfo=timezone.utc).astimezone(case_zone).date() <= case_day
+        if valid and current_format:
+            valid = within_case_clock(row["Activity time (UTC)"], source)
+        if event_type == "accepted" and "payment_proposals" in snapshot:
+            request = accept_proposal(snapshot["payment_proposals"], row, person) if valid else None
+            valid = request is not None
+            if valid:
+                requests[request["request_id"]] = request
+                snapshot["requests"].append(request)
+        elif event_type == "accepted":
             valid = (valid and request is None and row["Request reference"]
                      and claim["allowed_cents"] is not None
                      and claim["status"] not in ("rejected", "withdrawn")
@@ -309,6 +423,21 @@ def apply_batch(root, run_id, batch_number, write=True):
             valid = (valid and request and request["claim_id"] == claim["claim_id"]
                      and request["payee"] == row["Payee ID"]
                      and event_type in ("settled", "refund", "retry_authorized", "cancelled", "adjustment", "resolution"))
+            if valid and current_format:
+                admitted = set(snapshot["admitted_event_ids"])
+                prior_events = [event for key, event in earlier_finance.items() if key in admitted
+                                and event["Request reference"] == request["request_id"]
+                                and event["Activity time (UTC)"] < row["Activity time (UTC)"]]
+                valid = any(event["Activity type"] == "accepted" for event in prior_events)
+                if event_type in ("retry_authorized", "cancelled"):
+                    required = "failed" if event_type == "retry_authorized" else "cancellation_requested"
+                    state = "held" if event_type == "retry_authorized" else "cancel-pending"
+                    valid = valid and request["status"] == state and any(
+                        event["Activity type"] == required for event in prior_events)
+                elif event_type == "settled":
+                    attempts = [event for event in prior_events if event["Activity type"] in ("failed", "retry_authorized")]
+                    valid = valid and (not attempts or max(attempts, key=lambda e: e["Activity time (UTC)"])["Activity type"]
+                                       == "retry_authorized")
             if valid and event_type in ("settled", "refund"):
                 try:
                     amount = cents(row["Amount (EUR)"])
@@ -319,6 +448,10 @@ def apply_batch(root, run_id, batch_number, write=True):
                     old = transfers.get(original)
                     valid = bool(old and old[0] == request["request_id"]
                                  and refunded.get(original, 0) + amount <= old[1])
+                    if valid and full_review:
+                        valid = earlier_finance[original]["Activity time (UTC)"] < row["Activity time (UTC)"]
+                    if full_review and not valid:
+                        event_problem = "Refund must identify an earlier settled transfer on the same request with enough unrecovered money"
                 if valid and event_type == "settled":
                     transfers[event_id] = (request["request_id"], amount)
                     claim["paid_cents"] += amount
@@ -343,8 +476,32 @@ def apply_batch(root, run_id, batch_number, write=True):
                     request.pop("resolution_revision", None)
                     request.pop("resolution_event_id", None)
                 if valid and event_type == "resolution":
-                    valid = amount == claim["allowed_cents"] == request["amount_cents"]
-                    if valid:
+                    late_ids = late_transfers(prior_events, request["request_id"]) if current_format else set()
+                    original = row["Original activity reference"]
+                    if late_ids:
+                        valid = (original in late_ids and original in transfers and amount == transfers[original][1]
+                                 and bool(row["Reason"]))
+                    else:
+                        valid = amount == claim["allowed_cents"] == request["amount_cents"]
+                    if valid and full_review:
+                        when = row["Activity time (UTC)"]
+                        valid = (all(when >= prior["Activity time (UTC)"] for key, prior in earlier_finance.items()
+                                     if prior["Request reference"] == request["request_id"]
+                                     and prior["Activity type"] == "adjustment"
+                                     and key in snapshot["admitted_event_ids"])
+                                 and all(_iso(when) >= c["confirmed_at"] for c in cancellations.values()
+                                         if c["confirmed_at"] and request["request_id"] in c["original_request_ids"]))
+                    if valid and late_ids:
+                        dispositions = request.setdefault("finance_dispositions", [])
+                        dispositions.append(dict(event_id=original, disposition_event_id=event_id,
+                                                 amount_cents=amount, source_id="registers"))
+                        admitted_rows = [r for k, r in earlier_finance.items() if k in admitted]
+                        outstanding = any(late_transfers(admitted_rows, r["request_id"]) -
+                                          {d["event_id"] for d in r.get("finance_dispositions", [])}
+                                          for r in snapshot["requests"] if r["claim_id"] == claim["claim_id"])
+                        if not outstanding:
+                            issues.pop(f"finance-{claim['claim_id']}-late-transfer", None)
+                    elif valid:
                         request["resolution_revision"] = claim["revision"]
                         request["resolution_event_id"] = event_id
             elif valid and event_type == "retry_authorized":
@@ -360,48 +517,75 @@ def apply_batch(root, run_id, batch_number, write=True):
                             and old_row["Activity type"] == "cancellation_requested"):
                         issues.pop(f"finance-{old_id}", None)
         if not valid:
-            issue(event_id, "Finance event cannot be admitted", "Finance",
+            issue(event_id, event_problem or "Finance event cannot be admitted", "Finance",
                   "Verify request, event identity, amount, payee, currency, actor and linked transfer",
                   request_id=row["Request reference"], claim_id=request["claim_id"] if request else row["Claim reference"])
             continue
         earlier_finance[event_id] = row
         snapshot["admitted_event_ids"].append(event_id)
 
-    reviews = permit_reviews(sheets, batch_number, source)
-    snapshot["permit_reviews"] = reviews
-
     # Rebuild readiness from current facts after all source facts in the batch.
     paid_by_request = _net_by_request(transfers, refunded)
     finance_rows = earlier_finance
     current_decisions = {row["Decision reference"]: row for row in sheets["Review ledger"]}
+    current_settlements = {row["Claim reference"] for row, conflict in finance_deliveries
+                          if not conflict and row["Activity type"] == "settled"
+                          and row["Activity reference"] in snapshot["admitted_event_ids"]}
     for claim in snapshot["claims"]:
         claim_id = claim["claim_id"]
+        if revalued_claim_ids is not None and claim_id not in revalued_claim_ids:
+            continue
         trip = trips[claim["trip_id"]]
         person = people[trip["Employee ID"]]
         if claim["allowed_cents"] is not None:
             claim["balance_cents"] = claim["allowed_cents"] - claim["paid_cents"]
+        terminal = claim.get("terminal_status") or claim["status"]
+        if current_format and terminal in ("withdrawn", "rejected"):
+            terminal_financial_effect = (claim_id in current_settlements or claim["paid_cents"] > 0 or any(
+                request["claim_id"] == claim_id and request["status"] in ("accepted", "cancel-pending", "held")
+                for request in snapshot["requests"]))
+            if terminal_financial_effect:
+                claim.update(status="held", terminal_status=terminal, next_owner="Finance",
+                             reason="Terminal claim status has an active obligation or newly confirmed transfer")
+                issue(f"finance-{claim_id}-terminal-obligation", claim["reason"], "Finance",
+                      "Reconcile the live request or transfer before closing the claim", claim_id=claim_id)
+                issue(f"claim-{claim_id}-r{claim['revision']}", claim["reason"], "Finance",
+                      "Verify the original request and obtain a Finance disposition", claim_id=claim_id)
+            elif claim.get("terminal_status"):
+                claim.update(status=terminal, next_owner=None, reason="Terminal claim and original request reconciled")
+                issues.pop(f"finance-{claim_id}-terminal-obligation", None)
+                issues.pop(f"claim-{claim_id}-r{claim['revision']}", None)
+            continue
         request_list = [x for x in snapshot["requests"] if x["claim_id"] == claim_id]
         request_ids = {x["request_id"] for x in request_list}
         cancelled_trip = [x for x in snapshot["travel_cancellations"]
-                          if x["trip_id"] == claim["trip_id"] and x["status"] == "confirmed"]
+                          if x["trip_id"] == claim["trip_id"] and x["status"] == "confirmed"
+                          and (not full_review or x["trip_revision"] == claim["trip_revision"])]
         exception = claim.get("finance_exception") or {}
         covered = str(exception.get("covered_issues") or "").lower()
-        cancellation_context_valid = not cancelled_trip or all(
-            exception.get("cancellation_id") == x["cancellation_id"]
-            and "travel cancellation" in covered for x in cancelled_trip)
-        roles = set()
-        cancellation_packets_valid = True
-        for decision_id in claim["decision_ids"]:
-            row = current_decisions[decision_id]
-            if row["Outcome"] == "approve" and int(row["Revision"]) == claim["revision"]:
-                packet = packets[decision_id]
-                packet_cancellations = set(str(packet["Travel cancellation references"] or "").splitlines())
-                if not {x["cancellation_id"] for x in cancelled_trip} <= packet_cancellations:
-                    cancellation_packets_valid = False
-                roles.update(str(row["Review roles"]).splitlines())
+        if full_review:
+            cancellation_context_valid = all(cancellation_costs_covered(claim, x["cancellation_id"])
+                                             for x in cancelled_trip)
+        else:
+            cancellation_context_valid = all(exception.get("cancellation_id") == x["cancellation_id"]
+                                             and "travel cancellation" in covered for x in cancelled_trip)
         required = {"administration", "budget_owner", "supervisor"}
         if claim["allowed_cents"] is not None and claim["allowed_cents"] > 100000:
             required.add("director")
+        if full_review and claim.get("update_source"):
+            role_rows = current_role_decisions(claim["decision_ids"], current_decisions).items()
+        else:
+            role_rows = [(role, current_decisions[d]) for d in claim["decision_ids"]
+                         for role in current_decisions[d]["Review roles"].splitlines()]
+        roles = set()
+        cancellation_ids = {x["cancellation_id"] for x in cancelled_trip}
+        cancellation_packets_valid = True
+        for role, row in role_rows:
+            if row["Outcome"] == "approve" and row["Revision"] == claim["revision"]:
+                packet = packets[row["Decision reference"]]
+                if not cancellation_ids.issubset(str(packet["Travel cancellation references"] or "").splitlines()):
+                    cancellation_packets_valid = False
+                roles.add(role)
         approval_valid = required <= roles and cancellation_packets_valid
         active_requests = [x for x in request_list if x["status"] != "cancelled"]
         resolved = [x for x in active_requests if x.get("resolution_revision") == claim["revision"]]
@@ -420,11 +604,21 @@ def apply_batch(root, run_id, batch_number, write=True):
             # cancellation-aware reviews establish the claim basis. Otherwise
             # an explicit Finance resolution is required.
             pre_acceptance = not cancellation["original_request_ids"]
-            resolved_after_confirmation = any(
-                x["request_id"] in cancellation["original_request_ids"]
-                and _iso(finance_rows[x["resolution_event_id"]]["Activity time (UTC)"]) >= cancellation["confirmed_at"]
-                for x in resolved)
+            original_ids = set(cancellation["original_request_ids"])
+            current_resolutions = [r for r in resolved if r["request_id"] in original_ids
+                                   and _iso(finance_rows[r["resolution_event_id"]]["Activity time (UTC)"])
+                                   >= cancellation["confirmed_at"]]
+            resolved_after_confirmation = bool(current_resolutions)
+            if full_review and not pre_acceptance:
+                paid_before_confirmation = {request_id for event_id, (request_id, _) in transfers.items()
+                                            if request_id in original_ids and
+                                            _iso(finance_rows[event_id]["Activity time (UTC)"]) < cancellation["confirmed_at"]}
+                reconciled = {r["request_id"] for r in current_resolutions
+                              if r["request_id"] not in paid_before_confirmation
+                              or paid_by_request.get(r["request_id"], 0) == r["amount_cents"]}
+                resolved_after_confirmation = original_ids <= reconciled
             if (not blocking_issue and cancellation_context_valid and approval_valid
+                    and (not full_review or claim["allowed_cents"] is not None)
                     and (pre_acceptance or resolved_after_confirmation)):
                 cancellation.update(financial_status="resolved", next_owner=None,
                                     reason="Bound cost disposition, current reviews and Finance state agree")
@@ -456,8 +650,10 @@ def apply_batch(root, run_id, batch_number, write=True):
         elif unresolved_cancellation:
             claim.update(status="held", next_owner="Finance",
                          reason="Confirmed cancellation requires Finance disposition or resolution")
-        elif any(x["status"] == "cancelled" and paid_by_request.get(x["request_id"], 0)
-                 for x in request_list) or f"finance-{claim_id}-late-transfer" in issues:
+            if full_review and claim["paid_cents"] > claim["allowed_cents"] and resolution:
+                claim["reason"] = "Payment exceeds the revised obligation. Finance must verify a refund linked to the original transfer."
+        elif ((not current_format and any(x["status"] == "cancelled" and paid_by_request.get(x["request_id"], 0)
+                                          for x in request_list)) or f"finance-{claim_id}-late-transfer" in issues):
             claim.update(status="held", next_owner="Finance",
                          reason="Late transfer after Finance cancellation requires resolution")
             issue(f"finance-{claim_id}-late-transfer", claim["reason"], "Finance",
@@ -517,7 +713,7 @@ def apply_batch(root, run_id, batch_number, write=True):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id")
-    parser.add_argument("batch", type=int, choices=(3, 4))
+    parser.add_argument("batch", type=int, help="Next business or supplemental batch, starting at 3")
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args()
     path, state = apply_batch(args.root, args.run_id, args.batch)

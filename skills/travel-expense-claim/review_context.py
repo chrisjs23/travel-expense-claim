@@ -1,8 +1,33 @@
 """Record the current human review basis and actionable returns in a batch snapshot."""
 
 
+from handoff_money import record_authorized_balances
+from revision_review import cancellation_costs_covered
+
+
 ROLE_COLUMNS = {"administration": "Administration reviewer", "budget_owner": "Budget owner",
                 "supervisor": "Supervisor", "director": "Director"}
+
+
+def record_decision_evidence(claim, row):
+    """Retain decision provenance separately from locally calculated entitlement."""
+    claim.setdefault("decision_evidence", []).append(dict(
+        decision_id=row["Decision reference"],
+        source_revisions=str(row["Source revisions"] or "").splitlines(),
+        revision=int(row["Revision"]),
+        locally_calculated_entitlement_cents=claim["allowed_cents"],
+        local_amount_basis="Calculated from current line evidence and applicable policy",
+        reviewer_claim_amount_cents=None,
+        reviewer_claim_amount_basis="Not recorded in the native claim review packet",
+    ))
+
+
+def current_role_decisions(decision_ids, ledger):
+    current = {}
+    for row in sorted((ledger[d] for d in decision_ids), key=lambda r: r["Decision time (UTC)"]):
+        for role in row["Review roles"].splitlines():
+            current[role] = row
+    return current
 
 
 def record_review_context(snapshot, sheets):
@@ -16,11 +41,7 @@ def record_review_context(snapshot, sheets):
                   (c["trip_id"], c["trip_revision"]) == (claim["trip_id"], claim["trip_revision"])]
         cancellation_ids = {c["cancellation_id"] for c in active if c["status"] == "confirmed"}
         person = people[trips[claim["trip_id"]]["Employee ID"]]
-        current = {}
-        for decision_id in sorted(claim["decision_ids"], key=lambda d: ledger[d]["Decision time (UTC)"]):
-            row = ledger[decision_id]
-            for role in row["Review roles"].splitlines():
-                current[role] = row
+        current = current_role_decisions(claim["decision_ids"], ledger)
         required = ["administration", "budget_owner", "supervisor"]
         if (claim["allowed_cents"] or 0) > 100000:
             required.append("director")
@@ -61,13 +82,25 @@ def record_review_context(snapshot, sheets):
             covered = str(exception.get("covered_issues") or "").lower().replace(" ", "_")
             permit_ok = not permit.get("finding") or (permit["finding"] in covered and
                 {line["cost_id"] for line in claim["lines"] if line["allowed_cents"] != 0} == {exception.get("cost_id")})
-            cancellation_ok = all(c["status"] == "confirmed" and
-                                  c["cancellation_id"] == exception.get("cancellation_id")
-                                  and "travel_cancellation" in covered for c in active)
+            if snapshot.get("revision_review") == "full":
+                cancellation_ok = all(c["status"] == "confirmed" and
+                                      cancellation_costs_covered(claim, c["cancellation_id"]) for c in active)
+            else:
+                cancellation_ok = all(c["status"] == "confirmed" and
+                                      c["cancellation_id"] == exception.get("cancellation_id")
+                                      and "travel_cancellation" in covered for c in active)
             if not missing and permit_ok and cancellation_ok:
                 claim["authorized_cents"] = claim["allowed_cents"]
         if action:
             key = f"claim-{claim['claim_id']}-r{claim['revision']}"
             issues[key] = dict(record_id=key, reason=claim["reason"], owner=claim["next_owner"],
                                resolution_needed=action)
+    for proposal in snapshot.get("payment_proposals", []):
+        if proposal["status"] == "proposed":
+            claim = next(c for c in snapshot["claims"] if c["claim_id"] == proposal["claim_id"])
+            if claim["revision"] == proposal["revision"] and claim["status"] == "ready":
+                claim.update(next_owner="Travel Administration",
+                             reason=f"Local proposal {proposal['request_id']} prepared; Finance acceptance pending")
     snapshot["issues"] = list(issues.values())
+    if snapshot.get("balance_basis") == "current-authorization":
+        record_authorized_balances(snapshot, sheets)

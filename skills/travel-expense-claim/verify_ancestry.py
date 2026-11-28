@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 
 from capture import workbook_business_version
+from source_inventory import source_index
+from snapshot_chain import business_layout, check_prefix
+from fx_delivery import read_bound_rate
 
 SOURCE_IDS = {"policy", "initial-claims", "claim-updates", "receipts", "registers"}
 BATCH_NAME = re.compile(r"batch-(\d+)(-intake)?\.json$")
@@ -42,12 +45,18 @@ def _snapshots(run):
     _require(directory.is_dir() and not directory.is_symlink(), f"Missing batches directory: {run.name}")
     files = list(directory.glob("batch-*.json"))
     _require(files, f"No snapshots found: {run.name}")
-    ordered = [directory / "batch-1-intake.json"]
-    ordered.extend(directory / f"batch-{i}.json" for i in range(1, len(files)))
+    manifest = _json(run / "sources.json")
+    modern = business_layout(manifest)
+    ordered = [] if modern else [directory / "batch-1-intake.json"]
+    ordered.extend(directory / f"batch-{i}.json" for i in range(1, len(files) + int(modern)))
+    if modern:
+        check_prefix(run, manifest, len(files))
     _require(set(ordered) == set(files), f"Missing or unexpected snapshot batch: {run.name}")
     _require(all(not path.is_symlink() for path in files), f"Symlink snapshot: {run.name}")
     for i, path in enumerate(ordered):
         snapshot = _json(path)
+        if i + int(modern) > 4 and ("fx_delivery" in snapshot or (run / "replies" / path.name).exists()):
+            read_bound_rate(run, snapshot, _json(run / "sources.json"))
         _require(snapshot.get("run_id") == run.name, f"Snapshot run ID mismatch: {path}")
         _require(snapshot.get("batch_id") == path.stem, f"Snapshot batch ID mismatch: {path}")
         binding = snapshot.get("source_binding") or {}
@@ -77,8 +86,7 @@ def _validate_manifest(run):
     _require(isinstance(clock, dict) and isinstance(clock.get("date"), str)
              and isinstance(clock.get("timezone"), str), f"Invalid case_clock: {run.name}")
     items = manifest.get("files")
-    _require(isinstance(items, list) and {x.get("source_id") for x in items} == SOURCE_IDS
-             and len(items) == len(SOURCE_IDS), f"Five-source inventory mismatch: {run.name}")
+    source_index(manifest)
     for item in items:
         sid = item["source_id"]
         _require(item.get("status") in {"read", "unavailable"}, f"Invalid source status: {run.name}/{sid}")
@@ -94,7 +102,8 @@ def _validate_manifest(run):
                      f"Retained source hash mismatch: {run.name}/{sid}")
             if sid == "registers" and "business_version" in item:
                 version = workbook_business_version(retained)
-                _require(version and item["business_version"] == version, "Workbook business version mismatch")
+                _require(version and item["business_version"] == version
+                         and ("http_last_modified" not in item or item["version"] == version), "Workbook business version mismatch")
             _require(item.get("error") is None, f"Read source has error: {run.name}/{sid}")
         else:
             _require(item.get("path") is None and item.get("sha256") is None and item.get("version") is None
@@ -128,6 +137,12 @@ def verify_ancestry(run: Path) -> list[str]:
             _require(set(sources) == set(baseline[1]), f"Source inventory changed across replay: {name}")
             for sid, item in sources.items():
                 previous = baseline[1][sid]
+                if sid == "registers" and "http_last_modified" in previous and "http_last_modified" not in item:
+                    previous = dict(previous)
+                    previous["version"] = (previous.pop("legacy_http_revision", None) or previous.get("http_etag")
+                                           or previous.get("http_last_modified"))
+                    previous.pop("http_etag", None)
+                    previous.pop("http_last_modified")
                 keys = set(item) | set(previous)
                 if sid == "registers" and "business_version" not in item:
                     keys.discard("business_version")

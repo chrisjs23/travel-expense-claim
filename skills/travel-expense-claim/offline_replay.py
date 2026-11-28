@@ -10,7 +10,10 @@ import shutil
 from batch1 import batch_one
 from batch2 import batch_two
 from capture import workbook_business_version
+from snapshot_chain import business_layout
 from first_batch import first_batch
+from fx_delivery import merge_rate, parse_delivery
+from workbook import load_registers
 from full_delivery import deliver
 from later_batches import apply_batch
 from verify_ancestry import verify_ancestry
@@ -18,7 +21,7 @@ from verify_capture import verify as verify_capture
 from verify_run import verify_run
 
 
-def build(root, source_id, run_id, reason, errata=None):
+def build(root, source_id, run_id, reason, errata=None, fx_delivery=None):
     for name in (source_id, run_id):
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
             raise ValueError("Expected a single run ID")
@@ -37,10 +40,11 @@ def build(root, source_id, run_id, reason, errata=None):
         retained_paths.append(relative)
     if len(set(retained_paths)) != len(retained_paths):
         raise ValueError("Duplicate retained source paths")
-    if verify_capture(source) != 5:
+    if verify_capture(source) < 5:
         raise ValueError("A completed source capture is required")
-    verify_run(root, source_id)
-    target = "batches/batch-4.json"
+    counts = verify_run(root, source_id)
+    last = counts["snapshots"] if business_layout(manifest) else counts["snapshots"] - 1
+    target = f"batches/batch-{last}.json"
     link = dict(mode="offline-replay", source_run=source_id, source_snapshot=target,
                 superseded_sha256=hashlib.sha256((source / target).read_bytes()).hexdigest(),
                 reason=reason)
@@ -49,11 +53,39 @@ def build(root, source_id, run_id, reason, errata=None):
     revision = workbook_business_version(source / registers["path"])
     if revision is None:
         raise ValueError("The registers have no consistent workbook revision")
-    registers["business_version"] = revision
+    if "http_last_modified" not in registers:
+        # The earlier capture selected ETag or Last-Modified into one field.
+        # Its value is null in the supplied workbook capture.
+        previous = registers["version"]
+        registers["http_last_modified"] = registers["http_etag"] = None
+        if previous is not None:
+            registers["legacy_http_revision"] = previous
+    registers["version"] = registers["business_version"] = revision
+    replies = {n: (source / "replies" / f"batch-{n}.json").read_bytes() for n in range(5, last + 1)
+               if (source / "replies" / f"batch-{n}.json").exists()}
+    if fx_delivery is not None:
+        payload = Path(fx_delivery).read_bytes()
+        delivery = json.loads(payload)
+        arrival = delivery.get("arrival_batch") if isinstance(delivery, dict) else None
+        if type(arrival) is not int or not 5 <= arrival <= last + 1:
+            raise ValueError("FX delivery needs the next batch number or an exact redelivery")
+        if arrival in replies and replies[arrival] != payload:
+            raise ValueError("Conflicting redelivery for a sealed FX batch")
+        replies[arrival] = payload
+    # Check the entire evidence sequence before reserving a new run directory.
+    if replies:
+        sheets = load_registers(source / registers["path"])
+        for n, data in replies.items():
+            _, rate = parse_delivery(data, n, manifest)
+            merge_rate(sheets, rate)
     run.mkdir()
     (run / "retained").mkdir()
     for relative in retained_paths:
         shutil.copyfile(source / relative, run / relative)
+    if replies:
+        (run / "replies").mkdir()
+        for number, data in replies.items():
+            (run / "replies" / f"batch-{number}.json").write_bytes(data)
     if errata:
         shutil.copyfile(errata, run / "replay-errata.json")
         link["errata"] = "replay-errata.json"
@@ -62,7 +94,7 @@ def build(root, source_id, run_id, reason, errata=None):
     first_batch(root, run_id)
     batch_one(root, run_id)
     batch_two(root, run_id)
-    for number in (3, 4):
+    for number in range(3, max(last, max(replies, default=4)) + 1):
         apply_batch(root, run_id, number)
     verify_run(root, run_id)
     verify_ancestry(run)
@@ -76,5 +108,6 @@ if __name__ == "__main__":
     parser.add_argument("run_id")
     parser.add_argument("--reason", required=True)
     parser.add_argument("--errata", type=Path)
+    parser.add_argument("--fx-delivery", type=Path, help="Consume one labelled Finance FX extract in the next batch")
     args = parser.parse_args()
-    print(build(Path.cwd(), args.source_id, args.run_id, args.reason, args.errata))
+    print(build(Path.cwd(), args.source_id, args.run_id, args.reason, args.errata, args.fx_delivery))

@@ -1,0 +1,3619 @@
+{
+  "schema_version": "travel-claim-snapshot/2",
+  "run_id": "run-20261128-revision-review",
+  "batch_id": "batch-1-intake",
+  "predecessor": null,
+  "source_binding": {
+    "path": "../sources.json",
+    "sha256": "60fe7b469fae4fd80794579315aac1fef87a37b1c72673720e917e64eef6cbef"
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "revision": 1,
+      "trip_id": "T01",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-01",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 1; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C02",
+      "revision": 1,
+      "trip_id": "T02",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-02",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 2; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C03",
+      "revision": 1,
+      "trip_id": "T03",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-03",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 3; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C04",
+      "revision": 1,
+      "trip_id": "T04",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-04",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 4; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C05",
+      "revision": 1,
+      "trip_id": "T05",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-05",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 5; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C06",
+      "revision": 1,
+      "trip_id": "T06",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-06",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 6; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C07",
+      "revision": 1,
+      "trip_id": "T07",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-07",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 7; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C08",
+      "revision": 1,
+      "trip_id": "T08",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-08",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 8; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C09",
+      "revision": 1,
+      "trip_id": "T09",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-09",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 9; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C10",
+      "revision": 1,
+      "trip_id": "T10",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-10",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 10; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C11",
+      "revision": 1,
+      "trip_id": "T11",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-11",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 11; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C12",
+      "revision": 1,
+      "trip_id": "T12",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-12",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 12; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C13",
+      "revision": 1,
+      "trip_id": "T13",
+      "trip_revision": 1,
+      "status": "withdrawn",
+      "lines": [
+        {
+          "cost_id": "COST-13",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Withdrawn in Initial Claim Binder page 13"
+    },
+    {
+      "claim_id": "C14",
+      "revision": 1,
+      "trip_id": "T14",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-14",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 14; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C15",
+      "revision": 1,
+      "trip_id": "T15",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-15",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 15; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C16",
+      "revision": 1,
+      "trip_id": "T16",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-16",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 16; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C17",
+      "revision": 1,
+      "trip_id": "T17",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-17",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 17; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C18",
+      "revision": 1,
+      "trip_id": "T18",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-18",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 18; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C19",
+      "revision": 1,
+      "trip_id": "T19",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-19",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 19; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C20",
+      "revision": 1,
+      "trip_id": "T20",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-20",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 20; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C21",
+      "revision": 1,
+      "trip_id": "T21",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-21",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 21; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C22",
+      "revision": 1,
+      "trip_id": "T22",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-22",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 22; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C23",
+      "revision": 1,
+      "trip_id": "T23",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-23",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 23; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C25",
+      "revision": 1,
+      "trip_id": "T25",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-25",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 24; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C26",
+      "revision": 1,
+      "trip_id": "T26",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-26",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 25; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C27",
+      "revision": 1,
+      "trip_id": "T27",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-27-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-27-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 26; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C28",
+      "revision": 1,
+      "trip_id": "T28",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-28-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-28-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 27; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C29",
+      "revision": 1,
+      "trip_id": "T29",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-29-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-29-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 28; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C30",
+      "revision": 1,
+      "trip_id": "T30",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-30-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-30-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 29; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C31",
+      "revision": 1,
+      "trip_id": "T31",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-31-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-31-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 30; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C32",
+      "revision": 1,
+      "trip_id": "T32",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-32-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-32-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 31; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C33",
+      "revision": 1,
+      "trip_id": "T33",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-33-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-33-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 32; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C34",
+      "revision": 1,
+      "trip_id": "T34",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-34-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-34-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 33; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C35",
+      "revision": 1,
+      "trip_id": "T35",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-35-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-35-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 34; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C36",
+      "revision": 1,
+      "trip_id": "T36",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-36-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-36-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 35; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C37",
+      "revision": 1,
+      "trip_id": "T37",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-37-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-37-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 36; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C38",
+      "revision": 1,
+      "trip_id": "T38",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-38-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-38-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 37; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C39",
+      "revision": 1,
+      "trip_id": "T39",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-39-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-39-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 38; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C40",
+      "revision": 1,
+      "trip_id": "T40",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-40-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-40-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 39; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C41",
+      "revision": 1,
+      "trip_id": "T41",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-41-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-41-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 40; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C42",
+      "revision": 1,
+      "trip_id": "T42",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-42-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-42-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 41; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C43",
+      "revision": 1,
+      "trip_id": "T43",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-43-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-43-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 42; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C44",
+      "revision": 1,
+      "trip_id": "T44",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-44-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-44-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 43; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C45",
+      "revision": 1,
+      "trip_id": "T45",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-45-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-45-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 44; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C46",
+      "revision": 1,
+      "trip_id": "T46",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-46-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-46-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 45; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C47",
+      "revision": 1,
+      "trip_id": "T47",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-47-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-47-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 46; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C48",
+      "revision": 1,
+      "trip_id": "T48",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-48-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-48-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 47; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C49",
+      "revision": 1,
+      "trip_id": "T49",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-49-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-49-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 48; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C50",
+      "revision": 1,
+      "trip_id": "T50",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-50-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-50-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 49; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C51",
+      "revision": 1,
+      "trip_id": "T51",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-51-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-51-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 50; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C52",
+      "revision": 1,
+      "trip_id": "T52",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-52-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-52-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 51; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C53",
+      "revision": 1,
+      "trip_id": "T53",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-53-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-53-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 52; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C54",
+      "revision": 1,
+      "trip_id": "T54",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-54-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-54-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 53; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C55",
+      "revision": 1,
+      "trip_id": "T55",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-55-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-55-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 54; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C56",
+      "revision": 1,
+      "trip_id": "T56",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-56-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-56-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 55; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C57",
+      "revision": 1,
+      "trip_id": "T57",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-57-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-57-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 56; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C58",
+      "revision": 1,
+      "trip_id": "T58",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-58-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-58-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 57; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C59",
+      "revision": 1,
+      "trip_id": "T59",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-59-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-59-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 58; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C60",
+      "revision": 1,
+      "trip_id": "T60",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-60-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-60-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 59; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C61",
+      "revision": 1,
+      "trip_id": "T61",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-61-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-61-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 60; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C62",
+      "revision": 1,
+      "trip_id": "T62",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-62-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-62-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 61; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C63",
+      "revision": 1,
+      "trip_id": "T63",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-63-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-63-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 62; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C64",
+      "revision": 1,
+      "trip_id": "T64",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-64-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-64-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 63; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C65",
+      "revision": 1,
+      "trip_id": "T65",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-65-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-65-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 64; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C66",
+      "revision": 1,
+      "trip_id": "T66",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-66-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-66-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 65; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C67",
+      "revision": 1,
+      "trip_id": "T67",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-67-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-67-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 66; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C68",
+      "revision": 1,
+      "trip_id": "T68",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-68-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-68-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 67; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C69",
+      "revision": 1,
+      "trip_id": "T69",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-69-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-69-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 68; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C70",
+      "revision": 1,
+      "trip_id": "T70",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-70-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-70-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 69; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C71",
+      "revision": 1,
+      "trip_id": "T71",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-71-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-71-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 70; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C72",
+      "revision": 1,
+      "trip_id": "T72",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-72-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-72-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 71; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C73",
+      "revision": 1,
+      "trip_id": "T73",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-73-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-73-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 72; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C74",
+      "revision": 1,
+      "trip_id": "T74",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-74-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-74-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 73; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C75",
+      "revision": 1,
+      "trip_id": "T75",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-75-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-75-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 74; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C76",
+      "revision": 1,
+      "trip_id": "T76",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-76-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-76-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 75; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C77",
+      "revision": 1,
+      "trip_id": "T77",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-77-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-77-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 76; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C78",
+      "revision": 1,
+      "trip_id": "T78",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-78-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-78-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 77; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C79",
+      "revision": 1,
+      "trip_id": "T79",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-79-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-79-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 78; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C80",
+      "revision": 1,
+      "trip_id": "T80",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-80-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-80-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 79; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C81",
+      "revision": 1,
+      "trip_id": "T81",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-81-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-81-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 80; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C82",
+      "revision": 1,
+      "trip_id": "T82",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-82-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-82-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 81; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C83",
+      "revision": 1,
+      "trip_id": "T83",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-83-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-83-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 82; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C84",
+      "revision": 1,
+      "trip_id": "T84",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-84-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-84-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 83; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C85",
+      "revision": 1,
+      "trip_id": "T85",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-85-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-85-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 84; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C86",
+      "revision": 1,
+      "trip_id": "T86",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-86-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-86-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 85; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C87",
+      "revision": 1,
+      "trip_id": "T87",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-87-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-87-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 86; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C88",
+      "revision": 1,
+      "trip_id": "T88",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-88-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-88-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 87; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C89",
+      "revision": 1,
+      "trip_id": "T89",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-89-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-89-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 88; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C90",
+      "revision": 1,
+      "trip_id": "T90",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-90-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-90-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 89; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C91",
+      "revision": 1,
+      "trip_id": "T91",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-91-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-91-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 90; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C92",
+      "revision": 1,
+      "trip_id": "T92",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-92-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-92-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 91; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C93",
+      "revision": 1,
+      "trip_id": "T93",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-93-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-93-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 92; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C94",
+      "revision": 1,
+      "trip_id": "T94",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-94-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-94-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 93; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C95",
+      "revision": 1,
+      "trip_id": "T95",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-95-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-95-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 94; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C96",
+      "revision": 1,
+      "trip_id": "T96",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-96-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-96-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 95; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C97",
+      "revision": 1,
+      "trip_id": "T97",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-97-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-97-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 96; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C98",
+      "revision": 1,
+      "trip_id": "T98",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-98-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-98-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 97; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C99",
+      "revision": 1,
+      "trip_id": "T99",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-99-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 98; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C100",
+      "revision": 1,
+      "trip_id": "T100",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-100-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 99; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C101",
+      "revision": 1,
+      "trip_id": "T101",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-101-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 100; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C102",
+      "revision": 1,
+      "trip_id": "T102",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-102-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 101; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C103",
+      "revision": 1,
+      "trip_id": "T103",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-103-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 102; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C104",
+      "revision": 1,
+      "trip_id": "T104",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-104-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 103; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C105",
+      "revision": 1,
+      "trip_id": "T105",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-105-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 104; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C106",
+      "revision": 1,
+      "trip_id": "T106",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-106-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 105; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C107",
+      "revision": 1,
+      "trip_id": "T107",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-107-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 106; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C108",
+      "revision": 1,
+      "trip_id": "T108",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-108-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-108-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 107; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C109",
+      "revision": 1,
+      "trip_id": "T109",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-109-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-109-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 108; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C110",
+      "revision": 1,
+      "trip_id": "T110",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-110-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 109; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C111",
+      "revision": 1,
+      "trip_id": "T111",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-111-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 110; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C112",
+      "revision": 1,
+      "trip_id": "T112",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-112-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 111; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C113",
+      "revision": 1,
+      "trip_id": "T113",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-113-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 112; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C114",
+      "revision": 1,
+      "trip_id": "T114",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-114-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-114-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 113; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C115",
+      "revision": 1,
+      "trip_id": "T115",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-115-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-115-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 114; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C116",
+      "revision": 1,
+      "trip_id": "T116",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-116-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-116-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 115; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C117",
+      "revision": 1,
+      "trip_id": "T117",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-117-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-117-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 116; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C118",
+      "revision": 1,
+      "trip_id": "T118",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-118-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-118-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 117; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C119",
+      "revision": 1,
+      "trip_id": "T119",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-119-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 118; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C120",
+      "revision": 1,
+      "trip_id": "T120",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-120-1",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        },
+        {
+          "cost_id": "COST-120-2",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 119; administrative and monetary review pending"
+    },
+    {
+      "claim_id": "C121",
+      "revision": 1,
+      "trip_id": "T121",
+      "trip_revision": 1,
+      "status": "pending",
+      "lines": [
+        {
+          "cost_id": "COST-121",
+          "source_ids": [
+            "initial-claims"
+          ],
+          "status": "unresolved",
+          "allowed_cents": null,
+          "reason": "Intake only; evidence and policy review pending"
+        }
+      ],
+      "allowed_cents": null,
+      "paid_cents": 0,
+      "balance_cents": null,
+      "decision_ids": [],
+      "next_owner": "Travel Administration",
+      "reason": "Intake from Initial Claim Binder page 120; administrative and monetary review pending"
+    }
+  ],
+  "requests": [],
+  "travel_cancellations": [],
+  "admitted_event_ids": [],
+  "issues": [],
+  "payment_proposals": [],
+  "balance_basis": "current-authorization",
+  "revision_review": "full"
+}

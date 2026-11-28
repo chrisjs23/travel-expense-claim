@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
+from source_inventory import inventory
+
 
 INTERVIEW = Path("interviews/project-d-travel-expense-claim-interview2.md")
 SOURCES = (
@@ -96,6 +98,51 @@ def export_url(source_id, native_url):
     return f"https://drive.google.com/uc?export=download&id={file_id}"
 
 
+def read_policy_chunks(data, request, opener, retained, entry, files):
+    """Keep each original response when the API divides a page into chunks."""
+    first = json.loads(data)
+    if not first.get("cursor", {}).get("stack"):
+        return data
+    merged = {}
+    seen = set()
+    number = 0
+    while True:
+        raw = retained / f"policy-chunk-{number}.json"
+        raw.write_bytes(data)
+        files.append(dict(entry, source_id=f"policy-chunk-{number}", status="read",
+                          path=f"retained/{raw.name}", sha256=hashlib.sha256(data).hexdigest(),
+                          locator=f"Notion response chunk {number}"))
+        chunk = json.loads(data)
+        for table, records in chunk["recordMap"].items():
+            if not isinstance(records, dict):
+                if table in merged and merged[table] != records:
+                    raise ValueError(f"Policy metadata changed in chunk {number}")
+                merged[table] = records
+                continue
+            combined = merged.setdefault(table, {})
+            if any(k in combined and combined[k] != v for k, v in records.items()):
+                raise ValueError(f"Conflicting policy records in chunk {number}")
+            combined.update(records)
+        cursor = chunk.get("cursor")
+        if not isinstance(cursor, dict) or "stack" not in cursor:
+            raise ValueError(f"Missing policy cursor in chunk {number}")
+        if not cursor["stack"]:
+            return json.dumps(dict(first, recordMap=merged, cursor=cursor), ensure_ascii=False).encode()
+        token = json.dumps(cursor, sort_keys=True)
+        if token in seen:
+            raise ValueError(f"Repeated policy cursor in chunk {number}")
+        seen.add(token)
+        number += 1
+        body = dict(json.loads(request.data), cursor=cursor, chunkNumber=number)
+        following = urllib.request.Request(request.full_url, data=json.dumps(body).encode(), headers=request.headers)
+        try:
+            with opener(following, timeout=30) as response:
+                data = response.read()
+        except (OSError, ValueError) as exc:
+            entry["locator"] = f"Notion continuation chunk {number} required for complete policy"
+            raise ValueError(f"Policy continuation chunk {number} unavailable: {exc}") from exc
+
+
 def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, now=None):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", run_id):
         raise ValueError("run ID must contain only letters, digits, underscores or hyphens")
@@ -114,6 +161,8 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
         entry = dict(source_id=source_id, path=None, sha256=None, status="unavailable",
                      error=None, url=url, locator="whole document / all pages or tabs",
                      observed_at=observed, version=None)
+        if kind == "xlsx":
+            entry.update(http_last_modified=None, http_etag=None)
         try:
             if not url:
                 raise ValueError(f"Interview has no {label} link")
@@ -140,16 +189,12 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
                      if kind == "xlsx" else
                      False)
             if kind == "notion":
+                data = read_policy_chunks(data, request, opener, retained, entry, files)
                 document = json.loads(data)
                 blocks = document["recordMap"]["block"]
                 root_block = blocks[page_id]["value"]["value"]
-                missing = [child for item in blocks.values()
-                           for child in item.get("value", {}).get("value", {}).get("content", [])
-                           if child not in blocks]
-                valid = (not document.get("cursor", {}).get("stack") and not missing
-                         and "POL-2026" in str(root_block.get("properties", {})))
-                if missing:
-                    raise ValueError(f"Notion response omitted {len(missing)} child blocks")
+                valid = (not document.get("cursor", {}).get("stack")
+                         and bool(root_block.get("properties", {}).get("title")))
             if not valid:
                 raise ValueError(f"Response does not contain a recognizable {kind} document")
             path = retained / filename
@@ -157,7 +202,7 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
             entry.update(path=str(path.relative_to(run)), sha256=hashlib.sha256(data).hexdigest(),
                          status="read", version=headers.get("ETag") or headers.get("Last-Modified"))
             if kind == "notion":
-                entry["version"] = str(root_block.get("version"))
+                entry["version"] = str(root_block["version"]) if root_block.get("version") is not None else None
                 entry["locator"] = f"page {page_id}; {len(blocks)} blocks"
                 title = str(root_block.get("properties", {}).get("title", ""))
                 version_match = re.search(r"POL-\d{4}\.\d+", title)
@@ -165,12 +210,13 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
                 clock_match = re.search(r"Case clock: (\d{4}-\d{2}-\d{2}), (Europe/[A-Za-z_]+)", str(document))
                 case_clock = dict(date=clock_match.group(1), timezone=clock_match.group(2)) if clock_match else None
             if kind == "xlsx":
+                entry.update(http_last_modified=headers.get("Last-Modified"), http_etag=headers.get("ETag"), version=None)
                 try:
                     business_version = workbook_business_version(path)
                 except (ET.ParseError, zipfile.BadZipFile):
                     business_version = None
                 if business_version is not None:
-                    entry["business_version"] = business_version
+                    entry["version"] = entry["business_version"] = business_version
                 else:
                     gaps.append(dict(source_id=source_id, scope="workbook business revision",
                                      reason="Cannot verify one explicit revision across all declared tabs",
@@ -182,13 +228,26 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
             if kind == "pdf":
                 pages = len(re.findall(rb"/Type\s*/Page\b", data))
                 entry["locator"] = f"PDF; {pages} page objects"
+            try:
+                details = inventory(source_id, path)
+                if kind == "notion" and details[0] != "POL-2026.2":
+                    raise ValueError(f"Unsupported policy revision {details[0]}")
+                if kind == "xlsx" and entry["version"] != "SRC-D-3":
+                    raise ValueError("Workbook revision is missing or incompatible")
+            except Exception as exc:
+                # Preserve readable bytes, and identify the unverified portion at the same URL.
+                locator = f"Required {label} content: {exc}"
+                files.append(dict(entry, source_id=f"{source_id}-coverage", locator=locator,
+                                  status="unavailable", path=None, sha256=None, version=None, error=str(exc)))
+                gaps.append(dict(source_id=source_id, scope=locator, reason=str(exc),
+                                 owner="Travel Administration / source owner"))
             if entry["version"] is None:
                 gaps.append(dict(source_id=source_id, scope="native revision/version metadata",
                                  reason="No ETag or Last-Modified header; content hash retained",
                                  owner="Travel Administration / source owner"))
         except (ValueError, KeyError, AttributeError, urllib.error.URLError,
                 TimeoutError, OSError, json.JSONDecodeError) as exc:
-            entry["error"] = str(exc)
+            entry.update(status="unavailable", path=None, sha256=None, version=None, error=str(exc))
             gaps.append(dict(source_id=source_id, scope="entire native document",
                              reason=str(exc), owner="Travel Administration / facilitator"))
         files.append(entry)

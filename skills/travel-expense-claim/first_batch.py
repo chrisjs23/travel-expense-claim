@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from snapshot_chain import business_layout, intake_path
+from verify_capture import require_compatible
 from pypdf import PdfReader
 from jsonschema import Draft202012Validator
 
@@ -21,11 +23,14 @@ def field(text, label):
     return match.group(1).strip()
 
 
-def first_batch(root, run_id):
+def first_batch(root, run_id, *, authorized_balances=True, local_proposals=True, full_revision_review=True,
+                case_queue=True):
     run = root / "artifacts" / "runs" / run_id
     manifest_path = run / "sources.json"
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
+    if business_layout(manifest):
+        require_compatible(run, manifest)
     source = next(item for item in manifest["files"] if item["source_id"] == "initial-claims")
     if source["status"] != "read":
         raise ValueError("Initial claims binder unavailable")
@@ -70,9 +75,17 @@ def first_batch(root, run_id):
                                         sha256=hashlib.sha256(manifest_bytes).hexdigest()),
                     claims=claims, requests=[], travel_cancellations=[],
                     admitted_event_ids=[], issues=[])
+    if local_proposals:
+        snapshot["payment_proposals"] = []
+    if authorized_balances:
+        snapshot["balance_basis"] = "current-authorization"
+    if full_revision_review:
+        snapshot["revision_review"] = "full"
+    if case_queue:
+        snapshot["repair_queue_view"] = "cases"
     schema = json.loads((root / "snapshot.schema.json").read_text())
     Draft202012Validator(schema).validate(snapshot)
-    output = run / "batches" / "batch-1-intake.json"
+    output = intake_path(run, manifest)
     output.parent.mkdir(exist_ok=True)
     data = (json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n").encode()
     with output.open("xb") as file:

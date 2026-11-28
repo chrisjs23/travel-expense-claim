@@ -14,6 +14,13 @@ def create_queue(run, write=True):
     snapshot_path = run / "batches/batch-1.json"
     snapshot_bytes = snapshot_path.read_bytes()
     snapshot = json.loads(snapshot_bytes)
+    if snapshot.get("repair_queue_view") == "cases":
+        from full_delivery import deliver, _seal
+        path = run / "repair-queue-batch-1.json"
+        payload = deliver(run, write=False)[path]
+        if write:
+            _seal(path, payload)
+        return json.loads(payload)
     manifest = json.loads((run / "sources.json").read_text())
     files = {item["source_id"]: item for item in manifest["files"]}
     workbook = load_registers(run / files["registers"]["path"])

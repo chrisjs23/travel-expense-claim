@@ -126,6 +126,20 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
             })
 
     issue_by_id = {issue["record_id"]: issue for issue in snapshot.get("issues", [])}
+    for issue in issue_by_id.values():
+        if not issue["record_id"].startswith("permit-review-") or not issue.get("claim_id"):
+            continue
+        claim = next((item for item in snapshot.get("claims", [])
+                      if item["claim_id"] == issue["claim_id"]), None)
+        if not claim:
+            continue
+        items.append(dict(item_id=f"claim:{claim['claim_id']}:r{claim['revision']}:permit-review",
+                          subject_type="claim", subject_id=claim["claim_id"],
+                          revision=claim["revision"], run_id=run_id, batch_id=batch_id,
+                          source_ids=["registers"], expected_source_ids=["registers"],
+                          reason=issue["reason"], missing_fact=issue["resolution_needed"],
+                          owner="Travel Administration", next_action=issue["resolution_needed"],
+                          status="open"))
     for cancellation in snapshot.get("travel_cancellations", []):
         for issue_id in cancellation.get("issue_record_ids", []):
             issue = issue_by_id[issue_id]

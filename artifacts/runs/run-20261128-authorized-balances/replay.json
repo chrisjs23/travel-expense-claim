@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261127-stage12-replay",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "4bac9b57703bc7d1c3b38953e83fe6b39df945f3f99850485855cba98f423729",
+  "reason": "Apply the current-revision balance decision and retain the original request's payment history"
+}
