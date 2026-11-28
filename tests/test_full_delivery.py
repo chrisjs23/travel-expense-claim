@@ -14,7 +14,7 @@ from verify_run import replay_run, verify_run
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN_ID = "run-20261127-stage11-replay"
+RUN_ID = "run-20261127-stage12-replay"
 RUN = ROOT / "artifacts/runs" / RUN_ID
 
 
@@ -109,6 +109,31 @@ def test_corrected_run_links_superseded_sealed_result():
     assert [(x["source_id"], x["sha256"], x["observed_at"]) for x in old_manifest["files"]] == [
         (x["source_id"], x["sha256"], x["observed_at"]) for x in new_manifest["files"]]
     assert (previous / "batches/batch-4.json").read_bytes() != (RUN / "batches/batch-4.json").read_bytes()
+
+def test_provenance_revision_preserves_all_batch_results():
+    link = json.loads((RUN / "replay.json").read_text())
+    previous = RUN.parent / link["source_run"]
+    assert (RUN / link["errata"]).read_bytes() == (ROOT / "artifacts/replay-errata.json").read_bytes()
+    for path in sorted((previous / "batches").glob("*.json")):
+        before = json.loads(path.read_bytes())
+        after = json.loads((RUN / "batches" / path.name).read_bytes())
+        for field in ("run_id", "source_binding", "predecessor"):
+            del before[field], after[field]
+        assert before == after, path.name
+    assert (RUN / "claims.csv").read_bytes() == (previous / "claims.csv").read_bytes()
+    for batch in range(1, 5):
+        name = f"repair-queue-batch-{batch}.json"
+        expected = json.loads((previous / name).read_bytes())
+        for item in expected:
+            assert item["run_id"] == previous.name
+            item["run_id"] = RUN.name
+        assert json.loads((RUN / name).read_bytes()) == expected, name
+    manifest = json.loads((RUN / "sources.json").read_text())
+    registers, = [item for item in manifest["files"] if item["source_id"] == "registers"]
+    assert (registers["business_version"], registers["version"]) == ("SRC-D-3", None)
+    report = (RUN / "report.md").read_text()
+    assert "SRC-D-3" in report and link["errata"] in report
+
 
 def test_confirmation_closes_only_the_supervisor_item():
     history = json.loads((RUN / "repair-queue-history.json").read_text())

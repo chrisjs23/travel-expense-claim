@@ -1,0 +1,13 @@
+{
+  "errata": [
+    {
+      "run_id": "run-20261127-stage4-replay",
+      "replay_sha256": "9175ed898464f5c21ab93d127dd95aea098de2244cb5d72c24bd2f9ecc83ad67",
+      "original_path": "batches/batch-1.json",
+      "original_sha256": "443709f55624101195731b9dcf3e6bf782711f42e7637ac3bb9e764d16c9f8a3",
+      "source_run": "run-20261127-stage2-verified",
+      "corrected_path": "batches/batch-2.json",
+      "reason": "Stage 4 replay source_snapshot names batch-1, but its bound digest identifies the superseded batch-2 snapshot. The corrected path preserves the sealed source bytes and does not alter replay.json."
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import re
 import zipfile
 from pathlib import Path
 
+from capture import workbook_business_version
+
 
 def verify(run):
     manifest = json.loads((run / "sources.json").read_text(encoding="utf-8"))
@@ -27,6 +29,8 @@ def verify(run):
                 assert all(child in blocks for value in blocks.values()
                            for child in value.get("value", {}).get("value", {}).get("content", []))
             elif item["source_id"] == "registers":
+                if "business_version" in item and workbook_business_version(path) != item["business_version"]:
+                    raise ValueError("Register business version differs from retained worksheet labels")
                 with zipfile.ZipFile(path) as workbook:
                     assert "xl/workbook.xml" in workbook.namelist()
                     assert any(re.fullmatch(r"xl/worksheets/sheet\d+\.xml", name)

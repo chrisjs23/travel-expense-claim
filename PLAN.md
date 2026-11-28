@@ -1,6 +1,6 @@
 # Travel expense claim implementation plan
 
-**Stages 1–7 complete. Audit revisions underway. Stage 8 was manually verified and committed. Stage 9 was manually verified and committed. Stage 10 was manually verified.**
+**Stages 1–12 manually verified.**
 
 ## Project overview and objectives
 
@@ -10,8 +10,8 @@ Build a reusable local Agent Skill for Alderbridge Travel Administration. Given 
 
 - [README.md](README.md) now documents setup, fresh capture, retained replay, verification and handoff while preserving the original entry links and human-only interview rule. [REQUIREMENTS.md](REQUIREMENTS.md) defines delivery scope; [snapshot.schema.json](snapshot.schema.json) is the supplied Draft 2020-12 contract for `travel-claim-snapshot/2`.
 - The [cumulative interview export](interviews/project-d-travel-expense-claim-interview2.md) contains the original participant messages, five native source links and the follow-up. Stage 8 uses this final Work Sim export for the session.
-- The local Skill, pinned dependencies, tests and four batch outputs exist. The current operations handoff is `run-20261127-stage11-replay`. Stage 12 covers the historical replay-chain audit and final delivery. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
-- Project instructions, configured implementer and Entire hooks are present. Stage commits through `9fd67ac` have actual `Entire-Checkpoint` trailers. Verify the final checkpoint and remote availability with the submitted revision.
+- The local Skill, pinned dependencies, tests and four batch outputs exist. The current operations handoff is `run-20261127-stage12-replay`. Its provenance record links the historical path correction and its manifest identifies workbook record set SRC-D-3. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
+- Project instructions, configured implementer and Entire hooks are present. Stage 11 commit `42d90e9` has local Entire checkpoint `01M8FP8W7QAYVKYS0ZW6REKGW4`. Verify the final checkpoint and remote availability with the submitted revision.
 
 ## Requirements and constraints
 
@@ -247,3 +247,35 @@ Expect 30 focused tests and 74 full-suite tests to pass. Verify five retained so
 4. Check that the report links its actual Stage 10 source run through the replay record. The fresh-mode fixture in `tests/test_full_delivery.py` verifies the report uses the fresh capture envelope and omits replay references.
 
 Chris manually verified the Stage 11 tests and reviewed the cited files before Stage 12.
+
+### Stage 12
+
+Chris manually verified Stage 11 and reviewed its cited files before commit `42d90e9`. Two lower-cost implementers contributed the ancestry verifier and workbook revision reader. The primary agent reviewed both changes, integrated the offline replay builder and verified the packaged handoff. The [Stage 12 run](artifacts/runs/run-20261127-stage12-replay/report.md) reuses the five retained observations. The cumulative interview and all ten workbook tabs identify the same business record set, SRC-D-3. The registers entry preserves the unavailable HTTP revision as null.
+
+From a clean disposable Git checkout of the candidate, the full suite passed all 84 tests using the project’s installed pinned dependencies. The capture verifier checked five inputs. Replay verified five byte-identical snapshots, 121 claims, 203 costs, 219 Finance events, eight cancellation events and 16 issues. Rendering verified seven outputs. A separate same-ID reconstruction from Stage 11 reproduced all 20 files byte for byte and left the checkout clean. The Stage 11 comparison checked every snapshot business field, the complete CSV and every queue item across the four batches. Only the run and provenance bindings changed. This was an offline reconstruction.
+
+The local Skill scan (2.0.13) exited 0. Manual review of its three medium findings confirmed that `batch2.py:57` and `later_batches.py:278` look up requests in local dictionaries, and `capture.py:130` implements the documented fresh native read. The informational finding concerns the absent license field in `SKILL.md`. Licensing terms require the owner’s decision. The Stage 11 checkpoint ref contains a nonempty session transcript.
+
+Use the [README setup](README.md#setup), then run these checks from the repository root.
+
+```bash
+run=artifacts/runs/run-20261127-stage12-replay
+.venv/bin/python skills/travel-expense-claim/verify_ancestry.py "$run"
+.venv/bin/python skills/travel-expense-claim/verify_capture.py "$run"
+.venv/bin/python skills/travel-expense-claim/verify_run.py run-20261127-stage12-replay --replay
+.venv/bin/python skills/travel-expense-claim/full_delivery.py "$run"
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
+```
+
+1. Follow the [replay record](artifacts/runs/run-20261127-stage12-replay/replay.json) and its linked erratum through stages 12, 11, 10, 9, 6 final, 6, 4 and 2 verified. Compare the Stage 4 recorded digest with the two Stage 2 files using the command below. The digest beginning `443709f5` belongs to batch 2. Stage 4 retains the original batch 1 path.
+2. Compare the [source manifest](artifacts/runs/run-20261127-stage12-replay/sources.json) with Stage 11. All five original observation times and hashes should match. Check A2 on each of the ten tabs in the retained registers and the source-version discussion in the [cumulative interview](interviews/project-d-travel-expense-claim-interview2.md).
+3. Compare the [report](artifacts/runs/run-20261127-stage12-replay/report.md), [claims CSV](artifacts/runs/run-20261127-stage12-replay/claims.csv) and [queue](artifacts/runs/run-20261127-stage12-replay/repair-queue-batch-4.json). Expect the same 121 claims, 16 issues and 27 queue items. Confirm Finance owns the EUR 100 late transfer on cancelled REQ-C18. Current authorization is EUR 11,934.15 and all confirmed net payments total EUR 12,034.15. The report lists the owner and evidence required for each outstanding decision.
+
+```bash
+sha256sum artifacts/runs/run-20261127-stage4-replay/replay.json artifacts/runs/run-20261127-stage2-verified/batches/batch-{1,2}.json
+sha256sum interviews/project-d-travel-expense-claim-interview2.md
+```
+
+The interview digest is `b479b8ab1cde8e5ab6c7762a954cbe7d0b7a305304dffcdd4139b1027a3e51ba`. The final submission check follows manual acceptance and commit. Verify that the submitted revision contains this interview and the reviewed delivery, and that its checkpoint trailer matches an available checkpoint ref. Record remote availability at submission.
+
+Chris manually verified the final tests and cited files and approved the Stage 12 commit and GitHub submission.

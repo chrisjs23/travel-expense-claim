@@ -125,7 +125,7 @@ def _confirmed_responses(previous, snapshot, sheets):
     return result
 
 
-def _report(run, snapshots, queues, history, sheets):
+def _report(run, snapshots, queues, history, sheets, registers):
     final = snapshots[-1]
     totals = handoff_totals(final, sheets)
     def eur(amount):
@@ -137,10 +137,15 @@ def _report(run, snapshots, queues, history, sheets):
         if origin.get("mode") != "offline-replay" or not origin.get("source_run"):
             raise ValueError("Replay provenance is incomplete")
         provenance = f"Offline replay of `{origin['source_run']}`. [Replay record](replay.json)."
+        if origin.get("errata") == "replay-errata.json":
+            provenance += " [Historical replay correction](replay-errata.json)."
     elif (run / "capture-gaps.json").is_file():
         provenance = "Fresh source capture."
     else:
         raise ValueError("Missing fresh capture or offline replay provenance")
+    if registers.get("business_version"):
+        header = registers.get("version") or "unavailable"
+        provenance += f" Workbook record set `{registers['business_version']}`. HTTP revision header: {header}."
     counts = Counter(x["status"] for x in final["claims"])
     lines = ["# Travel expense operations handoff", "",
              f"Run `{run.name}`. {provenance} [Source manifest](sources.json).", "",
@@ -261,7 +266,7 @@ def deliver(run, write=True):
                for batch, queue in enumerate(queues, 1)}
     outputs[run / "repair-queue-history.json"] = _json(history)
     outputs[run / "claims.csv"] = render_claims(snapshots[-1]).encode()
-    outputs[run / "report.md"] = _report(run, snapshots, queues, history, sheets)
+    outputs[run / "report.md"] = _report(run, snapshots, queues, history, sheets, files["registers"])
     if write:
         # A retry after interruption may find matching outputs. A differing
         # sealed output always needs a linked new run.

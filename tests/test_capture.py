@@ -74,7 +74,8 @@ class CaptureTest(unittest.TestCase):
             self.assertEqual(len(calls), 5)
             self.assertEqual([f["status"] for f in manifest["files"]],
                              ["read", "unavailable", "unavailable", "read", "read"])
-            self.assertEqual(len(gaps), 3)
+            self.assertEqual(len(gaps), 4)
+            self.assertIn("workbook business revision", {gap["scope"] for gap in gaps})
             self.assertIsNone(manifest["files"][1]["path"])
             for item in manifest["files"]:
                 if item["status"] == "read":

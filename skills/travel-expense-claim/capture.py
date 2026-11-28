@@ -8,6 +8,7 @@ import re
 import urllib.error
 import urllib.request
 import zipfile
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +21,63 @@ SOURCES = (
     ("receipts", "Receipt Binder", "pdf", "receipts.pdf"),
     ("registers", "Travel Registers Workbook", "xlsx", "registers.xlsx"),
 )
+
+
+def workbook_business_version(path: Path):
+    """Return a shared explicit row-2 business label across every worksheet."""
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with zipfile.ZipFile(path) as workbook:
+        names = workbook.namelist()
+        shared = []
+        if "xl/sharedStrings.xml" in names:
+            root = ET.fromstring(workbook.read("xl/sharedStrings.xml"))
+            shared = ["".join(node.itertext()) for node in root.findall(f"{ns}si")]
+        if "xl/workbook.xml" not in names or "xl/_rels/workbook.xml.rels" not in names:
+            return None
+        book = ET.fromstring(workbook.read("xl/workbook.xml"))
+        relations = ET.fromstring(workbook.read("xl/_rels/workbook.xml.rels"))
+        rel_ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+        targets = {r.get("Id"): r.get("Target", "") for r in relations
+                   if r.get("Type") == rel_ns + "/worksheet" and not r.get("TargetMode")}
+        sheets = []
+        for tab in book.findall(f"{ns}sheets/{ns}sheet"):
+            target = targets.get(tab.get(f"{{{rel_ns}}}id"), "")
+            name = target.lstrip("/") if target.startswith("/") else f"xl/{target}"
+            if name not in names or name in sheets:
+                return None
+            sheets.append(name)
+        if not sheets:
+            return None
+        labels = []
+        for name in sheets:
+            root = ET.fromstring(workbook.read(name))
+            row = root.find(f".//{ns}row[@r='2']")
+            values = []
+            if row is not None:
+                for cell in row.findall(f"{ns}c"):
+                    value = cell.find(f"{ns}v")
+                    if cell.get("t") == "inlineStr":
+                        inline = cell.find(f"{ns}is")
+                        raw = "".join(inline.itertext()) if inline is not None else ""
+                    elif value is None:
+                        continue
+                    else:
+                        raw = value.text or ""
+                    if cell.get("t") == "s":
+                        try:
+                            string_index = int(raw)
+                            if string_index < 0:
+                                continue
+                            raw = shared[string_index]
+                        except (ValueError, IndexError):
+                            continue
+                    values.append(raw.strip())
+            found = [match.group(1) for value in values
+                     if (match := re.fullmatch(r"Synthetic business records\. (SRC-[A-Z]-\d+)\.", value))]
+            if len(found) != 1:
+                return None
+            labels.append(found[0])
+        return labels[0] if len(set(labels)) == 1 else None
 
 
 def source_links(interview):
@@ -107,6 +165,16 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
                 clock_match = re.search(r"Case clock: (\d{4}-\d{2}-\d{2}), (Europe/[A-Za-z_]+)", str(document))
                 case_clock = dict(date=clock_match.group(1), timezone=clock_match.group(2)) if clock_match else None
             if kind == "xlsx":
+                try:
+                    business_version = workbook_business_version(path)
+                except (ET.ParseError, zipfile.BadZipFile):
+                    business_version = None
+                if business_version is not None:
+                    entry["business_version"] = business_version
+                else:
+                    gaps.append(dict(source_id=source_id, scope="workbook business revision",
+                                     reason="Cannot verify one explicit revision across all declared tabs",
+                                     owner="Travel Administration / source owner"))
                 with zipfile.ZipFile(io.BytesIO(data)) as workbook:
                     tabs = [name for name in workbook.namelist()
                             if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", name)]
