@@ -1,0 +1,33 @@
+Implement stages 1 and 2 of the “Agent checklist for the current correction” in PLAN.md. Use the current working tree. Commit f8e8e7d is the baseline for comparison.
+
+First, confirm that the repository root is travel-expense-claim and that Entire is capturing this session. If capture is inactive, tell me before starting implementation so my decisions are recorded.
+
+For stage 1, reproduce the baseline run and test results. Then add the four isolated regression tests from the checklist. Show that each fails for the expected reason before changing production code.
+
+For stage 2, fix merchant-payment matching, line eligibility, and prior-cost handling. Use the retained native records to establish the expected results. The reference implementation can help explain a discrepancy. Keep existing sealed runs intact and use a new run ID for corrected output.
+
+If a business rule needs my judgment, show me the affected record, the available evidence, and the decision I need to make before you implement it.
+
+Stop at the stage 2 review. Show me C10 and C25 side by side with their documented expense, reimbursement entitlement, hold reason, source evidence, and resulting CSV row. Report which tests pass and which approval tests remain open for stage 3. Wait for my review before continuing.
+
+---
+
+I've reviewed the files from run-20261128-cost-eligibility. I see the proper amounts and holds on the cited items. Proceed to the next stage
+
+---
+
+I've uploaded an updated interview transcript that contains the answers to the follow-ups. I ran through the instructions to reproduce the review and saw the expected results. Let's proceed to the next stage
+
+---
+
+Corrections are as expected. Proceed to the next stage.
+
+---
+
+Followed the given verification and review instructions. You are clear to proceed to the next stage
+
+---
+
+<send_user_message_question_reply>
+[{"answer":"Publish to origin/main and verify access","question":"Stage 6 calls for preparing the submission and verifying remote access. May I publish the corrected revision, interview export, run files, and Entire checkpoint to `chrisjs23/travel-expense-claim` on GitHub? Publishing sends those files and the captured session to the remote.","questionItemId":"[\"request_user_input_async\",\"call_5dcbee93026446ddbbda435b5861bb11\",0]"}]
+</send_user_message_question_reply>
