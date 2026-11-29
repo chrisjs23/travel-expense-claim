@@ -3,6 +3,7 @@
 import copy
 import json
 import shutil
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -15,7 +16,7 @@ from repair_queue import build_queue
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_RUN = ROOT / "artifacts/runs/run-20261128-repair-cases"
+SOURCE_RUN = ROOT / "artifacts/runs/run-20261128-final-primary"
 RUN_ID = "run-strict-decisions"
 
 
@@ -28,9 +29,6 @@ def strict_root(tmp_path_factory):
     shutil.copy2(ROOT / "snapshot.schema.json", root / "snapshot.schema.json")
     manifest = json.loads((SOURCE_RUN / "sources.json").read_text())
     manifest["run_id"] = RUN_ID
-    registers = next(item for item in manifest["files"] if item["source_id"] == "registers")
-    registers["version"] = "SRC-D-3"
-    registers["http_last_modified"] = "2026-11-27T20:10:56Z"
     (run / "sources.json").write_text(json.dumps(manifest, indent=2) + "\n")
     first_batch(root, RUN_ID)
     return root
@@ -66,12 +64,71 @@ def decision(sheets, decision_id):
                 if row["Decision reference"] == decision_id)
 
 
+def accepted_claim_ids(snapshot):
+    return {request["claim_id"] for request in snapshot["requests"]}
+
+
+def issue(snapshot, record_id):
+    return next(item for item in snapshot["issues"] if item["record_id"] == record_id)
+
+
+def test_supervisor_reply_before_administration_does_not_authorize_c01(strict_root, monkeypatch):
+    def move_reply(sheets):
+        administration = decision(sheets, "D-C01-1-claim-administration-1")
+        supervisor = decision(sheets, "D-C01-1-claim-supervisor-1")
+        supervisor["Decision time (UTC)"] = administration["Decision time (UTC)"] - timedelta(minutes=1)
+
+    snapshot = evaluate(strict_root, monkeypatch, move_reply)
+    accepted = accepted_claim_ids(snapshot)
+    assert "C01" not in accepted
+    assert "C02" in accepted
+    problem = issue(snapshot, "D-C01-1-claim-supervisor-1")
+    assert problem["claim_id"] == "C01"
+    assert problem["owner"]
+
+
+def test_c02_administration_must_identify_the_source_revisions(strict_root, monkeypatch):
+    def remove_directory_revision(sheets):
+        row = decision(sheets, "D-C02-1-claim-administration-1")
+        row["Source revisions"] = "\n".join(
+            revision for revision in row["Source revisions"].splitlines()
+            if revision != "DW-D-2")
+
+    snapshot = evaluate(strict_root, monkeypatch, remove_directory_revision)
+    accepted = accepted_claim_ids(snapshot)
+    assert "C02" not in accepted
+    assert "C01" in accepted
+    problem = issue(snapshot, "D-C02-1-claim-administration-1")
+    assert problem["claim_id"] == "C02"
+    assert problem["owner"]
+
+
+def test_c06_director_packet_requires_budget_owner_position(strict_root, monkeypatch):
+    def remove_budget_owner_position(sheets):
+        packet = next(item for item in sheets["Review packets"]
+                      if item["Decision reference"] == "D-C06-1-claim-director-1")
+        packet["Budget owner position"] = None
+
+    snapshot = evaluate(strict_root, monkeypatch, remove_budget_owner_position)
+    accepted = accepted_claim_ids(snapshot)
+    assert "C06" not in accepted
+    assert "C01" in accepted
+    problem = issue(snapshot, "D-C06-1-claim-director-1")
+    assert problem["claim_id"] == "C06"
+    assert problem["owner"]
+
+
 def test_native_c02_c04_c05_c06_decisions_remain_admissible(strict_root, monkeypatch):
     snapshot = evaluate(strict_root, monkeypatch)
-    for claim_id in ("C02", "C04", "C05", "C06"):
+    for claim_id in ("C01", "C02", "C04", "C05", "C06"):
+        assert f"F-{claim_id}-accepted" in snapshot["admitted_event_ids"]
         record = claim(snapshot, claim_id)
         assert record["status"] in {"ready", "closed-no-payment", "closed-reimbursed"}
         assert record["decision_ids"]
+    assert claim(snapshot, "C05")["authorized_cents"] == 100000
+    assert not any("director" in d for d in claim(snapshot, "C05")["decision_ids"])
+    assert claim(snapshot, "C06")["authorized_cents"] == 100001
+    assert "D-C06-1-claim-director-1" in claim(snapshot, "C06")["decision_ids"]
     c04_roles = {"D-C04-1-claim-budget_owner-supervisor-1"}
     assert c04_roles <= set(claim(snapshot, "C04")["decision_ids"])
     assert snapshot["permit_reviews"]["T02"]["finding"] is None
@@ -241,3 +298,116 @@ def test_current_revision_decision_after_its_acceptance_is_owned(strict_through_
                  if item["record_id"] == "D-C01-1-claim-administration-late")
     assert issue["owner"] == "Travel Administration"
     assert "after Finance accepted" in issue["reason"]
+
+
+def test_original_permit_exception_preserves_the_finding_and_names_its_evidence(strict_root, monkeypatch):
+    from decimal import Decimal
+
+    load = batch1.original_claim_lines
+
+    def with_exception(path):
+        originals = load(path)
+        originals["C10"]["finance_exception"] = dict(
+            claim_id="C10", revision=1, cost_id="COST-10", authorizing_officer="FIN-01",
+            allowed_original_amount=Decimal("75.00"), reason="Finance accepted the documented business portion",
+            covered_issues="Late permit", cancellation_id=None)
+        return originals
+
+    monkeypatch.setattr(batch1, "original_claim_lines", with_exception)
+    state = evaluate(strict_root, monkeypatch)
+    line, = claim(state, "C10")["lines"]
+    assert (line["policy_amount_cents"], line["allowed_cents"], line["permit_finding"]) == (9000, 7500, "late_permit")
+    evidence = line["exception_evidence"]
+    assert (evidence["source_id"], evidence["page"], evidence["actor"], evidence["resolved_findings"]) == (
+        "initial-claims", 10, "FIN-01", ["late_permit"])
+    assert claim(state, "C10")["allowed_cents"] == 7500
+    assert claim(state, "C25")["allowed_cents"] is None
+
+
+def test_future_acceptance_with_earlier_business_time_cannot_invalidate_current_reviews(strict_root, monkeypatch):
+    def defer_acceptance(sheets):
+        event = next(row for row in sheets["Finance activity"] if row["Activity reference"] == "F-C01-accepted")
+        event["Arrival batch"] = 2
+        event["Activity time (UTC)"] = decision(sheets, "D-C01-1-claim-administration-1")["Decision time (UTC)"] - timedelta(minutes=1)
+
+    state = evaluate(strict_root, monkeypatch, defer_acceptance)
+    assert claim(state, "C01")["authorized_cents"] == 10000
+    assert "F-C01-accepted" not in state["admitted_event_ids"]
+    proposal = next(p for p in state["payment_proposals"] if p["claim_id"] == "C01")
+    assert proposal["status"] == "proposed"
+    assert "C02" in accepted_claim_ids(state)
+
+
+def test_late_reply_in_acceptance_batch_preserves_the_earlier_commitment(strict_root, monkeypatch):
+    def add_late_return(sheets):
+        original = decision(sheets, "D-C01-1-claim-budget_owner-1")
+        acceptance = next(r for r in sheets["Finance activity"] if r["Activity reference"] == "F-C01-accepted")
+        late = dict(original)
+        late["Decision reference"] = "D-C01-late-return"
+        late["Outcome"] = "return"
+        late["Decision time (UTC)"] = acceptance["Activity time (UTC)"] + timedelta(minutes=1)
+        late["Repair requested"] = "Provide the dated receipt for COST-01"
+        sheets["Review ledger"].append(late)
+        packet = next(p for p in sheets["Review packets"] if p["Decision reference"] == original["Decision reference"])
+        sheets["Review packets"].append(dict(packet, **{"Decision reference": late["Decision reference"]}))
+
+    state = evaluate(strict_root, monkeypatch, add_late_return)
+    assert "F-C01-accepted" in state["admitted_event_ids"]
+    assert "D-C01-late-return" not in claim(state, "C01")["decision_ids"]
+    assert "after Finance accepted" in issue(state, "D-C01-late-return")["reason"]
+    assert "C02" in accepted_claim_ids(state)
+
+
+@pytest.mark.parametrize("batch", [1, 2])
+def test_early_batch_commands_apply_a_delivered_revision(strict_through_batch_two, monkeypatch, batch):
+    read = later_batches.read_updates
+
+    def bring_revision_forward(path):
+        updates = read(path)
+        revised = next(u for u in updates if u["claim_id"] == "C12" and u["revision"] == 2)
+        revised["arrival_batch"] = batch
+        return updates
+
+    monkeypatch.setattr(later_batches, "read_updates", bring_revision_forward)
+    command = batch1.batch_one if batch == 1 else batch2.batch_two
+    _, state = command(strict_through_batch_two, RUN_ID, write=False)
+    c12 = claim(state, "C12")
+    assert c12["revision"] == 2 and c12["update_source"]["source_id"] == "claim-updates"
+    assert c12["decision_ids"] == [] and c12["authorized_cents"] is None
+    assert "C12" not in accepted_claim_ids(state)
+    assert "C02" in accepted_claim_ids(state)
+
+
+def test_backdated_conflicting_finance_acceptance_preserves_the_first_request(strict_root, monkeypatch):
+    def duplicate_acceptance(sheets):
+        first = next(r for r in sheets["Finance activity"] if r["Activity reference"] == "F-C01-accepted")
+        replay = dict(first)
+        replay["Obligation (EUR)"] = 1
+        replay["Activity time (UTC)"] -= timedelta(days=1)
+        sheets["Finance activity"].append(replay)
+
+    state = evaluate(strict_root, monkeypatch, duplicate_acceptance)
+    request, = [r for r in state["requests"] if r["claim_id"] == "C01"]
+    assert request["amount_cents"] == 10000
+    assert state["admitted_event_ids"].count("F-C01-accepted") == 1
+    assert issue(state, "F-C01-accepted")["owner"] == "Finance"
+    assert claim(state, "C01")["status"] == "held"
+    assert "C02" in accepted_claim_ids(state)
+
+
+def test_contradictory_equal_time_replies_hold_only_the_affected_claim(strict_root, monkeypatch):
+    def conflicting_return(sheets):
+        decision_id = "D-C01-1-claim-budget_owner-1"
+        reply = dict(decision(sheets, decision_id))
+        reply.update({"Decision reference": "D-C01-conflicting-return", "Outcome": "return",
+                      "Repair requested": "Supply the updated funding decision"})
+        sheets["Review ledger"].append(reply)
+        packet = next(p for p in sheets["Review packets"] if p["Decision reference"] == decision_id)
+        sheets["Review packets"].append(dict(packet, **{"Decision reference": reply["Decision reference"]}))
+
+    state = evaluate(strict_root, monkeypatch, conflicting_return)
+    finding = issue(state, "D-C01-conflicting-return")
+    assert finding["owner"] == "Travel Administration"
+    assert finding["conflicting_decision_ids"] == ["D-C01-1-claim-budget_owner-1"]
+    assert claim(state, "C01")["authorized_cents"] is None
+    assert "C01" not in accepted_claim_ids(state) and "C02" in accepted_claim_ids(state)

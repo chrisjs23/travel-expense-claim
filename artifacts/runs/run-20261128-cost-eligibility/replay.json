@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261128-final-primary",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "7e30384cfedbafaec877f4eeb699cca6f7f99b2a2ceaad7d05b41013bf6e82ba",
+  "reason": "Stage 2 review of unique merchant proof, cost-level reimbursement eligibility and settled prior obligations against baseline f8e8e7d."
+}

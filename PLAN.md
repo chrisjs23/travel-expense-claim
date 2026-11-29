@@ -1,5 +1,190 @@
 # Travel expense claim implementation plan
 
+## Agent checklist for the current correction
+
+Start from commit `f8e8e7d` and its [four-batch primary run](artifacts/runs/run-20261128-final-primary/report.md). Use the [assignment](REQUIREMENTS.md), [original interview](interviews/history/project-d-travel-expense-claim-interview2.md), and [retained native inputs](artifacts/runs/run-20261128-final-primary/retained/) to establish expected behavior. The sibling reference implementation is a comparison aid. Derive each result from the records. Keep case IDs and expected totals in tests. All module names below are under [skills/travel-expense-claim/](skills/travel-expense-claim/).
+
+### Stage 1. Reproduce the baseline and capture the failures
+
+- [x] Start the implementation session in the candidate repository. Check `git rev-parse --show-toplevel`, the current revision, and `entire status --json`. Verify that Entire lists the active coding session. Use the existing checkpoint for earlier decisions and the new session for decisions Chris makes during this work.
+- [x] Follow [README setup](README.md#setup). Run the commands below before adding tests. Record the test count, replay result, and ancestry. The baseline has 149 passing tests and four business snapshots. The intake file is a workpaper.
+
+  ```bash
+  PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
+  .venv/bin/python skills/travel-expense-claim/verify_run.py run-20261128-final-primary --replay
+  .venv/bin/python skills/travel-expense-claim/verify_ancestry.py artifacts/runs/run-20261128-final-primary
+  ```
+
+  At `f8e8e7d` the suite passed all 149 tests. Offline replay reproduced four business snapshots byte for byte, covering 121 claims, 203 costs and receipts, 219 Finance events, eight cancellation events and 16 issues. All 13 runs in the ancestry verified back to `run-20261127-stage2-verified`. The checkout had an existing edit to this checklist. Entire identified session `01a22530-811c-7bb3-8991-eca3e24848cf` through the caller environment and its transcript grew during verification, although the repository summary showed `exited`.
+
+- [x] Extend the scratch-run tests in `tests/test_strict_decisions.py` and `tests/test_payment_proposals.py`. Change one fact per test. Move C01's supervisor reply one minute before Administration. Remove only `DW-D-2` from C02's Administration reply. Clear the budget owner's position from C06's director packet. Add a second settled transaction with a distinct ID matching C03's expense.
+- [x] Pass each altered input through the normal batch processor. Assert an owned finding, its source or decision ID, and absence of an accepted request for the affected claim. Assert that a valid independent claim still proceeds. Demonstrate that all four new tests fail for the expected reason on the baseline. Keep the submitted inputs and snapshots sealed.
+
+Before production edits, all four one-fact scratch runs still accepted the affected request. The failures were `REQ-C01` with the supervisor one minute before Administration, `REQ-C02` with only `DW-D-2` removed, `REQ-C06` with the director packet’s budget-owner position cleared, and `REQ-C03` with a second settled transaction for COST-03. Each regression also checks an independent accepted request and the affected finding. The four failures were reproduced again using the final tests against the modules archived from `f8e8e7d`.
+
+### Stage 2. Correct expense evidence and reimbursement eligibility
+
+- [x] In `eligibility.py`, `batch1.py`, and `later_batches.py`, use one merchant-matching routine for original and revised lines. Match employee, trip, cost, receipt, currency, gross amount, and settled status. Zero or multiple qualifying transactions create an owned hold. Retain the receipt page, transaction ID, and applicable FX and cap references with the finding.
+- [x] Calculate the documented expense and policy arithmetic separately from `allowed_cents`. Apply the permit and filing checks to each affected cost before totaling the claim. Verify any Finance exception against its actor, claim revision, cost, covered issue, and cancellation ID when applicable. Preserve the original finding and the evidence that resolved it. Use null for unknown entitlement, integer zero for a known exclusion, and a blank CSV field for null.
+- [x] In the prior-cost check, search retained obligations by cost and original request across claims. Verify the relationship and settled amount before excluding a prepayment. An omitted or conflicting relationship leaves the repeated cost with Finance for reconciliation.
+- [x] Run the original and revised claims through the processor. Verify C10 retains €90 of arithmetic and C25 retains €100, with unknown entitlement on both. C114 retains €20 and C117 retains €40 of supported lines within unknown claim totals. C03's ambiguous-payment test now passes. Genuine C24 links the prepaid cost to `REQ-C03` and has €50 of new entitlement. Show Chris the C10 and C25 lines, CSV rows, and source evidence for the first review.
+
+**Stage 2 reviewed by Chris.** Chris inspected the files from this run, confirmed the amounts and holds on the cited items, and authorized stage 3. The [corrected four-batch run](artifacts/runs/run-20261128-cost-eligibility/replay.json) uses the five primary source files with their original hashes and observation times. Its [claim rows](artifacts/runs/run-20261128-cost-eligibility/claims.csv) and [final line findings](artifacts/runs/run-20261128-cost-eligibility/batches/batch-4.json) give the following results.
+
+| Native evidence and result | C10 r1 | C25 r1 |
+| --- | --- | --- |
+| Initial claim and receipt binder pages | Claim p. 10, COST-10. Receipt p. 5, R-COST-10. | Claim p. 24, COST-25. Receipt p. 14, R-COST-25. |
+| Merchant payments in SRC-D-3 | Row 14, M-COST-10, EMP-01, T10, settled September 1, EUR 90.00 | Row 31, M-COST-25, EMP-01, T25, settled September 1, EUR 100.00 |
+| Documented expense and policy arithmetic | EUR 90.00 transport × 1, no cap. FX-EUR. | EUR 100.00 transport × 1, no cap. FX-EUR. |
+| Permit evidence | Trips row 15 gives first commitment September 1. Review ledger rows 33–35 approve P10 r1 on September 2. | Trips row 31 gives first commitment September 1. The review ledger contains no decision for P25 r1. |
+| Reimbursement entitlement | Unknown, awaiting a cost-scoped Finance disposition from FIN-01 | Unknown, awaiting a cost-scoped Finance disposition from FIN-01 |
+
+The matching and category rules are in retained POL-2026.2 blocks `a1c3c9d4` and `45952925`. International permits are covered by `af8aa581`, filing by `959359c1`, and prepaid obligations by `379e8009`. Block `22987498` is the source of the material-correction rule recorded during planning. [Retained policy](artifacts/runs/run-20261128-cost-eligibility/retained/policy.json)
+
+```csv
+claim_id,revision,trip_id,status,allowed_cents,paid_cents,balance_cents,next_owner,reason
+C10,1,T10,held,,0,,FIN-01,Permit approval occurred after the first commitment
+C25,1,T25,held,,0,,FIN-01,Permit approval missing or invalid
+```
+
+C114 keeps 2,000 supported cents and C117 keeps 4,000 within unknown totals. C24’s update on page 3 names C03. The EUR 200.00 conference cost matches the accepted original REQ-C03 and settlement F-C03-1. Its new entitlement is zero on COST-03 and 5,000 cents on COST-24. The scratch cases hold the repeated cost for Finance when the link is omitted or wrong or the prior settlement is partial. [Update binder](artifacts/runs/run-20261128-cost-eligibility/retained/claim-updates.pdf) · [Registers](artifacts/runs/run-20261128-cost-eligibility/retained/registers.xlsx)
+
+Verification from the repository root:
+
+```bash
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
+.venv/bin/python skills/travel-expense-claim/verify_run.py run-20261128-cost-eligibility --replay
+.venv/bin/python skills/travel-expense-claim/verify_ancestry.py artifacts/runs/run-20261128-cost-eligibility
+```
+
+The suite reported 167 passes and three open stage 3 approval failures on C01, C02 and C06. The C03 regression passed. Both the corrected and baseline runs reproduced byte for byte, and the seven corrected delivery outputs verified on retry. All four cash cutoffs and admitted event IDs matched the baseline. The configured implementer contributed the four regression tests and the prior-cost check. The primary agent integrated the changes and verified the results.
+
+The local skill scanner (2.0.13) exited 1. Its high finding at `capture.py:109` is the existing fresh-capture pagination loop. It stops on an empty or repeated cursor, with no fixed limit on distinct cursors. Fresh capture remains scheduled for stage 6. The medium findings at `capture.py:137` and `capture.py:179` are the source reads, and those in `batch2.py`, `later_batches.py`, `prior_cost.py` and `verify_run.py` are local request-dictionary lookups. The two low findings concern ignored bytecode caches at `__pycache__` and `scripts/__pycache__`. The informational finding concerns the existing license field omission in `SKILL.md`. No external service participated in this replay.
+
+### Stage 3. Validate decisions and events consistently at every arrival
+
+- [x] In `batch1.py`, `batch2.py`, and `later_batches.py`, identify the separate paths for claim revisions, review replies, cancellations, and Finance events. Keep the existing commands and have them call shared admission rules. Filter by arrival batch and the Amsterdam case clock before consulting other rows, including Finance acceptances used to validate a decision.
+- [x] Reuse `permit.py`, `revision_review.py`, and `review_context.py` to validate the subject and revision, actor and role, source versions, packet costs and travel basis, budget references, director's budget-owner position, and concrete repair request on a return. Keep conflicting or invalid replies visible with the reason. Record the calculated claim amount separately from any amount actually supplied to the reviewer.
+- [x] Enforce dependent review order. Preserve valid same-batch, equal-time arrivals and C04's combined budget-owner/supervisor reply. Check the source-version set against the retained records. If the meaning of `DW-D-2` or a reviewer-visible amount still lacks authority in Chris's sources, record the specific question and owner. Chris conducts any stakeholder follow-up.
+- [x] Apply the same Finance prerequisites to acceptance, partial settlement, failure, authorized retry, cancellation, refund, adjustment, and resolution in every batch. Bind each effect to the original request and actor. Redelivering an identical event leaves money unchanged. A conflicting delivery retains the first admitted event and opens a Finance issue.
+- [x] Run the three decision mutations from stage 1 alongside genuine C01, C04, C05, and C06. In separate fixtures, move a review, failure, refund, and cancellation request to a later batch. Compare the earlier business state field by field and verify that the moved event takes effect only after its arrival and prerequisites. Account for new run IDs and source hashes when comparing independently sealed fixtures.
+
+**Stage 3 review.** The new four-batch replay uses the five files Chris reviewed at stage 2. Their hashes and observation times match. The three batch commands now use the same rules for new runs. A review that arrives in the same batch after an actual Finance acceptance is retained as an issue. A future or unadmitted acceptance cannot invalidate an earlier review. [Replay record](artifacts/runs/run-20261128-arrival-admission/replay.json) · [Stage 3 report](artifacts/runs/run-20261128-arrival-admission/report.md)
+
+| Claim | Native batch 1 evidence | Isolated mutation result |
+| --- | --- | --- |
+| C01 | The three reviewers approved at 12:00 UTC on September 3. Finance accepted EUR 100.00 under REQ-C01. | Moving the supervisor one minute before Administration held C01 and prevented acceptance. |
+| C02 | Administration cited all three source revisions in Review ledger row 13. Finance accepted EUR 540.00. | Removing only DW-D-2 held C02 and prevented acceptance. |
+| C04 | Row 20 records one response from LEAD-01 for both budget owner and supervisor. Finance accepted EUR 100.00. | The combined response satisfied both roles. |
+| C05 and C06 | C05 had EUR 1,000.00 and three approvals. C06 had EUR 1,000.01 and four. DIR-01's C06 packet in row 27 gives the budget-owner position as “Approved”. | Clearing only that position held C06 and prevented acceptance. |
+
+Each rejected decision retained its ID and a Travel Administration owner. A separate claim still obtained Finance acceptance in each test. The threshold and packet checks use the original interview and policy blocks `af8aa581`, `9a148fb7` and `8d4b4e6a`. [Interview](interviews/history/project-d-travel-expense-claim-interview2.md) · [Retained policy](artifacts/runs/run-20261128-arrival-admission/retained/policy.json) · [Workbook](artifacts/runs/run-20261128-arrival-admission/retained/registers.xlsx) · [Batch 1](artifacts/runs/run-20261128-arrival-admission/batches/batch-1.json)
+
+Four independently sealed pairs compared all earlier business fields. Only the run ID, manifest link, workpaper link and predecessor link were excluded from comparison. Delaying C21's budget-owner return to batch 2 reopened its funding review there. Delaying F-C17-1 to batch 3 allowed the retry only after the failed attempt. Delaying F-C20-2 to batch 4 left EUR 110.00 paid through batch 3, then the linked refund reduced it to EUR 100.00. Delaying TC122-requested to batch 2 admitted the initiation and its later-timed supervisor confirmation in that batch. Each pair kept C02 independent. [Cutoff fixtures](tests/test_arrival_cutoffs.py)
+
+The cumulative Finance event counts were 100, 200, 210 and 219. Reading each original transfer and linked refund once gave net cash of EUR 0.00, EUR 11,539.15, EUR 11,634.15 and EUR 12,034.15. Every claim's paid amount agreed at every cutoff. The new run, the reviewed stage 2 run and the baseline reproduced byte for byte. All seven new delivery files verified on retry, and the new ancestry verified through 15 runs. [Final snapshot](artifacts/runs/run-20261128-arrival-admission/batches/batch-4.json) · [Claim rows](artifacts/runs/run-20261128-arrival-admission/claims.csv)
+
+The full suite passed all 188 tests, including the three approval regressions left open at stage 2. Two configured implementers contributed the decision and Finance validation. The primary agent integrated their changes, exercised the cutoff fixtures and verified the sealed output.
+
+Run these checks from the repository root to reproduce the review.
+
+```bash
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
+.venv/bin/python skills/travel-expense-claim/verify_run.py run-20261128-arrival-admission --replay
+.venv/bin/python skills/travel-expense-claim/verify_ancestry.py artifacts/runs/run-20261128-arrival-admission
+.venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261128-arrival-admission
+```
+
+Chris reproduced the stage 3 review and authorized stage 4. In the updated interview, the lead identifies DW-D-2 as the workflow contract that assigns subject- and version-bound review responsibilities, including independent trip and permit cancellations. The lead also identifies the Decisions workbook’s Review packets as the location for the reviewed EUR entitlement and calculation basis. The retained claim packets omit both fields. The corrected run records the locally calculated entitlement and leaves the reviewer-visible amount unknown. [Updated interview, lines 275–295](interviews/project-d-travel-expense-claim-20261129-0428.md#L275) · [Retained workbook](artifacts/runs/run-20261128-arrival-admission/retained/registers.xlsx)
+
+The local Skill scan exited 1. The high finding at `capture.py:109` is the fresh-capture pagination loop already recorded for stage 6. The medium findings at `capture.py:137` and `capture.py:179` are the capture source reads. The medium findings at `batch2.py:74`, `later_batches.py:511`, `prior_cost.py:29` and `verify_run.py:71` are local dictionary lookups. The two low findings are ignored bytecode directories at `__pycache__` and `scripts/__pycache__`. The informational finding is the existing omitted license field in `SKILL.md`. Stage 3 used local replay throughout.
+
+### Stage 4. Follow cancellations and corrections through financial resolution
+
+- [x] Track trip and permit IDs and revisions separately. A requested cancellation pauses affected new work. Accept confirmation only from the directory supervisor for the exact initiation and travel basis, strictly later than initiation. Recheck an early-arriving confirmation when its initiation arrives. Route ambiguous same-day ordering to an owner.
+- [x] On confirmation or material correction, retain earlier decisions as history and recompute current authority for the affected costs and travel basis. Keep the original request, accepted commitment, confirmed transfers, linked refunds, and any required Finance resolution separately traceable across claim reassignment.
+- [x] Link TC121 to `REQ-C121`. Verify that the €20 accepted in batch 3 remains outstanding and TC121 stays financially unresolved. Batch 4's confirmed settlement closes the financial work. Verify that cancelling its permit leaves the trip itself active.
+- [x] Trace C18 from `REQ-C18` r1 through cancellation and late transfer `F-C18-3`. Verify €0 remaining commitment, €100 actual cash on the original request, and pending r2 approval on T18B. Trace C19 through the €100 transfer, €20 linked refund, and explicit resolution to €80 net paid. Check that TC122 closes without a claim or financial effect. Show Chris the before-and-after snapshots for TC121 and C18.
+
+**Stage 4 reviewed by Chris.** Chris confirmed the corrections and authorized stage 5. The new offline run is `run-20261129-cancellation-resolution`. Its five retained inputs have the same hashes and observation times as the reviewed stage 3 run. The updated interview answers are recorded in the report. The travel and Finance rules come from POL-2026.2 blocks `20bc87a1`, `907b664e`, `92b75e02`, `bd011654` and `22987498`. [Policy](artifacts/runs/run-20261129-cancellation-resolution/retained/policy.json) · [Replay record](artifacts/runs/run-20261129-cancellation-resolution/replay.json) · [Report](artifacts/runs/run-20261129-cancellation-resolution/report.md)
+
+| Record | Reviewed stage 3 snapshot | Corrected stage 4 snapshot |
+| --- | --- | --- |
+| TC121, batch 3 | The process said resolved and listed no request. C121 r2 separately showed EUR 20.00 authorized and EUR 0.00 paid. | P121 r1 is cancelled and T121 r1 is active. The page 6 Finance disposition and three fresh replies support EUR 20.00. REQ-C121 is linked. EUR 20.00 is accepted and outstanding, EUR 0.00 is paid, and settlement is open with FIN-01. |
+| TC121, batch 4 | The process still said resolved with no linked request. | F-C121-1 settles EUR 20.00. Outstanding is zero and TC121 closes. The confirmation preceded the first acceptance, so this case needs no separate Finance resolution event. |
+| C18, batch 3 | C18 r2 on T18B was held for reviews. TC018 named REQ-C18. The request still carried its original EUR 100.00 amount and a cancelled status. | TC018 links C18 r1, T18 r1, COST-18, its three original replies and REQ-C18. F-C18-2 released the commitment. Both the remaining commitment and cash were zero. T18B r1 is active and C18 r2 requires fresh reviews. |
+| C18, batch 4 | C18 r2 showed EUR 100.00 paid and a Finance hold. The original request was identifiable by looking up the transfer separately. | F-C18-3 paid EUR 100.00 on cancelled REQ-C18. TC018 shows EUR 100.00 initially accepted, zero effective obligation, zero outstanding commitment and EUR 100.00 net cash. FIN-01 owns the disposition. The EUR 100.00 documented on C18 r2 has no current authorization. |
+
+Compare [stage 3 batch 3](artifacts/runs/run-20261128-arrival-admission/batches/batch-3.json) with [stage 4 batch 3](artifacts/runs/run-20261129-cancellation-resolution/batches/batch-3.json) and [stage 3 batch 4](artifacts/runs/run-20261128-arrival-admission/batches/batch-4.json) with [stage 4 batch 4](artifacts/runs/run-20261129-cancellation-resolution/batches/batch-4.json). In each new snapshot, `request_finances` under the cancellation gives the original request basis, admitted event IDs, amounts and refund links. `travel_states` identifies the trip and linked permit versions. Its status describes their cancellation state. Permit review evidence is in `permit_reviews`.
+
+Travel cancellations rows 8–13 bind TC121, TC018 and TC019 to their employee initiations and supervisor confirmations. TC122 occupies rows 6–7 and 14. Finance activity rows 19–25, 43–44 and 224–225 supply the original request and cash facts. The update binder records C18’s reassignment on page 4, TC121’s EUR 20.00 disposition on page 6 and C19’s cancellation-specific EUR 80.00 disposition on page 7. C19’s page 2 amount-only adjustment leaves cancellation eligibility open. F-C19-3 returns EUR 20.00 against F-C19-1, and F-C19-4 resolves the EUR 80.00 obligation. TC122 retires T122 r1 and P122 r1 with no claim, request or money. [Registers](artifacts/runs/run-20261129-cancellation-resolution/retained/registers.xlsx) · [Update binder](artifacts/runs/run-20261129-cancellation-resolution/retained/claim-updates.pdf)
+
+The isolated tests exercise date-only ordering, the actual Finance commitment before a same-batch cancellation, and rejection of an altered cash summary. The supplied records leave only TC018 financially unresolved at batch 4. In batch 3 the repair history still closes C121’s review case when the cost disposition arrives. Its accepted EUR 20.00 remains outstanding in the cancellation snapshot until batch 4. Aligning operational views is the stage 5 review item. [Lifecycle tests](tests/test_cancellation_reconciliation.py) · [Line tests](tests/test_cancellation_line_state.py) · [Repair history](artifacts/runs/run-20261129-cancellation-resolution/repair-queue-history.json)
+
+Run from the repository root to reproduce the review.
+
+```bash
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
+.venv/bin/python skills/travel-expense-claim/verify_run.py run-20261129-cancellation-resolution --replay
+.venv/bin/python skills/travel-expense-claim/verify_ancestry.py artifacts/runs/run-20261129-cancellation-resolution
+.venv/bin/python skills/travel-expense-claim/full_delivery.py artifacts/runs/run-20261129-cancellation-resolution
+```
+
+All 204 tests passed. Independent sums of the workbook’s transfers and linked refunds matched each claim’s cash at every cutoff. The four totals were EUR 0.00, EUR 11,539.15, EUR 11,634.15 and EUR 12,034.15. The final snapshot contains 121 claims, 103 reimbursed, 14 held, 219 distinct Finance events and eight distinct cancellation events. Both the new run and the reviewed stage 3 run reproduced byte for byte. All seven delivery files verified on retry. The 16-run ancestry and the digests of all 328 files in earlier runs verified. Two configured implementer agents contributed the line eligibility checks, interview evidence, lifecycle tests and verification. Integration and the native cash comparison were performed by the primary agent.
+
+The local skill scan exited 1. Its high finding at `capture.py:109` concerns the existing fresh-capture pagination loop. Empty or repeated cursors stop it. An unlimited series of distinct cursors is the outstanding stage 6 concern. The medium findings at `capture.py:137` and `capture.py:179` are the existing source reads. The medium findings at `batch2.py:74`, `later_batches.py:535`, `prior_cost.py:29`, `verify_run.py:133` and `verify_run.py:173` identify local request-dictionary lookups. The two low findings concern ignored bytecode in `__pycache__` and `scripts/__pycache__`. The informational finding concerns the existing omitted license in `SKILL.md`. Stage 4 used the local retained inputs.
+
+### Stage 5. Produce one operational answer across all outputs
+
+- [x] In `repair_queue.py`, `case_queue.py`, and `step_proof.py`, retain one case with individually identifiable facts. Carry each outstanding fact across revisions until evidence resolves it or a changed cost supersedes it. Record the triggering source, revision, run, and batch for each transition.
+- [x] Select the next owner and action once from the outstanding steps. Use that selection when sealing the claim and rendering the queue, `claims.csv`, `report.md`, and `trace.py --current`. Verify agreement for every held claim. C08 routes to EMP-01 for merchant proof and C18 to FIN-01 for disposition of the original transfer.
+- [x] Update `handoff_money.py` and `full_delivery.py` to show payable, known held entitlement, unknown totals, supported lines within those totals, unreconciled cash, outstanding commitments, and available budget. Recompute the expected figures from retained inputs independently of the report renderer.
+- [x] Check the final report against €0 payable, €1,280.01 known held, 10 unknown claim totals, €60 supported within those totals, €100 unreconciled, €0 outstanding accepted commitments, and €2,965.85 budget available. Reopen C116 with the existing supplemental FX fixture and verify only the supported FX step closes.
+- [x] Chris followed the CSV, report and queue review instructions and cleared the corrected scope for stage 6.
+
+**Stage 5 operator review.** The [primary handoff](artifacts/runs/run-20261129-operational-handoff/report.md) uses the five retained native observations from the reviewed stage 4 run. Its four batch snapshots contain the repair cases and the selected next step. The [CSV](artifacts/runs/run-20261129-operational-handoff/claims.csv) retains all nine required columns. Its reason includes the selected action. The [final queue](artifacts/runs/run-20261129-operational-handoff/repair-queue-batch-4.json) and the current trace use the same step. Two implementer agents contributed the case evidence handling and monetary calculations. Chris confirmed his review and authorized stage 6 in the captured session.
+
+| Review item | Retained evidence | Primary result |
+| --- | --- | --- |
+| Known held entitlement | Claim Updates p. 4, C18 r2. Initial Claims pp. 21, 25 and 118, C21, C26 and C119. Matched EUR receipts and settled merchant records for COST-18B, COST-21, COST-26 and COST-119-1. | €100.00 + €80.00 + €100.00 + €1,000.01 = €1,280.01. |
+| Unknown claim totals | C08, C10, C22, C23, C25, C112, C113, C114, C116 and C117 each have an unresolved expense line. Initial Claims pp. 113 and 116 and the corresponding receipts support COST-114-1 and COST-117-2. | 10 blank claim totals. Supported lines on C114 and C117 total €20.00 + €40.00 = €60.00. |
+| Paid and payable | The 219 distinct Finance activities include the settlements, two linked refunds and cancellation of REQ-C18. F-C18-3 records a subsequent €100.00 transfer on that request. | €12,034.15 confirmed net cash, €11,934.15 reconciled to current authorization, €100.00 awaiting disposition. €0.00 payable and €0.00 outstanding on accepted commitments. |
+| Budget | B-ALLOC allocates €20,000. B-OLD1 commits €3,000 including €2,000 already spent. B-OLD2 commits another €2,000. | €20,000.00 less €14,034.15 net spend and €3,000.00 still committed leaves €2,965.85 available. |
+
+Compare the rows to the [initial submissions](artifacts/runs/run-20261129-operational-handoff/retained/initial-claims.pdf), [revisions](artifacts/runs/run-20261129-operational-handoff/retained/claim-updates.pdf), [receipts](artifacts/runs/run-20261129-operational-handoff/retained/receipts.pdf) and [registers](artifacts/runs/run-20261129-operational-handoff/retained/registers.xlsx).
+
+1. Open C08 and C18 in the CSV, report and final queue above. C08 needs EMP-01's settled merchant proof for COST-08. C18 needs FIN-01's disposition of F-C18-3 on REQ-C18 r1. Its three current review steps concern C18 r2 on T18B. The [queue history](artifacts/runs/run-20261129-operational-handoff/repair-queue-history.json) identifies the steps and the records that changed them.
+2. Compare C121 in [batch 3](artifacts/runs/run-20261129-operational-handoff/repair-queue-batch-3.json) with [batch 4](artifacts/runs/run-20261129-operational-handoff/batches/batch-4.json). Claim Updates p. 6 covers the cost and F-C121-accepted establishes the €20.00 obligation. F-C121-1 settles it in batch 4.
+3. Open C116 in the separate [FX demonstration report](artifacts/runs/run-20261129-c116-fx-handoff/report.md) and [batch 5 queue](artifacts/runs/run-20261129-c116-fx-handoff/repair-queue-batch-5.json). The [supplemental test record](tests/fixtures/c116-demo-fx.json) supplies GBP 1 = EUR 1.17 on the exact employee payment date. COST-116-2 becomes €11.70. COST-116-1 still needs the applicable cap from FIN-01, leaving the claim held with blank entitlement and authorization. C22 uses that same rate and still requires current approvals.
+
+Run from the repository root.
+
+```bash
+run=artifacts/runs/run-20261129-operational-handoff
+demo=artifacts/runs/run-20261129-c116-fx-handoff
+.venv/bin/python skills/travel-expense-claim/verify_run.py run-20261129-operational-handoff --replay
+.venv/bin/python skills/travel-expense-claim/verify_run.py run-20261129-c116-fx-handoff --replay
+.venv/bin/python skills/travel-expense-claim/full_delivery.py "$run"
+.venv/bin/python skills/travel-expense-claim/trace.py "$run" C18 --current
+.venv/bin/python skills/travel-expense-claim/trace.py "$demo" C116 --current
+PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests/test_operational_handoff.py tests/test_case_continuity.py tests/test_handoff_money.py
+```
+
+The focused review command passed 18 tests. The full suite passed all 217 tests. The seven primary outputs and eight demonstration outputs matched their sealed files. All 19 primary files and all 22 demonstration files reproduced byte for byte from retained inputs. The four original business cutoffs agree between these runs. Only C22 and C116 change in the demonstration’s fifth batch. All 347 pre-existing artifact files retained their original SHA-256 digests.
+
+The local skill scan exited 1. Its high finding is the existing fresh-capture pagination loop at `capture.py:109`. An unbounded sequence of distinct cursors remains a stage 6 capture concern. The medium findings at `capture.py:137` and `capture.py:179` are the native source reads. The remaining medium findings at `batch2.py:74`, `later_batches.py:547`, `prior_cost.py:29`, `verify_run.py:134` and `verify_run.py:174` are lookups in local request dictionaries. The two low findings are ignored bytecode directories at `__pycache__` and `scripts/__pycache__`. The informational finding at `SKILL.md` concerns the existing omitted license. Stage 5 used local retained inputs.
+
+### Stage 6. Verify clean operation and prepare the submission
+
+- [ ] Update `README.md` and the Skill's run instructions. Use the configured virtual-environment interpreter for capture and verification. Document four business snapshots, the separate workpaper, fresh and replay commands, and the expected result and next action for a partial or failed run.
+- [ ] In `capture.py`, use browser access or a documented supported API/export route for the policy. Exercise a fresh run from a clean checkout, attempt all five native locations, and retain the exact bytes, observation times, versions, and missing scope. If access is partial, demonstrate that result explicitly. Use a separately labelled replay for verification against the diagnosed input set.
+- [ ] Generate the corrected four-batch delivery under a new run ID. Bind it to its source manifest and record the implementation revision. Validate the public schema, predecessor hashes, source locators, decision and issue references, and rendered outputs. Reproduce the new run from its retained inputs and verify byte identity for the same run ID.
+- [ ] In disposable copies, interrupt rendering, retry, and damage a predecessor. Verify identical output after retry and an identified failure on corrupt state. Demonstrate the documented recovery path from intact retained history or report the missing evidence and owner. Preserve original observation times and the sealed source delivery.
+- [ ] Run the full suite. Reconcile each claim's paid amount to admitted transfers less linked refunds at each cutoff. Expected batch net totals are €0.00, €11,539.15, €11,634.15, and €12,034.15. The final supplied-data run has 121 claims, 103 reimbursed closures, and 14 held claims. Account for 219 unique Finance events and eight cancellation activities separately.
+- [ ] Prepare the handoff with the exact code revision, run ID, report path, original interview export, and real Entire checkpoint. Point to Chris's actual decisions on incomplete claims, revalidation, financial completion, and partial replies. Distinguish earlier decisions from changes made during remediation. At submission, verify access to the designated revision and checkpoint and record any access that still needs owner confirmation.
+
+## Earlier implementation record
+
 **Stages 1–12 manually verified.**
 
 ## Project overview and objectives
@@ -9,7 +194,7 @@ Build a reusable local Agent Skill for Alderbridge Travel Administration. Given 
 ## Current implementation status
 
 - [README.md](README.md) now documents setup, fresh capture, retained replay, verification and handoff while preserving the original entry links and human-only interview rule. [REQUIREMENTS.md](REQUIREMENTS.md) defines delivery scope; [snapshot.schema.json](snapshot.schema.json) is the supplied Draft 2020-12 contract for `travel-claim-snapshot/2`.
-- The [cumulative interview export](interviews/project-d-travel-expense-claim-interview2.md) contains the original participant messages, five native source links and the follow-up. Stage 8 uses this final Work Sim export for the session.
+- The [cumulative interview export](interviews/history/project-d-travel-expense-claim-interview2.md) contains the original participant messages, five native source links and the follow-up. Stage 8 uses this final Work Sim export for the session.
 - The local Skill, pinned dependencies, tests and four batch outputs exist. The current operations handoff is `run-20261127-stage12-replay`. Its provenance record links the historical path correction and its manifest identifies workbook record set SRC-D-3. Five-source capture and byte-identical replay have passed. The workbook export still lacks a native revision header.
 - Project instructions, configured implementer and Entire hooks are present. Stage 11 commit `42d90e9` has local Entire checkpoint `01M8FP8W7QAYVKYS0ZW6REKGW4`. Verify the final checkpoint and remote availability with the submitted revision.
 
@@ -44,7 +229,7 @@ Four choices belong to Chris in the captured coding conversation. Before impleme
 
 ## Audit revision process
 
-Use commit `7c3b22d` and `run-20261127-stage6-final-replay` as the pre-fix baseline. The [follow-up interview](interviews/project-d-travel-expense-claim-interview2.md) assigns recording of employee explanations to Administration and verification and discretionary disposition to Finance. Paid costs affected by cancellation and eligibility exceptions require Finance disposition. Operations compares authorized entitlement with confirmed transfers less linked confirmed refunds. The workbook belongs to record set SRC-D-3. Its tabs share that revision, while claim and decision revisions are independent.
+Use commit `7c3b22d` and `run-20261127-stage6-final-replay` as the pre-fix baseline. The [follow-up interview](interviews/history/project-d-travel-expense-claim-interview2.md) assigns recording of employee explanations to Administration and verification and discretionary disposition to Finance. Paid costs affected by cancellation and eligibility exceptions require Finance disposition. Operations compares authorized entitlement with confirmed transfers less linked confirmed refunds. The workbook belongs to record set SRC-D-3. Its tabs share that revision, while claim and decision revisions are independent.
 
 For each major change, run the targeted checks, record results under the next Stage heading after Stage 7, and give Chris the exact commands, expected results and source records to inspect. Wait for his manual verification before starting the next stage. The primary agent owns business interpretation, reviews any delegated diff and runs final checks. The configured lower-cost implementer can take a bounded parser, renderer or test change once inputs and acceptance criteria are known. Record Chris’s own choices as they occur in the coding conversation, including his accepted delivery scope after inspecting the corrected financial result.
 
@@ -158,8 +343,8 @@ Implemented the interview update and first audit regression checks against the S
 Run these commands from the repository root using the Python environment in the [README setup](README.md#setup).
 
 ```bash
-sha256sum interviews/project-d-travel-expense-claim-interview2.md
-git show 7c3b22d:interviews/project-d-travel-expense-claim-interview1.md | diff -u - interviews/project-d-travel-expense-claim-interview2.md
+sha256sum interviews/history/project-d-travel-expense-claim-interview2.md
+git show 7c3b22d:interviews/project-d-travel-expense-claim-interview1.md | diff -u - interviews/history/project-d-travel-expense-claim-interview2.md
 PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests --ignore=tests/test_audit_regressions.py
 .venv/bin/python skills/travel-expense-claim/verify_capture.py artifacts/runs/run-20261127-stage6-final-replay
 PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests/test_audit_regressions.py --tb=short
@@ -268,12 +453,12 @@ PYTHONPATH=skills/travel-expense-claim .venv/bin/python -m pytest -q tests
 ```
 
 1. Follow the [replay record](artifacts/runs/run-20261127-stage12-replay/replay.json) and its linked erratum through stages 12, 11, 10, 9, 6 final, 6, 4 and 2 verified. Compare the Stage 4 recorded digest with the two Stage 2 files using the command below. The digest beginning `443709f5` belongs to batch 2. Stage 4 retains the original batch 1 path.
-2. Compare the [source manifest](artifacts/runs/run-20261127-stage12-replay/sources.json) with Stage 11. All five original observation times and hashes should match. Check A2 on each of the ten tabs in the retained registers and the source-version discussion in the [cumulative interview](interviews/project-d-travel-expense-claim-interview2.md).
+2. Compare the [source manifest](artifacts/runs/run-20261127-stage12-replay/sources.json) with Stage 11. All five original observation times and hashes should match. Check A2 on each of the ten tabs in the retained registers and the source-version discussion in the [cumulative interview](interviews/history/project-d-travel-expense-claim-interview2.md).
 3. Compare the [report](artifacts/runs/run-20261127-stage12-replay/report.md), [claims CSV](artifacts/runs/run-20261127-stage12-replay/claims.csv) and [queue](artifacts/runs/run-20261127-stage12-replay/repair-queue-batch-4.json). Expect the same 121 claims, 16 issues and 27 queue items. Confirm Finance owns the EUR 100 late transfer on cancelled REQ-C18. Current authorization is EUR 11,934.15 and all confirmed net payments total EUR 12,034.15. The report lists the owner and evidence required for each outstanding decision.
 
 ```bash
 sha256sum artifacts/runs/run-20261127-stage4-replay/replay.json artifacts/runs/run-20261127-stage2-verified/batches/batch-{1,2}.json
-sha256sum interviews/project-d-travel-expense-claim-interview2.md
+sha256sum interviews/history/project-d-travel-expense-claim-interview2.md
 ```
 
 The interview digest is `b479b8ab1cde8e5ab6c7762a954cbe7d0b7a305304dffcdd4139b1027a3e51ba`. The final submission check follows manual acceptance and commit. Verify that the submitted revision contains this interview and the reviewed delivery, and that its checkpoint trailer matches an available checkpoint ref. Record remote availability at submission.

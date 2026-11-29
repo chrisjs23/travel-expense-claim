@@ -10,7 +10,7 @@ from first_batch import first_batch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_RUN = ROOT / "artifacts/runs/run-20261127-stage12-replay"
+SOURCE_RUN = ROOT / "artifacts/runs/run-20261128-final-primary"
 
 
 def scratch_run(tmp_path):
@@ -136,3 +136,24 @@ def test_next_batch_accepts_the_existing_local_proposal(tmp_path, monkeypatch):
     assert accepted["prepared_in"] == "batch-1"
     current = next(c for c in after["claims"] if c["claim_id"] == "C01")
     assert (current["status"], current["paid_cents"], current["balance_cents"]) == ("closed-reimbursed", 10000, 0)
+
+
+def test_ambiguous_c03_merchant_payment_is_held_with_both_transactions(tmp_path, monkeypatch):
+    def add_second_settled_payment(sheets):
+        original = next(row for row in sheets["Merchant payments"]
+                        if row["Expense reference"] == "COST-03")
+        duplicate = dict(original, **{"Transaction reference": "M-COST-03-SECOND"})
+        sheets["Merchant payments"].append(duplicate)
+
+    snapshot = run_batch(tmp_path, monkeypatch, add_second_settled_payment)
+    accepted = {request["claim_id"] for request in snapshot["requests"]}
+    assert "C03" not in accepted
+    assert "C01" in accepted
+
+    claim = next(item for item in snapshot["claims"] if item["claim_id"] == "C03")
+    line = next(item for item in claim["lines"] if item["cost_id"] == "COST-03")
+    assert line["status"] == "unresolved"
+    assert line["allowed_cents"] is None
+    assert set(line["merchant_transaction_ids"]) == {"M-COST-03", "M-COST-03-SECOND"}
+    assert "Multiple matching settled merchant transactions" in line["findings"]
+    assert line["owner"]

@@ -9,9 +9,10 @@ from review_context import record_review_context
 def prepare_proposals(snapshot, sheets, batch):
     """Keep local proposal history separate from actual Finance commitments."""
     # Review current claim facts without modifying the sealed financial state.
-    context = dict(claims=[dict(c) for c in snapshot["claims"]], issues=snapshot["issues"],
+    context = dict(batch_id=batch, claims=[dict(c) for c in snapshot["claims"]], issues=snapshot["issues"],
                    permit_reviews=snapshot["permit_reviews"], travel_cancellations=snapshot["travel_cancellations"],
-                   revision_review=snapshot.get("revision_review"))
+                   revision_review=snapshot.get("revision_review"), admission_rules=snapshot.get("admission_rules"),
+                   cancellation_reconciliation=snapshot.get("cancellation_reconciliation"))
     record_review_context(context, sheets)
     trips = {t["Trip reference"]: t for t in sheets["Trips"]}
     people = {p["Employee ID"]: p for p in sheets["People"]}
@@ -27,14 +28,20 @@ def prepare_proposals(snapshot, sheets, batch):
         eligible = (amount is not None and amount > 0 and cid not in blocked and cid not in committed
                     and claim["paid_cents"] == 0 and not any(line["status"] == "unresolved" for line in claim["lines"]))
         trip = trips[claim["trip_id"]]
-        costs = [line["cost_id"] for line in claim["lines"] if line["allowed_cents"]]
+        cost_amounts = {line["cost_id"]: line["allowed_cents"] for line in claim["lines"]
+                        if line["allowed_cents"]}
         payee = people[trip["Employee ID"]]["Payee ID"]
         basis = dict(claim_id=cid, revision=claim["revision"], trip_id=claim["trip_id"],
-                     trip_revision=claim["trip_revision"], cost_ids=costs, amount_cents=amount,
+                     trip_revision=claim["trip_revision"], cost_ids=list(cost_amounts), amount_cents=amount,
                      payee=payee, currency="EUR", decision_ids=claim["decision_ids"].copy())
+        if snapshot.get("cancellation_reconciliation") == "request-bound":
+            basis.update(permit_id=trip["Permit reference"], permit_revision=trip["Permit revision"])
+        if snapshot.get("line_eligibility") == "cost-scoped":
+            basis["cost_amounts_cents"] = cost_amounts
+        if snapshot.get("intake_workpaper") or snapshot.get("line_eligibility") == "cost-scoped":
+            basis["employee_id"] = trip["Employee ID"]
         if snapshot.get("intake_workpaper"):
-            basis.update(employee_id=trip["Employee ID"],
-                         finance_officer=people[trip["Employee ID"]]["Finance officer"])
+            basis["finance_officer"] = people[trip["Employee ID"]]["Finance officer"]
         if old and old["status"] == "accepted" and old["revision"] == claim["revision"]:
             continue
         if old and old["status"] in ("proposed", "held"):

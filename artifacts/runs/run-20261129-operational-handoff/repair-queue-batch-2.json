@@ -1,0 +1,1991 @@
+[
+  {
+    "case_id": "claim:C08",
+    "subject_id": "C08",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "EMP-01",
+    "next_action": "Supply settled merchant payment proof",
+    "next_step_id": "claim:C08:r1:line:COST-08:merchant",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C08-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C08:r1:line:COST-08:merchant",
+        "subject_type": "claim",
+        "subject_id": "C08",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-08",
+        "source_ids": [
+          "initial-claims",
+          "receipts"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Settled merchant payment proof missing",
+        "missing_fact": "Settled merchant payment proof missing",
+        "owner": "EMP-01",
+        "next_action": "Supply settled merchant payment proof",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T08",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-08",
+          "receipt_id": "R-COST-08",
+          "currency": "EUR",
+          "claimed_amount": "120.00"
+        },
+        "claim_page": 8,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": false,
+          "receipt_id": "R-COST-08",
+          "receipt_page": 4,
+          "merchant_transaction_ids": [],
+          "paid_date": null
+        },
+        "issue_record_id": "claim-C08-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C08:r1:line:COST-08:merchant",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts"
+            ],
+            "references": {
+              "cost_id": "COST-08",
+              "claim_page": 8,
+              "issue_record_id": "claim-C08-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": false,
+                "receipt_id": "R-COST-08",
+                "receipt_page": 4,
+                "merchant_transaction_ids": [],
+                "paid_date": null
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 8
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C09",
+    "subject_id": "C09",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "EMP-01",
+    "next_action": "Provide revised trip evidence.",
+    "next_step_id": "claim:C09:r1:return:D-C09-1-claim-budget_owner-1",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C09-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C09:r1:return:D-C09-1-claim-budget_owner-1",
+        "subject_type": "claim",
+        "subject_id": "C09",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Please supply the revised trip evidence.",
+        "missing_fact": "Provide revised trip evidence.",
+        "owner": "EMP-01",
+        "next_action": "Provide revised trip evidence.",
+        "decision_id": "D-C09-1-claim-budget_owner-1",
+        "required_role": "budget_owner",
+        "status": "open",
+        "issue_record_id": "claim-C09-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C09:r1:return:D-C09-1-claim-budget_owner-1",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "decision_id": "D-C09-1-claim-budget_owner-1",
+              "required_role": "budget_owner",
+              "issue_record_id": "claim-C09-r1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 9
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C10",
+    "subject_id": "C10",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Obtain a scoped Finance eligibility exception or document the hold",
+    "next_step_id": "claim:C10:r1:line:COST-10:permit",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C10-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C10:r1:line:COST-10:permit",
+        "subject_type": "claim",
+        "subject_id": "C10",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-10",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates",
+          "registers"
+        ],
+        "reason": "Permit approval occurred after the first commitment",
+        "missing_fact": "Permit approval occurred after the first commitment",
+        "owner": "FIN-01",
+        "next_action": "Obtain a scoped Finance eligibility exception or document the hold",
+        "status": "open",
+        "permit_id": "P10",
+        "permit_finding": "late_permit",
+        "cost_basis": {
+          "trip_id": "T10",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-10",
+          "receipt_id": "R-COST-10",
+          "currency": "EUR",
+          "claimed_amount": "90.00"
+        },
+        "claim_page": 10,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-10",
+          "receipt_page": 5,
+          "merchant_transaction_ids": [
+            "M-COST-10"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C10-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C10:r1:line:COST-10:permit",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-10",
+              "claim_page": 10,
+              "issue_record_id": "claim-C10-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-10",
+                "receipt_page": 5,
+                "merchant_transaction_ids": [
+                  "M-COST-10"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 10
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C112",
+    "subject_id": "C112",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+    "next_step_id": "claim:C112:r1:line:COST-112-1:late-filing",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C112-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C112:r1:line:COST-112-1:late-filing",
+        "subject_type": "claim",
+        "subject_id": "C112",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-112-1",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Late filing requires version-bound Finance exception",
+        "missing_fact": "Late filing requires version-bound Finance exception",
+        "owner": "FIN-01",
+        "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T112",
+          "trip_revision": 1,
+          "claimant_id": "EMP-03",
+          "cost_id": "COST-112-1",
+          "receipt_id": "R-COST-112-1",
+          "currency": "EUR",
+          "claimed_amount": "25.00"
+        },
+        "claim_page": 111,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-112-1",
+          "receipt_page": 94,
+          "merchant_transaction_ids": [
+            "M-COST-112-1"
+          ],
+          "paid_date": "2026-08-30"
+        },
+        "issue_record_id": "claim-C112-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C112:r1:line:COST-112-1:late-filing",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-112-1",
+              "claim_page": 111,
+              "issue_record_id": "claim-C112-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-112-1",
+                "receipt_page": 94,
+                "merchant_transaction_ids": [
+                  "M-COST-112-1"
+                ],
+                "paid_date": "2026-08-30"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 111
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C113",
+    "subject_id": "C113",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "EMP-03",
+    "next_action": "Provide a valid submission after employee payment",
+    "next_step_id": "claim:C113:r1:line:COST-113-1:filing",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C113-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C113:r1:line:COST-113-1:filing",
+        "subject_type": "claim",
+        "subject_id": "C113",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-113-1",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Cost was submitted before employee payment",
+        "missing_fact": "Cost was submitted before employee payment",
+        "owner": "EMP-03",
+        "next_action": "Provide a valid submission after employee payment",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T113",
+          "trip_revision": 1,
+          "claimant_id": "EMP-03",
+          "cost_id": "COST-113-1",
+          "receipt_id": "R-COST-113-1",
+          "currency": "EUR",
+          "claimed_amount": "25.00"
+        },
+        "claim_page": 112,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-113-1",
+          "receipt_page": 95,
+          "merchant_transaction_ids": [
+            "M-COST-113-1"
+          ],
+          "paid_date": "2026-09-02"
+        },
+        "issue_record_id": "claim-C113-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C113:r1:line:COST-113-1:filing",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-113-1",
+              "claim_page": 112,
+              "issue_record_id": "claim-C113-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-113-1",
+                "receipt_page": 95,
+                "merchant_transaction_ids": [
+                  "M-COST-113-1"
+                ],
+                "paid_date": "2026-09-02"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 112
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C114",
+    "subject_id": "C114",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "EMP-03",
+    "next_action": "Supply settled merchant payment proof",
+    "next_step_id": "claim:C114:r1:line:COST-114-2:merchant",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C114-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C114:r1:line:COST-114-2:merchant",
+        "subject_type": "claim",
+        "subject_id": "C114",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-114-2",
+        "source_ids": [
+          "initial-claims",
+          "receipts"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Settled merchant payment proof missing",
+        "missing_fact": "Settled merchant payment proof missing",
+        "owner": "EMP-03",
+        "next_action": "Supply settled merchant payment proof",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T114",
+          "trip_revision": 1,
+          "claimant_id": "EMP-03",
+          "cost_id": "COST-114-2",
+          "receipt_id": "R-COST-114-2",
+          "currency": "EUR",
+          "claimed_amount": "15.00"
+        },
+        "claim_page": 113,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": false,
+          "receipt_id": "R-COST-114-2",
+          "receipt_page": 96,
+          "merchant_transaction_ids": [],
+          "paid_date": null
+        },
+        "issue_record_id": "claim-C114-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C114:r1:line:COST-114-2:merchant",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts"
+            ],
+            "references": {
+              "cost_id": "COST-114-2",
+              "claim_page": 113,
+              "issue_record_id": "claim-C114-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": false,
+                "receipt_id": "R-COST-114-2",
+                "receipt_page": 96,
+                "merchant_transaction_ids": [],
+                "paid_date": null
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 113
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C116",
+    "subject_id": "C116",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Confirm the applicable cap for the destination, category, currency and paid date",
+    "next_step_id": "claim:C116:r1:line:COST-116-1:cap",
+    "open_step_count": 2,
+    "issue_record_ids": [
+      "claim-C116-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C116:r1:line:COST-116-1:cap",
+        "subject_type": "claim",
+        "subject_id": "C116",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-116-1",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Applicable cap or positive documented units missing",
+        "missing_fact": "Applicable cap or positive documented units missing",
+        "owner": "FIN-01",
+        "next_action": "Confirm the applicable cap for the destination, category, currency and paid date",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T116",
+          "trip_revision": 1,
+          "claimant_id": "EMP-03",
+          "cost_id": "COST-116-1",
+          "receipt_id": "R-COST-116-1",
+          "currency": "USD",
+          "claimed_amount": "50.00"
+        },
+        "claim_page": 115,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-116-1",
+          "receipt_page": 97,
+          "merchant_transaction_ids": [
+            "M-COST-116-1"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C116-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C116:r1:line:COST-116-1:cap",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-116-1",
+              "claim_page": 115,
+              "issue_record_id": "claim-C116-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-116-1",
+                "receipt_page": 97,
+                "merchant_transaction_ids": [
+                  "M-COST-116-1"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 115
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      },
+      {
+        "item_id": "claim:C116:r1:line:COST-116-2:fx",
+        "subject_type": "claim",
+        "subject_id": "C116",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-116-2",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Exact Finance FX rate for employee payment date missing",
+        "missing_fact": "Exact Finance FX rate for employee payment date missing",
+        "owner": "FIN-01",
+        "next_action": "Supply the exact Finance rate on the employee payment date",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T116",
+          "trip_revision": 1,
+          "claimant_id": "EMP-03",
+          "cost_id": "COST-116-2",
+          "receipt_id": "R-COST-116-2",
+          "currency": "GBP",
+          "claimed_amount": "10.00"
+        },
+        "claim_page": 115,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-116-2",
+          "receipt_page": 98,
+          "merchant_transaction_ids": [
+            "M-COST-116-2"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C116-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C116:r1:line:COST-116-2:fx",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-116-2",
+              "claim_page": 115,
+              "issue_record_id": "claim-C116-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-116-2",
+                "receipt_page": 98,
+                "merchant_transaction_ids": [
+                  "M-COST-116-2"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 115
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C117",
+    "subject_id": "C117",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+    "next_step_id": "claim:C117:r1:line:COST-117-1:category",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C117-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C117:r1:line:COST-117-1:category",
+        "subject_type": "claim",
+        "subject_id": "C117",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-117-1",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Unknown category entertainment; Finance disposition needed",
+        "missing_fact": "Unknown category entertainment; Finance disposition needed",
+        "owner": "FIN-01",
+        "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T117",
+          "trip_revision": 1,
+          "claimant_id": "EMP-03",
+          "cost_id": "COST-117-1",
+          "receipt_id": "R-COST-117-1",
+          "currency": "EUR",
+          "claimed_amount": "10.00"
+        },
+        "claim_page": 116,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-117-1",
+          "receipt_page": 98,
+          "merchant_transaction_ids": [
+            "M-COST-117-1"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C117-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C117:r1:line:COST-117-1:category",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-117-1",
+              "claim_page": 116,
+              "issue_record_id": "claim-C117-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-117-1",
+                "receipt_page": 98,
+                "merchant_transaction_ids": [
+                  "M-COST-117-1"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 116
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C119",
+    "subject_id": "C119",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "DIR-01",
+    "next_action": "Obtain current director decision",
+    "next_step_id": "claim:C119:r1:approval:director",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C119-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C119:r1:approval:director",
+        "subject_type": "claim",
+        "subject_id": "C119",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Current director approval missing",
+        "missing_fact": "Approved director decision for claim revision 1",
+        "owner": "DIR-01",
+        "next_action": "Obtain current director decision",
+        "required_role": "director",
+        "status": "open",
+        "issue_record_id": "claim-C119-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C119:r1:approval:director",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "required_role": "director",
+              "issue_record_id": "claim-C119-r1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 118
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C12",
+    "subject_id": "C12",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+    "next_step_id": "claim:C12:r1:line:COST-12:late-filing",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C12-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C12:r1:line:COST-12:late-filing",
+        "subject_type": "claim",
+        "subject_id": "C12",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-12",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Late filing requires version-bound Finance exception",
+        "missing_fact": "Late filing requires version-bound Finance exception",
+        "owner": "FIN-01",
+        "next_action": "Obtain a Finance eligibility disposition for this claim revision and cost",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T12",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-12",
+          "receipt_id": "R-COST-12",
+          "currency": "EUR",
+          "claimed_amount": "70.00"
+        },
+        "claim_page": 12,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-12",
+          "receipt_page": 6,
+          "merchant_transaction_ids": [
+            "M-COST-12"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C12-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C12:r1:line:COST-12:late-filing",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-12",
+              "claim_page": 12,
+              "issue_record_id": "claim-C12-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-12",
+                "receipt_page": 6,
+                "merchant_transaction_ids": [
+                  "M-COST-12"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 12
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C121",
+    "subject_id": "C121",
+    "revision": 1,
+    "cancellation_ids": [
+      "TC121"
+    ],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Provide Finance disposition for COST-121 under TC121",
+    "next_step_id": "cancellation:TC121:cancellation-TC121-costs",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "cancellation-TC121-costs"
+    ],
+    "steps": [
+      {
+        "item_id": "cancellation:TC121:cancellation-TC121-costs",
+        "subject_type": "permit",
+        "subject_id": "P121",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "cancellation_event_ids": [
+          "TC121-requested",
+          "TC121-confirmed"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Reconcile the original costs, current authority and admitted Finance activity",
+        "missing_fact": "Finance disposition for affected costs",
+        "owner": "FIN-01",
+        "next_action": "Provide Finance disposition for COST-121 under TC121",
+        "status": "open",
+        "issue_record_id": "cancellation-TC121-costs",
+        "operational_handoff": "case-actions-v1",
+        "cancellation_id": "TC121",
+        "cost_id": "COST-121",
+        "claim_page": 120,
+        "cost_basis": {
+          "trip_id": "T121",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-121",
+          "receipt_id": "R-COST-121",
+          "currency": "EUR",
+          "claimed_amount": "30.00"
+        },
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "cancellation:TC121:cancellation-TC121-costs",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "cancellation_id": "TC121",
+              "cancellation_event_ids": [
+                "TC121-requested"
+              ],
+              "issue_record_id": "cancellation-TC121-costs"
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          },
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "cancellation:TC121:cancellation-TC121-costs",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-121",
+              "claim_page": 120,
+              "cancellation_id": "TC121",
+              "cancellation_event_ids": [
+                "TC121-requested",
+                "TC121-confirmed"
+              ],
+              "issue_record_id": "cancellation-TC121-costs"
+            },
+            "status_before": "open",
+            "status_after": "open",
+            "transition": "updated"
+          }
+        ]
+      },
+      {
+        "item_id": "cancellation:TC121:confirmation",
+        "subject_type": "permit",
+        "subject_id": "P121",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "status": "completed",
+        "cancellation_id": "TC121",
+        "initiation_id": "TC121-requested",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "owner": "SUP-01",
+        "reason": "Employee requested cancellation",
+        "missing_fact": "Directory supervisor confirmation",
+        "next_action": "Verify the supervisor confirmation against this initiation and target",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "cancellation:TC121:confirmation",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "initiation_id": "TC121-requested",
+              "cancellation_id": "TC121"
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          },
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "cancellation:TC121:confirmation",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "initiation_id": "TC121-requested",
+              "cancellation_id": "TC121"
+            },
+            "status_before": "open",
+            "status_after": "completed",
+            "transition": "completed",
+            "evidence": [
+              {
+                "source_id": "registers",
+                "reference": "TC121-confirmed",
+                "initiation": "TC121-requested",
+                "actor": "SUP-01"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source_id": "registers",
+            "reference": "TC121-confirmed",
+            "initiation": "TC121-requested",
+            "actor": "SUP-01"
+          }
+        ],
+        "ended_in": "batch-2"
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C17",
+    "subject_id": "C17",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Authorize a retry or provide a Finance disposition",
+    "next_step_id": "issue:finance-F-C17-1",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "finance-F-C17-1"
+    ],
+    "steps": [
+      {
+        "item_id": "issue:finance-F-C17-1",
+        "issue_record_id": "finance-F-C17-1",
+        "subject_type": "claim",
+        "subject_id": "C17",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Payment attempt failed",
+        "missing_fact": "Authorize a retry or provide a Finance disposition",
+        "owner": "FIN-01",
+        "next_action": "Authorize a retry or provide a Finance disposition",
+        "status": "open",
+        "operational_handoff": "case-actions-v1",
+        "request_id": "REQ-C17",
+        "origin_event_id": "F-C17-1",
+        "finance_action": "retry_authorized",
+        "opened_in": "batch-2",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "issue:finance-F-C17-1",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "request_id": "REQ-C17",
+              "origin_event_id": "F-C17-1",
+              "issue_record_id": "finance-F-C17-1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 17
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C18",
+    "subject_id": "C18",
+    "revision": 1,
+    "cancellation_ids": [
+      "TC018"
+    ],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Provide Finance disposition for COST-18 under TC018",
+    "next_step_id": "cancellation:TC018:cancellation-TC018-costs",
+    "open_step_count": 2,
+    "issue_record_ids": [
+      "cancellation-TC018-costs",
+      "finance-F-C18-1"
+    ],
+    "steps": [
+      {
+        "item_id": "cancellation:TC018:cancellation-TC018-costs",
+        "subject_type": "trip",
+        "subject_id": "T18",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "cancellation_event_ids": [
+          "TC018-requested",
+          "TC018-confirmed"
+        ],
+        "expected_source_ids": [
+          "claim-updates"
+        ],
+        "reason": "Reconcile the original costs, current authority and admitted Finance activity",
+        "missing_fact": "Finance disposition for affected costs",
+        "owner": "FIN-01",
+        "next_action": "Provide Finance disposition for COST-18 under TC018",
+        "status": "open",
+        "issue_record_id": "cancellation-TC018-costs",
+        "operational_handoff": "case-actions-v1",
+        "cancellation_id": "TC018",
+        "cost_id": "COST-18",
+        "claim_page": 18,
+        "cost_basis": {
+          "trip_id": "T18",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-18",
+          "receipt_id": "R-COST-18",
+          "currency": "EUR",
+          "claimed_amount": "100.00"
+        },
+        "opened_in": "batch-2",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "cancellation:TC018:cancellation-TC018-costs",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-18",
+              "claim_page": 18,
+              "cancellation_id": "TC018",
+              "cancellation_event_ids": [
+                "TC018-requested",
+                "TC018-confirmed"
+              ],
+              "issue_record_id": "cancellation-TC018-costs"
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      },
+      {
+        "item_id": "issue:finance-F-C18-1",
+        "issue_record_id": "finance-F-C18-1",
+        "subject_type": "claim",
+        "subject_id": "C18",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Finance cancellation is pending",
+        "missing_fact": "Confirm cancellation or actual payment status before replacement or closure",
+        "owner": "FIN-01",
+        "next_action": "Confirm cancellation or actual payment status before replacement or closure",
+        "status": "open",
+        "operational_handoff": "case-actions-v1",
+        "request_id": "REQ-C18",
+        "origin_event_id": "F-C18-1",
+        "finance_action": "cancelled",
+        "opened_in": "batch-2",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "issue:finance-F-C18-1",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "request_id": "REQ-C18",
+              "origin_event_id": "F-C18-1",
+              "issue_record_id": "finance-F-C18-1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 18
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C20",
+    "subject_id": "C20",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Verify a refund linked to the excess payment on REQ-C20",
+    "next_step_id": "issue:finance-C20-overpayment:REQ-C20:refund",
+    "open_step_count": 2,
+    "issue_record_ids": [
+      "finance-C20-overpayment"
+    ],
+    "steps": [
+      {
+        "item_id": "issue:finance-C20-overpayment",
+        "issue_record_id": "finance-C20-overpayment",
+        "subject_type": "claim",
+        "subject_id": "C20",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Confirmed payment exceeds supported obligation",
+        "missing_fact": "Confirm linked refund and explicit Finance resolution",
+        "owner": "FIN-01",
+        "next_action": "Provide Finance resolution for REQ-C20",
+        "status": "open",
+        "operational_handoff": "case-actions-v1",
+        "request_id": "REQ-C20",
+        "finance_action": "resolution",
+        "opened_in": "batch-2",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "issue:finance-C20-overpayment",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "request_id": "REQ-C20",
+              "issue_record_id": "finance-C20-overpayment",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 20
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      },
+      {
+        "item_id": "issue:finance-C20-overpayment:REQ-C20:refund",
+        "issue_record_id": "finance-C20-overpayment",
+        "subject_type": "claim",
+        "subject_id": "C20",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Confirmed payment exceeds supported obligation",
+        "missing_fact": "Verify a refund linked to the excess payment on REQ-C20",
+        "owner": "FIN-01",
+        "next_action": "Verify a refund linked to the excess payment on REQ-C20",
+        "status": "open",
+        "operational_handoff": "case-actions-v1",
+        "request_id": "REQ-C20",
+        "finance_action": "refund",
+        "request_revision": 1,
+        "refund_basis": {
+          "excess_cents": 1000,
+          "transfer_ids": [
+            "F-C20-1"
+          ],
+          "previous_refunds": []
+        },
+        "opened_in": "batch-2",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-2",
+            "item_id": "issue:finance-C20-overpayment:REQ-C20:refund",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "request_id": "REQ-C20",
+              "request_revision": 1,
+              "issue_record_id": "finance-C20-overpayment",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 20
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C21",
+    "subject_id": "C21",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "LEAD-01",
+    "next_action": "Obtain funding decision.",
+    "next_step_id": "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C21-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+        "subject_type": "claim",
+        "subject_id": "C21",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Budget owner requests a funding review before committing.",
+        "missing_fact": "Obtain funding decision.",
+        "owner": "LEAD-01",
+        "next_action": "Obtain funding decision.",
+        "decision_id": "D-C21-1-claim-budget_owner-1",
+        "required_role": "budget_owner",
+        "status": "open",
+        "issue_record_id": "claim-C21-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C21:r1:return:D-C21-1-claim-budget_owner-1",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "decision_id": "D-C21-1-claim-budget_owner-1",
+              "required_role": "budget_owner",
+              "issue_record_id": "claim-C21-r1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 21
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C22",
+    "subject_id": "C22",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Supply the exact Finance rate on the employee payment date",
+    "next_step_id": "claim:C22:r1:line:COST-22:fx",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C22-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C22:r1:line:COST-22:fx",
+        "subject_type": "claim",
+        "subject_id": "C22",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-22",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Exact Finance FX rate for employee payment date missing",
+        "missing_fact": "Exact Finance FX rate for employee payment date missing",
+        "owner": "FIN-01",
+        "next_action": "Supply the exact Finance rate on the employee payment date",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T22",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-22",
+          "receipt_id": "R-COST-22",
+          "currency": "GBP",
+          "claimed_amount": "45.00"
+        },
+        "claim_page": 22,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-22",
+          "receipt_page": 11,
+          "merchant_transaction_ids": [
+            "M-COST-22"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C22-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C22:r1:line:COST-22:fx",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-22",
+              "claim_page": 22,
+              "issue_record_id": "claim-C22-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-22",
+                "receipt_page": 11,
+                "merchant_transaction_ids": [
+                  "M-COST-22"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 22
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C23",
+    "subject_id": "C23",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Confirm the applicable cap for the destination, category, currency and paid date",
+    "next_step_id": "claim:C23:r1:line:COST-23:cap",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C23-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C23:r1:line:COST-23:cap",
+        "subject_type": "claim",
+        "subject_id": "C23",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-23",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Applicable cap or positive documented units missing",
+        "missing_fact": "Applicable cap or positive documented units missing",
+        "owner": "FIN-01",
+        "next_action": "Confirm the applicable cap for the destination, category, currency and paid date",
+        "status": "open",
+        "cost_basis": {
+          "trip_id": "T23",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-23",
+          "receipt_id": "R-COST-23",
+          "currency": "EUR",
+          "claimed_amount": "170.00"
+        },
+        "claim_page": 23,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-23",
+          "receipt_page": 12,
+          "merchant_transaction_ids": [
+            "M-COST-23"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C23-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C23:r1:line:COST-23:cap",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-23",
+              "claim_page": 23,
+              "issue_record_id": "claim-C23-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-23",
+                "receipt_page": 12,
+                "merchant_transaction_ids": [
+                  "M-COST-23"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 23
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C25",
+    "subject_id": "C25",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "FIN-01",
+    "next_action": "Obtain a scoped Finance eligibility exception or document the hold",
+    "next_step_id": "claim:C25:r1:line:COST-25:permit",
+    "open_step_count": 1,
+    "issue_record_ids": [
+      "claim-C25-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C25:r1:line:COST-25:permit",
+        "subject_type": "claim",
+        "subject_id": "C25",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "cost_id": "COST-25",
+        "source_ids": [
+          "initial-claims",
+          "receipts",
+          "registers"
+        ],
+        "expected_source_ids": [
+          "claim-updates",
+          "registers"
+        ],
+        "reason": "Permit approval missing or invalid",
+        "missing_fact": "Permit approval missing or invalid",
+        "owner": "FIN-01",
+        "next_action": "Obtain a scoped Finance eligibility exception or document the hold",
+        "status": "open",
+        "permit_id": "P25",
+        "permit_finding": "permit_unapproved",
+        "cost_basis": {
+          "trip_id": "T25",
+          "trip_revision": 1,
+          "claimant_id": "EMP-01",
+          "cost_id": "COST-25",
+          "receipt_id": "R-COST-25",
+          "currency": "EUR",
+          "claimed_amount": "100.00"
+        },
+        "claim_page": 24,
+        "evidence_proof": {
+          "receipt": true,
+          "merchant": true,
+          "receipt_id": "R-COST-25",
+          "receipt_page": 14,
+          "merchant_transaction_ids": [
+            "M-COST-25"
+          ],
+          "paid_date": "2026-09-01"
+        },
+        "issue_record_id": "claim-C25-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C25:r1:line:COST-25:permit",
+            "revision": 1,
+            "source_ids": [
+              "initial-claims",
+              "receipts",
+              "registers"
+            ],
+            "references": {
+              "cost_id": "COST-25",
+              "claim_page": 24,
+              "issue_record_id": "claim-C25-r1",
+              "evidence_proof": {
+                "receipt": true,
+                "merchant": true,
+                "receipt_id": "R-COST-25",
+                "receipt_page": 14,
+                "merchant_transaction_ids": [
+                  "M-COST-25"
+                ],
+                "paid_date": "2026-09-01"
+              },
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 24
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "claim:C26",
+    "subject_id": "C26",
+    "revision": 1,
+    "cancellation_ids": [],
+    "run_id": "run-20261129-operational-handoff",
+    "batch_id": "batch-2",
+    "status": "open",
+    "next_owner": "ADMIN-01",
+    "next_action": "Obtain current administration decision",
+    "next_step_id": "claim:C26:r1:approval:administration",
+    "open_step_count": 3,
+    "issue_record_ids": [
+      "claim-C26-r1"
+    ],
+    "steps": [
+      {
+        "item_id": "claim:C26:r1:approval:administration",
+        "subject_type": "claim",
+        "subject_id": "C26",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Current administration approval missing",
+        "missing_fact": "Approved administration decision for claim revision 1",
+        "owner": "ADMIN-01",
+        "next_action": "Obtain current administration decision",
+        "required_role": "administration",
+        "status": "open",
+        "issue_record_id": "claim-C26-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C26:r1:approval:administration",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "required_role": "administration",
+              "issue_record_id": "claim-C26-r1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 25
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      },
+      {
+        "item_id": "claim:C26:r1:approval:budget_owner",
+        "subject_type": "claim",
+        "subject_id": "C26",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Current budget owner approval missing",
+        "missing_fact": "Approved budget owner decision for claim revision 1",
+        "owner": "LEAD-01",
+        "next_action": "Obtain current budget owner decision",
+        "required_role": "budget_owner",
+        "status": "open",
+        "issue_record_id": "claim-C26-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C26:r1:approval:budget_owner",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "required_role": "budget_owner",
+              "issue_record_id": "claim-C26-r1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 25
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      },
+      {
+        "item_id": "claim:C26:r1:approval:supervisor",
+        "subject_type": "claim",
+        "subject_id": "C26",
+        "revision": 1,
+        "run_id": "run-20261129-operational-handoff",
+        "batch_id": "batch-2",
+        "source_ids": [
+          "registers"
+        ],
+        "expected_source_ids": [
+          "registers"
+        ],
+        "reason": "Current supervisor approval missing",
+        "missing_fact": "Approved supervisor decision for claim revision 1",
+        "owner": "SUP-01",
+        "next_action": "Obtain current supervisor decision",
+        "required_role": "supervisor",
+        "status": "open",
+        "issue_record_id": "claim-C26-r1",
+        "operational_handoff": "case-actions-v1",
+        "opened_in": "batch-1",
+        "transition_history": [
+          {
+            "run_id": "run-20261129-operational-handoff",
+            "batch_id": "batch-1",
+            "item_id": "claim:C26:r1:approval:supervisor",
+            "revision": 1,
+            "source_ids": [
+              "registers"
+            ],
+            "references": {
+              "required_role": "supervisor",
+              "issue_record_id": "claim-C26-r1",
+              "claim_source": {
+                "source_id": "initial-claims",
+                "page": 25
+              }
+            },
+            "status_before": null,
+            "status_after": "open",
+            "transition": "opened"
+          }
+        ]
+      }
+    ]
+  }
+]

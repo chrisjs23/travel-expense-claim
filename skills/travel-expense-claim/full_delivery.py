@@ -3,14 +3,18 @@
 import argparse
 import hashlib
 import json
+import os
 from collections import Counter
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from claims_csv import render_claims
 from case_queue import advance_cases
+from event_history import visible_registers
+from revision_review import canonical_claim_decisions
 from receipts import load_receipts
 from handoff_money import handoff_totals
-from repair_queue import apply_evidence, build_queue
+from queue_run import _queue, _confirmed_responses, verify_case_actions
 from updates import read_updates
 from snapshot_chain import business_layout, check_prefix, file_link
 from workbook import load_registers
@@ -24,110 +28,23 @@ def _json(value):
 
 def _seal(path, content):
     if path.exists():
-        if path.read_bytes() != content:
+        if path.is_symlink() or path.read_bytes() != content:
             raise ValueError(f"Sealed output differs: {path}; create a linked new run")
         return
-    with path.open("xb") as file:
-        file.write(content)
-
-
-def _queue(snapshot, sheets, receipts):
-    trips = {x["Trip reference"]: x for x in sheets["Trips"]}
-    people = {x["Employee ID"]: x for x in sheets["People"]}
-    merchant = {x["Expense reference"] for x in sheets["Merchant payments"]
-                if x["Payment status"] == "settled"}
-    actors = {}
-    for claim in snapshot["claims"]:
-        person = people[trips[claim["trip_id"]]["Employee ID"]]
-        actors[claim["claim_id"]] = dict(employee=person["Employee ID"],
-                                         finance=person["Finance officer"],
-                                         budget_owner=person["Budget owner"], supervisor=person["Supervisor"],
-                                         director=person["Director"],
-                                         administration=person["Administration reviewer"])
-    facts = {line["cost_id"]: dict(receipt=line["cost_id"] in receipts,
-                                   merchant=line["cost_id"] in merchant)
-             for claim in snapshot["claims"] for line in claim["lines"]}
-    queue = build_queue(snapshot, actors, facts)
-    for c in snapshot["travel_cancellations"]:
-        if c["status"] != "requested":
-            continue
-        target = c["target_type"]
-        queue.append(dict(item_id=f"cancellation:{c['cancellation_id']}:confirmation",
-                          subject_type=target, subject_id=c[f"{target}_id"], revision=c[f"{target}_revision"],
-                          run_id=snapshot["run_id"], batch_id=snapshot["batch_id"], status="open",
-                          cancellation_id=c["cancellation_id"], initiation_id=c["admitted_cancellation_event_ids"][0],
-                          source_ids=["registers"], expected_source_ids=["registers"], owner=c["next_owner"],
-                          reason="Employee requested cancellation", missing_fact="Directory supervisor confirmation",
-                          next_action="Verify the supervisor confirmation against this initiation and target"))
-    claim_by_id = {x["claim_id"]: x for x in snapshot["claims"]}
-    for issue in snapshot["issues"]:
-        issue_id = issue["record_id"]
-        if issue_id.startswith("claim-"):
-            claim = next((x for x in snapshot["claims"]
-                          if issue_id == f"claim-{x['claim_id']}-r{x['revision']}"), None)
-            items = [x for x in queue if claim and x["subject_type"] == "claim"
-                     and x["subject_id"] == claim["claim_id"] and x["revision"] == claim["revision"]]
-            if items:
-                for item in items:
-                    item["issue_record_id"] = issue_id
-                continue
-        cancellation_item = next((x for x in queue if x["item_id"].startswith("cancellation:")
-                                  and x["item_id"].endswith(":" + issue_id)), None)
-        if cancellation_item:
-            cancellation_item["issue_record_id"] = issue_id
-            continue
-        claim = claim_by_id.get(issue.get("claim_id")) or next(
-            (x for key, x in claim_by_id.items() if key in issue_id.split("-")), None)
-        owner = issue["owner"]
-        if claim and owner == "Finance":
-            owner = actors[claim["claim_id"]]["finance"]
-        queue.append(dict(item_id=f"issue:{issue_id}", issue_record_id=issue_id, subject_type="claim" if claim else "issue",
-                          subject_id=claim["claim_id"] if claim else issue_id,
-                          revision=claim["revision"] if claim else None,
-                          run_id=snapshot["run_id"], batch_id=snapshot["batch_id"],
-                          source_ids=["registers"], expected_source_ids=["registers"],
-                          reason=issue["reason"], missing_fact=issue["resolution_needed"],
-                          owner=owner, next_action=issue["resolution_needed"], status="open"))
-    if len({x["item_id"] for x in queue}) != len(queue):
-        raise ValueError("Duplicate queue item identity")
-    if not all(x["owner"] for x in queue):
-        raise ValueError("Queue item has no owner")
-    return queue
-
-
-def _confirmed_responses(previous, snapshot, sheets):
-    """Apply an admitted workbook confirmation to the exact prior queue item."""
-    processes = {c["cancellation_id"]: c for c in snapshot["travel_cancellations"]}
-    rows = [r for r in sheets["Travel cancellations"]
-            if r["Arrival batch"] == int(snapshot["batch_id"].split("-")[1]) and r["Action"] == "confirmed"]
-    result = []
-    for item in previous:
-        if "initiation_id" not in item:
-            continue
-        c = processes.get(item["cancellation_id"])
-        if not c or c["status"] != "confirmed":
-            continue
-        for row in rows:
-            event_id = row["Cancellation activity reference"]
-            if event_id not in c["admitted_cancellation_event_ids"]:
-                continue
-            def matches(record, original):
-                target = original["subject_type"].title()
-                return (row["Cancellation reference"] == original["cancellation_id"]
-                        and row["Initiation activity reference"] == original["initiation_id"]
-                        and row["Acting employee or supervisor"] == original["owner"]
-                        and row["Cancelled subject"] == original["subject_type"]
-                        and row[f"{target} reference"] == original["subject_id"]
-                        and row[f"{target} revision"] == original["revision"]
-                        and record["event_id"] == event_id)
-            evidence = dict(item_id=item["item_id"], subject_id=item["subject_id"], revision=item["revision"],
-                            source_id="registers", event_id=event_id, verified=True)
-            closed, = apply_evidence([item], evidence, validator=matches)
-            result.append(dict(item_id=closed["item_id"], status=closed["status"], source_id="registers",
-                               event_id=event_id, cancellation_id=c["cancellation_id"],
-                               financial_status=c["financial_status"]))
-            break
-    return result
+    # Publish a complete file exclusively, including when two operators retry together.
+    temporary = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
+    try:
+        with temporary as file:
+            file.write(content)
+            file.flush()
+            os.fsync(file.fileno())
+        try:
+            os.link(temporary.name, path)
+        except FileExistsError:
+            if path.is_symlink() or path.read_bytes() != content:
+                raise ValueError(f"Sealed output differs: {path}; create a linked new run")
+    finally:
+        Path(temporary.name).unlink(missing_ok=True)
 
 
 def _report(run, snapshots, queues, history, sheets, registers, receipts):
@@ -142,6 +59,8 @@ def _report(run, snapshots, queues, history, sheets, registers, receipts):
         if origin.get("mode") != "offline-replay" or not origin.get("source_run"):
             raise ValueError("Replay provenance is incomplete")
         provenance = f"Offline replay of `{origin['source_run']}`. [Replay record](replay.json)."
+        if "implementation_revision" in origin:
+            provenance += f" Implementation revision `{origin['implementation_revision']}`."
         if origin.get("errata") == "replay-errata.json":
             provenance += " [Historical replay correction](replay-errata.json)."
     elif (run / "capture-gaps.json").is_file():
@@ -159,21 +78,36 @@ def _report(run, snapshots, queues, history, sheets, registers, receipts):
              f"Batch `{final['batch_id']}` includes {len(final['claims'])} claims. "
              + ", ".join(f"{value} {key}" for key, value in sorted(counts.items())) + ".", "",
              "| Measure | EUR |", "| --- | ---: |"]
-    for label, key in (("Current authorized entitlement", "authorized_cents"),
+    if final.get("operational_handoff") == "case-actions-v1":
+        for label, key in (("Payable authorized balances", "payable_cents"),
+                           ("Known held entitlement", "known_held_cents"),
+                           ("Supported lines within unknown claim totals", "supported_within_unknown_cents"),
+                           ("Total confirmed net cash", "total_cash_cents"),
+                           ("Cash reconciled to current authorization", "reconciled_cash_cents"),
+                           ("Unreconciled confirmed cash", "unreconciled_cash_cents"),
+                           ("Outstanding accepted commitments", "outstanding_accepted_cents"),
+                           ("Available budget", "available_budget_cents")):
+            lines.append(f"| {label} | {eur(totals[key])} |")
+        lines.extend(["", f"{totals['unknown_claim_totals']} claims have unknown totals. "
+                      f"The [latest snapshot](batches/{final['batch_id']}.json) shows the expense lines and evidence. "
+                      "The [claims CSV](claims.csv) shows the claim totals."])
+    else:
+        for label, key in (("Current authorized entitlement", "authorized_cents"),
                        ("Confirmed net paid on currently authorized claims", "paid_cents"),
                        ("Authorized entitlement less corresponding net paid", "difference_cents"),
                        ("Confirmed net paid without current claim authority", "paid_without_current_authority_cents"),
                        ("Held estimates without current authority", "held_estimate_cents"),
                        ("Accepted commitments including settled requests", "accepted_cents")):
-        lines.append(f"| {label} | {eur(totals[key])} |")
-    lines.extend(["", f"Outstanding accepted requests: EUR {eur(totals['outstanding_accepted_cents'])}.",
+            lines.append(f"| {label} | {eur(totals[key])} |")
+        lines.extend(["", f"Outstanding accepted requests: EUR {eur(totals['outstanding_accepted_cents'])}.",
                   f"Total confirmed transfers less linked refunds across all claims: EUR "
                   f"{eur(totals['paid_cents'] + totals['paid_without_current_authority_cents'])}.",
                   f"Authorized entitlement less all confirmed net payments: EUR "
                   f"{eur(totals['difference_cents'] - totals['paid_without_current_authority_cents'])}.",
                   f"{sum(x['allowed_cents'] is None for x in final['claims'])} claims have unknown entitlement. "
                   "[Current claim rows](claims.csv)."])
-    if final.get("balance_basis") == "current-authorization":
+    if (final.get("operational_handoff") != "case-actions-v1"
+            and final.get("balance_basis") == "current-authorization"):
         unresolved = sum(c["balance_cents"] is None for c in final["claims"])
         lines.append(f"{unresolved} claims have a blank balance pending current authorization. "
                      "See Unresolved work for owners and next actions. Paid cents include transfers on earlier requests.")
@@ -189,17 +123,18 @@ def _report(run, snapshots, queues, history, sheets, registers, receipts):
     for r in totals["outstanding_requests"]:
         lines.append(f"- {r['request_id']} ({r['claim_id']}): EUR {eur(r['outstanding_cents'])} outstanding.")
     if final.get("repair_queue_view") == "cases":
-        lines.extend(_case_report(queues, history))
+        lines.extend(_case_report(queues, history, final.get("operational_handoff") == "case-actions-v1"))
     else:
         lines.extend(_item_report(snapshots, queues, history))
+    request_heading = "Linked requests" if final.get("cancellation_reconciliation") == "request-bound" else "Original requests"
     lines += [
               "", "## Cancellation processes", "",
-              "| Process | Target | Status | Financial status | Next owner | Original requests |",
+              f"| Process | Target | Status | Financial status | Next owner | {request_heading} |",
               "| --- | --- | --- | --- | --- | --- |"]
     for item in final["travel_cancellations"]:
         lines.append(f"| {item['cancellation_id']} | {item['target_type']} {item[item['target_type'] + '_id']} | "
                      f"{item['status']} | {item['financial_status']} | {item['next_owner'] or ''} | "
-                     f"{', '.join(item['original_request_ids'])} |")
+                     f"{', '.join(item.get('request_ids', item['original_request_ids']))} |")
     no_claim = [x["cancellation_id"] for x in final["travel_cancellations"] if not x["affected_claim_ids"]]
     unresolved = [x["cancellation_id"] for x in final["travel_cancellations"]
                   if x["financial_status"] == "unresolved"]
@@ -210,7 +145,13 @@ def _report(run, snapshots, queues, history, sheets, registers, receipts):
               "All five retained inputs are hash-bound in `sources.json`; each snapshot binds its predecessor. "
               "The final queue and report are local outputs. No booking, approval, request dispatch or "
               "money movement was performed.", ""]
-    if "http_last_modified" in registers:
+    if final.get("cancellation_reconciliation") == "request-bound":
+        interview_hash = "f024c002b08abba9d76d34220f8c42104b6867270138869980fca1979ead3aab"
+        lines.extend(["", "## Follow-up evidence", "",
+            "The Travel Administration lead identifies `DW-D-2` as the business workflow contract for version-bound review responsibilities and handoffs, including independent trip and permit cancellation.", "",
+            "The lead identifies Review packets in the Decisions workbook as the location for the reviewed EUR entitlement and its calculation basis. The retained workbook contains a `Reviewed estimate (EUR)` field for permit estimates. In the claim packets the field is blank, and the packet contains no separate claim entitlement or calculation basis. The reviewer-visible claim amount therefore remains unrecorded in the retained records. Decision evidence preserves the locally calculated entitlement separately from the null reviewer-visible amount.", "",
+            f"The answers are in the cumulative interview export at lines 275–295. [Interview transcript](../../../interviews/project-d-travel-expense-claim-20261129-0428.md), SHA-256 `{interview_hash}`. [Retained Decisions workbook](retained/registers.xlsx)."])
+    elif "http_last_modified" in registers:
         lines.extend(["", "## Review evidence to obtain", "",
             "Travel Administration and the operations lead own two source questions. "
             "The native claim packets identify costs and decisions. They do not give the numeric claim amount each "
@@ -283,23 +224,39 @@ def _item_report(snapshots, queues, history):
     return lines
 
 
-def _case_report(queues, history):
+def _case_report(queues, history, operational=False):
     lines = ["", "## Batch-linked changes", "",
              "| Batch | Open cases | Outstanding steps |", "| --- | ---: | ---: |"]
     for entry in history:
         batch = entry["batch_id"]
         lines.append(f"| [{batch}](repair-queue-{batch}.json) | {entry['open_case_count']} | {entry['open_step_count']} |")
     lines.extend(["", "[Case transitions and supporting records](repair-queue-history.json).", "",
+                  "| Batch | Repair case | Triggering records | Result |" if operational else
                   "| Batch | Repair case | Evidence received | Result |",
                   "| --- | --- | --- | --- |"])
-    for entry in history:
+    for queue, entry in zip(queues, history):
+        cases = {case["case_id"]: case for case in queue}
         for change in entry["case_changes"]:
             results = change["step_results"]
-            if not results:
-                continue
             refs = dict.fromkeys(f"{e.get('source_id', 'snapshot')} {e['reference']}"
                                  for step in results for e in step["evidence"])
             actions = Counter(s["status"] for s in results)
+            if operational and entry["batch_id"] != "batch-1":
+                opened = set(change["opened_step_ids"])
+                carried = set(change.get("carried_step_ids", []))
+                for step in cases.get(change["case_id"], {}).get("steps", []):
+                    if step["item_id"] not in opened | carried:
+                        continue
+                    actions["opened" if step["item_id"] in opened else "carried"] += 1
+                    source = step["transition_history"][-1]["references"].get("claim_source")
+                    if source:
+                        refs[f"{source['source_id']} page-{source['page']}"] = None
+                    identifiers = step.get("late_transfer_ids") or step.get("cancellation_event_ids") or [
+                        step.get("origin_event_id") or step.get("decision_id") or step.get("acceptance_id") or step.get("request_id")
+                        or step.get("cost_id") or step.get("issue_record_id") or step["item_id"]]
+                    refs.update(dict.fromkeys(identifiers))
+            if not actions:
+                continue
             outcome = ", ".join(f"{v} {k}" for k, v in actions.items())
             next_action = (f"{change['next_owner']} next. {change['next_action']}" if change["next_owner"]
                            else "Repair case closed")
@@ -334,7 +291,8 @@ def deliver(run, write=True):
     for item, path in ((files["registers"], workbook_path), (files["receipts"], receipts_path)):
         if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
             raise ValueError(f"Source hash mismatch: {item['source_id']}")
-    sheets = load_registers(workbook_path)
+    workbook = load_registers(workbook_path)
+    admitted_reviews = {}
     receipts = load_receipts(receipts_path)
     snapshots = []
     queues = []
@@ -360,19 +318,32 @@ def deliver(run, write=True):
         predecessor = snapshot_path
         if snapshot.get("fx_delivery"):
             rate = read_bound_rate(run, snapshot, manifest)
-            merge_rate(sheets, rate)
-        queue = _queue(snapshot, sheets, receipts)
+            merge_rate(workbook, rate)
+        sheets = workbook
+        if snapshot.get("admission_rules") == "arrival-v1":
+            sheets, _ = visible_registers(workbook, batch, manifest)
+            admitted_reviews.update(canonical_claim_decisions(sheets, snapshot, batch))
+            sheets["Review ledger"] = list(admitted_reviews.values())
+        if snapshot.get("operational_handoff") == "case-actions-v1":
+            verify_case_actions(snapshot)
+            cases = snapshot["repair_cases"]
+            changes = snapshot["repair_case_changes"]
+        else:
+            queue = _queue(snapshot, sheets, receipts)
+            if snapshot.get("repair_queue_view") == "cases":
+                if updates is None:
+                    source = files["claim-updates"]
+                    update_path = run / source["path"]
+                    if hashlib.sha256(update_path.read_bytes()).hexdigest() != source["sha256"]:
+                        raise ValueError("Source hash mismatch: claim-updates")
+                    updates = read_updates(update_path)
+                open_steps = [s for c in cases.values() for s in c["steps"] if s["status"] == "open"]
+                confirmed = _confirmed_responses(open_steps, snapshot, sheets)
+                arrived_updates = ([u for u in updates if u["arrival_batch"] <= batch]
+                                   if snapshot.get("admission_rules") == "arrival-v1" else updates)
+                cases, changes = advance_cases(snapshot, queue, cases, sheets, arrived_updates, receipts,
+                                               {r["item_id"]: r for r in confirmed})
         if snapshot.get("repair_queue_view") == "cases":
-            if updates is None:
-                source = files["claim-updates"]
-                update_path = run / source["path"]
-                if hashlib.sha256(update_path.read_bytes()).hexdigest() != source["sha256"]:
-                    raise ValueError("Source hash mismatch: claim-updates")
-                updates = read_updates(update_path)
-            open_steps = [s for c in cases.values() for s in c["steps"] if s["status"] == "open"]
-            confirmed = _confirmed_responses(open_steps, snapshot, sheets)
-            cases, changes = advance_cases(snapshot, queue, cases, sheets, updates, receipts,
-                                           {r["item_id"]: r for r in confirmed})
             open_cases = [case for case in cases.values() if case["status"] == "open"]
             history.append(dict(run_id=run.name, batch_id=snapshot["batch_id"],
                                 snapshot_sha256=hashlib.sha256(snapshot_path.read_bytes()).hexdigest(),

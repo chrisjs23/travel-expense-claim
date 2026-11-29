@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261129-cancellation-resolution",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "e4b8f3da030a64252c1d872682ca3bead9e741f11e97cc1979dc80442463cf7d",
+  "reason": "Stage 5 operational handoff with evidence-bound case transitions, one selected next action and native financial reconciliation"
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261128-cost-eligibility",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "921f25e15c66ea81b753204edd97588672210a5cfab5118ea4107882890c5dc6",
+  "reason": "Stage 3 applies the same review, revision, cancellation and Finance admission rules at each arrival. Chris reviewed the stage 2 amounts and holds and authorized this retained-input replay."
+}

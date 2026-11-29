@@ -2,7 +2,7 @@
 
 import re
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -20,14 +20,14 @@ LINE_RE = re.compile(
 
 
 def _field(text, label):
-    match = re.search(rf"^{re.escape(label)}:\s*(.*)$", text, re.MULTILINE)
+    match = re.search(rf"^{re.escape(label)}:[^\S\r\n]*(.*)$", text, re.MULTILINE)
     if not match:
         raise ValueError(f"Missing {label}")
     return match.group(1).strip()
 
 
 def _optional_field(text, label):
-    match = re.search(rf"^{re.escape(label)}:\s*(.*)$", text, re.MULTILINE)
+    match = re.search(rf"^{re.escape(label)}:[^\S\r\n]*(.*)$", text, re.MULTILINE)
     return match.group(1).strip() if match else None
 
 
@@ -36,20 +36,24 @@ def _exception(text):
         return None
     if not re.search(r"^Finance exception\s*$", text, re.MULTILINE):
         raise ValueError("Missing Finance exception section")
-    reason = _optional_field(text, "Exception reason")
-    if reason is None:
-        raise ValueError("Missing Exception reason")
-    # The final PDF field may wrap onto an unlabelled continuation line.
-    tail = text.split("Exception reason:", 1)[1].strip().splitlines()
-    reason = " ".join([reason, *(line.strip() for line in tail[1:] if line.strip())]).strip()
+    # The final reason and list of covered issues can span multiple PDF lines.
+    _, _, reason = text.partition("Exception reason:")
+    reason = " ".join(reason.split())
     allowed = _optional_field(text, "Allowed original amount")
+    try:
+        amount = Decimal(allowed) if allowed else None
+    except InvalidOperation:
+        amount = None
+    rev = _optional_field(text, "Applies to revision") or ""
+    coverage = re.search(r"^Covered issues:[ \t]*(.*?)(?=^Travel cancellation reference:|^Exception reason:|\Z)",
+                         text, re.MULTILINE | re.DOTALL)
     return {
         "authorizing_officer": _optional_field(text, "Authorizing Finance officer"),
         "claim_id": _optional_field(text, "Applies to claim"),
-        "revision": int(_field(text, "Applies to revision")),
+        "revision": int(rev) if rev.isdecimal() else None,
         "cost_id": _optional_field(text, "Expense reference"),
-        "allowed_original_amount": Decimal(allowed) if allowed is not None else None,
-        "covered_issues": _optional_field(text, "Covered issues"),
+        "allowed_original_amount": amount,
+        "covered_issues": coverage.group(1).strip() if coverage else None,
         "cancellation_id": _optional_field(text, "Travel cancellation reference"),
         "reason": reason,
     }

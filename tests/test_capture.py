@@ -55,14 +55,9 @@ class CaptureTest(unittest.TestCase):
                 calls.append(request.full_url)
                 if len(calls) == 2:
                     raise OSError("test access denied")
-                if len(calls) == 3:
-                    return Response(b"<html>preview only</html>")
                 if len(calls) == 1:
-                    return Response(json.dumps({"cursor": {"stack": []}, "recordMap": {
-                        "block": {"3d80b700-541e-81ed-93eb-d386abc1dcb0": {"value": {"value": {"version": 1,
-                        "properties": {"title": [["POL-2026 reimbursement"]]},
-                        "content": []}}}}}}).encode())
-                if len(calls) == 4:
+                    return Response(b"<html>preview only</html>")
+                if len(calls) == 3:
                     return Response(b"%PDF-1.4\n%%EOF")
                 output = io.BytesIO()
                 with ZipFile(output, "w") as workbook:
@@ -70,13 +65,14 @@ class CaptureTest(unittest.TestCase):
                 return Response(output.getvalue())
 
             manifest, gaps = capture.capture("run-1", root, interview, opener,
-                                              datetime(2026, 11, 27, tzinfo=timezone.utc))
-            self.assertEqual(len(calls), 5)
+                                              datetime(2026, 11, 27, tzinfo=timezone.utc),
+                                              browser_reader=lambda url: [])
+            self.assertEqual(len(calls), 4)
             canonical = [f for f in manifest["files"] if f["source_id"] in {x[0] for x in capture.SOURCES}]
             self.assertEqual([f["status"] for f in canonical],
-                             ["read", "unavailable", "unavailable", "read", "read"])
-            # The fake HTTP responses include accessible bytes but incomplete business records.
-            for kind in ("policy", "receipts", "registers"):
+                             ["unavailable", "unavailable", "unavailable", "read", "read"])
+            # No same-site policy responses were observed; accessible PDFs remain independently usable.
+            for kind in ("receipts", "registers"):
                 partial = next(f for f in manifest["files"] if f["source_id"] == f"{kind}-coverage")
                 self.assertEqual((partial["status"], partial["path"], partial["sha256"]), ("unavailable", None, None))
             self.assertIn("workbook business revision", {gap["scope"] for gap in gaps})
@@ -97,7 +93,6 @@ if __name__ == "__main__":
 
 
 def test_missing_policy_continuation_preserves_the_first_native_piece(tmp_path):
-    import urllib.request
     from verify_capture import replay_capture
 
     root = Path(__file__).resolve().parents[1]
@@ -107,30 +102,27 @@ def test_missing_policy_continuation_preserves_the_first_native_piece(tmp_path):
     first = json.loads(documents["policy"])
     first["cursor"] = {"stack": [{"next": "continuation"}]}
     raw = json.dumps(first).encode()
-    by_url = {capture.export_url(sid, url): sid for sid, url in capture.source_links(interview).items()}
+    urls = {capture.export_url(sid, url): sid for sid, url in capture.source_links(interview).items() if sid != "policy"}
 
-    def opener(request: urllib.request.Request, timeout):
-        key = by_url[request.full_url]
-        if key != "policy":
-            return Response(documents[key])
-        if json.loads(request.data)["chunkNumber"] == 0:
-            return Response(raw)
-        raise OSError("continuation unavailable")
+    def opener(request, timeout):
+        return Response(documents[urls[request.full_url]])
 
-    manifest, gaps = capture.capture("partial", tmp_path, interview, opener)
+    manifest, gaps = capture.capture("partial", tmp_path, interview, opener,
+        browser_reader=lambda url: [dict(body=raw, url=url, observed_at="2026-11-27T00:00:00Z")])
     run = tmp_path / "artifacts/runs/partial"
     pieces = {x["source_id"]: x for x in manifest["files"]}
-    assert (run / pieces["policy-chunk-0"]["path"]).read_bytes() == raw
+    root_id = "3d80b700-541e-81ed-93eb-d386abc1dcb0"
+    root_record = (run / pieces[f"policy-block-{root_id}"]["path"]).read_bytes()
+    assert root_record == json.dumps(first["recordMap"]["block"][root_id]).encode()
     assert pieces["policy"]["status"] == "unavailable"
     assert all(pieces[k]["status"] == "read" for k in ("registers", "receipts", "initial-claims", "claim-updates"))
-    assert any("continuation chunk 1" in g["reason"] for g in gaps)
+    assert any("Incomplete policy continuation" in g["reason"] for g in gaps)
     result = replay_capture(run)
     assert result["next_owner"] and {x["source_id"] for x in result["missing_scope"]} == {"policy"}
     assert not (run / "batches").exists()
 
 
 def test_policy_chunks_are_combined_with_original_bytes_retained(tmp_path):
-    import urllib.request
     from verify_capture import require_compatible
 
     root = Path(__file__).resolve().parents[1]
@@ -144,15 +136,50 @@ def test_policy_chunks_are_combined_with_original_bytes_retained(tmp_path):
     doc["cursor"] = {"stack": [{"continuation": 1}]}
     chunks = [json.dumps(doc).encode(), json.dumps({"recordMap": {"block": {block_id: remaining}},
                                                   "cursor": {"stack": []}}).encode()]
-    urls = {capture.export_url(sid, url): sid for sid, url in capture.source_links(interview).items()}
+    urls = {capture.export_url(sid, url): sid for sid, url in capture.source_links(interview).items() if sid != "policy"}
 
-    def opener(request: urllib.request.Request, timeout):
-        sid = urls[request.full_url]
-        return Response(chunks[json.loads(request.data)["chunkNumber"]] if sid == "policy" else docs[sid])
+    def opener(request, timeout):
+        return Response(docs[urls[request.full_url]])
 
-    manifest, gaps = capture.capture("complete", tmp_path, interview, opener)
+    manifest, gaps = capture.capture("complete", tmp_path, interview, opener,
+        browser_reader=lambda url: [dict(body=chunk, url=url, observed_at=f"2026-11-27T00:00:0{i}Z")
+                                    for i, chunk in enumerate(chunks)])
     run = tmp_path / "artifacts/runs/complete"
     assert all(item["status"] == "read" for item in manifest["files"])
-    assert {i["source_id"] for i in manifest["files"]} >= {"policy-chunk-0", "policy-chunk-1", "policy"}
-    assert [p.read_bytes() for p in sorted((run / "retained").glob("policy-chunk-*.json"))] == chunks
+    entries = {i["source_id"]: i for i in manifest["files"]}
+    page_id = "3d80b700-541e-81ed-93eb-d386abc1dcb0"
+    linked = doc["recordMap"]["block"][page_id]["value"]["value"]["content"]
+    assert entries["policy"]["pieces"] == sorted(f"policy-block-{k}" for k in [page_id, *linked])
+    for sid in entries["policy"]["pieces"]:
+        record = (run / entries[sid]["path"]).read_bytes()
+        assert record in chunks[0] or record in chunks[1]
+        assert entries[sid]["url"] == entries["policy"]["url"]
+    original, = [e for e in manifest["files"] if e["source_id"] == f"policy-block-{block_id}"]
+    assert original["observed_at"] == "2026-11-27T00:00:01Z"
     require_compatible(run, manifest)
+
+
+def test_policy_wrong_root_records_owned_gap_without_retaining_unrelated_page(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    interview = root / capture.INTERVIEW
+    original = root / "artifacts/runs/run-20261128-repair-cases/retained"
+    docs = {sid: (original / name).read_bytes() for sid, _, _, name in capture.SOURCES}
+    wrong = json.loads(docs["policy"])
+    block = wrong["recordMap"]["block"].pop("3d80b700-541e-81ed-93eb-d386abc1dcb0")
+    wrong["recordMap"]["block"]["aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"] = block
+    raw = json.dumps(wrong).encode()
+    urls = {capture.export_url(sid, url): sid for sid, url in capture.source_links(interview).items()
+            if sid != "policy"}
+
+    def opener(request, timeout):
+        return Response(docs[urls[request.full_url]])
+
+    manifest, gaps = capture.capture("wrong-root", tmp_path, interview, opener,
+        browser_reader=lambda url: [dict(body=raw, url=url, observed_at="2026-11-27T00:00:00Z")])
+    files = {item["source_id"]: item for item in manifest["files"]}
+    run = tmp_path / "artifacts/runs/wrong-root"
+    assert files["policy"]["status"] == "unavailable"
+    assert not list((run / "retained").glob("policy*"))
+    gap = next(g for g in gaps if g["source_id"] == "policy")
+    assert gap["owner"] == "Travel Administration / facilitator"
+    assert "policy root" in gap["reason"]

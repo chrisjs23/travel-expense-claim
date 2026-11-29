@@ -1,0 +1,12 @@
+{
+  "source_kind": "test-fixture",
+  "source_locator": "Isolated C116 handoff demonstration, one example row in the Finance FX register format",
+  "register_version": "SRC-D-3",
+  "arrival_batch": 5,
+  "rate": {
+    "Rate reference": "DEMO-FX-GBP-20260901",
+    "Rate date": "2026-09-01",
+    "Currency": "GBP",
+    "EUR per currency unit": "1.17"
+  }
+}

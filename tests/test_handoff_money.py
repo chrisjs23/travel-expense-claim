@@ -73,3 +73,76 @@ def test_old_transfer_stays_on_original_request_after_new_revision_is_approved()
     assert snapshot["claims"][0]["paid_cents"] == 10000
     totals = handoff_totals(snapshot, sheets)
     assert totals["difference_cents"] == totals["paid_without_current_authority_cents"] == 10000
+
+
+def test_operational_handoff_money_matches_retained_final_run():
+    run = ROOT / "artifacts/runs/run-20261129-cancellation-resolution"
+    snapshot = json.loads((run / "batches/batch-4.json").read_text())
+    snapshot["operational_handoff"] = "case-actions-v1"
+    totals = handoff_totals(snapshot, load_registers(run / "retained/registers.xlsx"))
+
+    assert totals["payable_cents"] == 0
+    assert totals["known_held_cents"] == 128001
+    assert totals["unknown_claim_totals"] == 10
+    assert totals["supported_within_unknown_cents"] == 6000
+    assert totals["total_cash_cents"] == 1203415
+    assert totals["reconciled_cash_cents"] == 1193415
+    assert totals["unreconciled_cash_cents"] == 10000
+    assert totals["outstanding_accepted_cents"] == 0
+    assert totals["available_budget_cents"] == 296585
+
+
+def test_operational_handoff_metrics_are_gated_and_known_zero_is_not_unknown():
+    snapshot = {"claims": [{"claim_id": "C", "revision": 1, "status": "ready",
+                            "allowed_cents": 0, "authorized_cents": 0, "lines": []}],
+                "requests": [], "admitted_event_ids": [],
+                "budget_review": [{"available_cents": 0}]}
+    legacy = handoff_totals(snapshot, {})
+    assert "payable_cents" not in legacy
+
+    snapshot["operational_handoff"] = "case-actions-v1"
+    current = handoff_totals(snapshot, {})
+    assert current["payable_cents"] == current["available_budget_cents"] == 0
+    assert current["unknown_claim_totals"] == 0
+
+
+def test_operational_payable_and_unreconciled_cash_are_claim_scoped():
+    snapshot = {
+        "operational_handoff": "case-actions-v1",
+        "balance_basis": "current-authorization",
+        "claims": [
+            {"claim_id": "underpaid", "revision": 1, "status": "ready",
+             "allowed_cents": 1000, "authorized_cents": 1000},
+            {"claim_id": "overpaid", "revision": 1, "status": "ready",
+             "allowed_cents": 1000, "authorized_cents": 1000},
+            {"claim_id": "old-cash", "revision": 2, "status": "ready",
+             "allowed_cents": 1000, "authorized_cents": 1000},
+            {"claim_id": "held", "revision": 1, "status": "held",
+             "allowed_cents": 1000, "authorized_cents": 1000},
+            {"claim_id": "explicit-unknown", "revision": 1, "status": "ready",
+             "allowed_cents": 9000, "authorized_cents": None},
+        ],
+        "requests": [
+            {"claim_id": "overpaid", "revision": 1, "request_id": "over",
+             "amount_cents": 1500, "status": "accepted"},
+            {"claim_id": "old-cash", "revision": 1, "request_id": "old",
+             "amount_cents": 700, "status": "cancelled"},
+            {"claim_id": "held", "revision": 1, "request_id": "held-request",
+             "amount_cents": 1000, "status": "held"},
+        ],
+        "admitted_event_ids": ["over-event", "old-event", "held-partial"],
+    }
+    sheets = {"Finance activity": [
+        {"Activity reference": "over-event", "Arrival batch": 1, "Activity type": "settled",
+         "Request reference": "over", "Amount (EUR)": 15},
+        {"Activity reference": "old-event", "Arrival batch": 1, "Activity type": "settled",
+         "Request reference": "old", "Amount (EUR)": 7},
+        {"Activity reference": "held-partial", "Arrival batch": 1, "Activity type": "settled",
+         "Request reference": "held-request", "Amount (EUR)": 2},
+    ]}
+
+    totals = handoff_totals(snapshot, sheets)
+    assert totals["payable_cents"] == 2000  # underpaid + old-cash; held and explicit-null excluded
+    assert totals["total_cash_cents"] == 2400
+    assert totals["reconciled_cash_cents"] == 1200  # Includes the partial payment with valid current authority.
+    assert totals["unreconciled_cash_cents"] == 1200  # overpayment 500 + unbound old cash 700

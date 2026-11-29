@@ -110,7 +110,7 @@ def handoff_totals(snapshot, sheets):
                 "outstanding_cents": balance,
             })
 
-    return {
+    totals = {
         "authorized_cents": authorized_cents,
         "paid_cents": paid_cents,
         "difference_cents": authorized_cents - paid_cents,
@@ -120,3 +120,43 @@ def handoff_totals(snapshot, sheets):
         "outstanding_accepted_cents": outstanding_cents,
         "outstanding_requests": outstanding_requests,
     }
+    if snapshot.get("operational_handoff") == "case-actions-v1":
+        # Separate operational handoff measures from historical reconciliation
+        # totals. A known held amount is an entitlement estimate, not payable.
+        payable = 0
+        unknown_claims = []
+        held_known = 0
+        reconciled_cash = 0
+        unreconciled_cash = 0
+        for claim in claims.values():
+            if claim.get("allowed_cents") is None:
+                unknown_claims.append(claim)
+            if claim.get("status") == "held" and claim.get("allowed_cents") is not None:
+                held_known += claim["allowed_cents"]
+            # Only an authorized status can be payable; an explicit null
+            # authorization remains unknown and must not fall back to estimate.
+            cid = claim["claim_id"]
+            amount = authorized.get(cid)
+            current_paid = applicable_paid.get(cid, 0)
+            if amount is not None and claim["status"] in AUTHORIZED_STATUSES:
+                payable += max(amount - current_paid, 0)
+            matched = min(max(current_paid, 0), amount or 0)
+            reconciled_cash += matched
+            unreconciled_cash += max(paid_by_claim.get(cid, 0) - matched, 0)
+        supported_unknown = sum(
+            line.get("allowed_cents") or 0
+            for claim in unknown_claims for line in claim.get("lines", [])
+        )
+        totals.update({
+            "payable_cents": payable,
+            "known_held_cents": held_known,
+            "unknown_claim_totals": len(unknown_claims),
+            "supported_within_unknown_cents": supported_unknown,
+            "total_cash_cents": total_paid,
+            "reconciled_cash_cents": reconciled_cash,
+            "unreconciled_cash_cents": unreconciled_cash,
+            "available_budget_cents": sum(
+                row.get("available_cents", 0) for row in snapshot.get("budget_review", [])
+            ),
+        })
+    return totals

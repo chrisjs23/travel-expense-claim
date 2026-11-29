@@ -28,9 +28,12 @@ def current_claim(run, claim_id):
                         for p in (run / "batches").glob("batch-*.json"))
     display_claim = {k: claim[k] for k in ("claim_id", "revision", "trip_id", "trip_revision", "status",
                      "allowed_cents", "authorized_cents", "paid_cents", "balance_cents", "lines", "decision_ids")}
+    if state.get("operational_handoff") == "case-actions-v1":
+        owner, action = claim["next_owner"], claim.get("next_action", claim["reason"] if claim["next_owner"] else None)
+    else:
+        owner, action = case.get("next_owner", claim["next_owner"]), case.get("next_action", claim["reason"])
     return dict(run_id=state["run_id"], batch_id=state["batch_id"], uses_test_evidence=test_evidence,
-                next_owner=case.get("next_owner", claim["next_owner"]),
-                next_action=case.get("next_action", claim["reason"]), claim=display_claim, steps=case.get("steps", []))
+                next_owner=owner, next_action=action, claim=display_claim, steps=case.get("steps", []))
 
 
 def trace_claim(run: Path, claim_id: str) -> dict:

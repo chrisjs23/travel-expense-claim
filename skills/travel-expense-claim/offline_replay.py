@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 
 from batch1 import batch_one
 from batch2 import batch_two
@@ -21,7 +22,18 @@ from verify_capture import verify as verify_capture
 from verify_run import verify_run
 
 
-def build(root, source_id, run_id, reason, errata=None, fx_delivery=None):
+def implementation_revision():
+    """Identify the committed source that is actually executing the replay."""
+    root = Path(__file__).resolve().parents[2]
+    paths = ["skills/travel-expense-claim", "requirements-stage2.txt", "snapshot.schema.json"]
+    changed = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--", *paths],
+                                      cwd=root, text=True)
+    if changed:
+        raise ValueError("Commit the implementation, schema and dependencies before recording a delivery revision")
+    return subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=root, text=True).strip()
+
+
+def build(root, source_id, run_id, reason, errata=None, fx_delivery=None, record_implementation=False):
     for name in (source_id, run_id):
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
             raise ValueError("Expected a single run ID")
@@ -48,6 +60,8 @@ def build(root, source_id, run_id, reason, errata=None, fx_delivery=None):
     link = dict(mode="offline-replay", source_run=source_id, source_snapshot=target,
                 superseded_sha256=hashlib.sha256((source / target).read_bytes()).hexdigest(),
                 reason=reason)
+    if record_implementation:
+        link["implementation_revision"] = implementation_revision()
     manifest["run_id"] = run_id
     registers = next(item for item in manifest["files"] if item["source_id"] == "registers")
     revision = workbook_business_version(source / registers["path"])
@@ -108,6 +122,9 @@ if __name__ == "__main__":
     parser.add_argument("run_id")
     parser.add_argument("--reason", required=True)
     parser.add_argument("--errata", type=Path)
+    parser.add_argument("--record-implementation", action="store_true",
+                        help="Bind this delivery to the clean implementation checkout's Git revision")
     parser.add_argument("--fx-delivery", type=Path, help="Consume one labelled Finance FX extract in the next batch")
     args = parser.parse_args()
-    print(build(Path.cwd(), args.source_id, args.run_id, args.reason, args.errata, args.fx_delivery))
+    print(build(Path.cwd(), args.source_id, args.run_id, args.reason, args.errata, args.fx_delivery,
+                args.record_implementation))

@@ -25,6 +25,15 @@ def finance_order(pair):
     return stamp, row["Activity type"] != "accepted"
 
 
+def finance_delivery_order(pair):
+    row, first = pair
+    order = finance_order(pair)
+    # A backdated redelivery cannot act on a same-batch ID before its first payload.
+    if first and first["Arrival batch"] == row["Arrival batch"]:
+        order = max(order, finance_order((first, None)))
+    return order, bool(first)
+
+
 def late_transfers(events, request_id):
     rows = [r for r in events if r["Request reference"] == request_id]
     cancellations = [r["Activity time (UTC)"] for r in rows if r["Activity type"] == "cancelled"]

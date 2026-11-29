@@ -10,6 +10,8 @@ def _priority(step):
     key = step["item_id"]
     if "initiation_id" in step:
         rank = 0
+    elif step.get("late_transfer_ids") and step.get("operational_handoff") == "case-actions-v1":
+        rank = 0
     elif step.get("required_role") and not step.get("decision_id"):
         rank = {"administration": 4, "budget_owner": 5, "supervisor": 5, "director": 6}[step["required_role"]]
     elif step.get("finance_action") == "resolution":
@@ -21,7 +23,36 @@ def _priority(step):
     return rank, key
 
 
+def _record_transition(step, prior, snapshot, claim, prior_id=None):
+    refs = {field: step[field] for field in (
+        "cost_id", "claim_page", "update_page", "decision_id", "request_id", "request_revision",
+        "origin_event_id", "late_transfer_ids", "acceptance_id", "initiation_id", "cancellation_id",
+        "cancellation_event_ids", "required_role", "issue_record_id", "evidence_proof") if field in step}
+    if claim and step["subject_type"] == "claim" and claim["revision"] == step["revision"]:
+        page = next((line["claim_page"] for line in claim["lines"] if line.get("claim_page")), None)
+        if page:
+            refs["claim_source"] = claim.get("update_source") or dict(source_id="initial-claims", page=page)
+    history = list(prior.get("transition_history", [])) if prior else []
+    event = dict(run_id=snapshot["run_id"], batch_id=snapshot["batch_id"], item_id=step["item_id"],
+                 revision=step["revision"], source_ids=step["source_ids"], references=refs,
+                 status_before=prior.get("status") if prior else None, status_after=step["status"])
+    if step["status"] != "open":
+        event.update(transition=step["status"], evidence=step["evidence"])
+    elif prior_id:
+        event.update(transition="carried", prior_item_id=prior_id, revision_before=prior["revision"])
+    elif not prior or prior["status"] != "open":
+        event["transition"] = "opened"
+    elif not history or history[-1]["references"] != refs or prior["next_action"] != step["next_action"]:
+        event["transition"] = "updated"
+    else:
+        step["transition_history"] = history
+        return
+    history.append(event)
+    step["transition_history"] = history
+
+
 def _actions(snapshot, items, sheets):
+    operational = snapshot.get("operational_handoff") == "case-actions-v1"
     claims = {c["claim_id"]: c for c in snapshot["claims"]}
     processes = {c["cancellation_id"]: c for c in snapshot["travel_cancellations"]}
     requests = {r["request_id"]: r for r in snapshot["requests"]}
@@ -45,6 +76,8 @@ def _actions(snapshot, items, sheets):
     grouped = defaultdict(list)
     for item in items:
         step = dict(item)
+        if snapshot.get("operational_handoff") == "case-actions-v1":
+            step["operational_handoff"] = "case-actions-v1"
         key = step["item_id"]
         cid = step["subject_id"] if step["subject_type"] == "claim" else None
         process = None
@@ -82,7 +115,11 @@ def _actions(snapshot, items, sheets):
                     rid = late[0]["request_id"]
                     step.update(request_id=rid, revision=late[0]["revision"])
                     if late_by_request[rid]:
-                        step.update(finance_action="resolution", late_transfer_ids=late_by_request[rid])
+                        transfer_ids = late_by_request[rid]
+                        step.update(finance_action="resolution", late_transfer_ids=transfer_ids)
+                        if snapshot.get("operational_handoff") == "case-actions-v1":
+                            step.update(next_action=(f"Record the disposition of {', '.join(transfer_ids)} on "
+                                                    f"cancelled {rid}, revision {late[0]['revision']}"))
 
         financial_steps = []
         if process and "initiation_id" not in step and process["status"] == "confirmed":
@@ -106,14 +143,15 @@ def _actions(snapshot, items, sheets):
                     disposed = {d["event_id"] for d in request.get("finance_dispositions", [])}
                     transfers = [k for k in late_by_request[rid] if k not in disposed]
                     amount = paid[rid]
-                    if transfers:
+                    if transfers and snapshot.get("operational_handoff") != "case-actions-v1":
                         step["next_action"] += (f". Trace EUR {amount // 100}.{amount % 100:02d} net paid "
                         f"({', '.join(transfers)}) on cancelled {rid}, revision {revision}, and record its disposition. "
                         f"Claim revision {claim['revision']} on {claim['trip_id']} still needs fresh approvals")
             else:
                 revision = claim["revision"]
             actions = []
-            if process:
+            # The Finance cancellation issue already tracks the exact request and confirmation.
+            if process and not (operational and request["status"] in ("cancel-pending", "cancelled")):
                 actions.append(("resolution", f"Resolve the original request {rid}"))
             if paid.get(rid, 0) > request["amount_cents"]:
                 actions.append(("refund", f"Verify a refund linked to the excess payment on {rid}"))
@@ -132,11 +170,44 @@ def _actions(snapshot, items, sheets):
                                           and r["Activity type"] == "refund"])
                 grouped[case_id].append(extra)
 
+    if operational:
+        # A single cost and its cancellation summary are one disposition. Preserve
+        # separate expense steps when a process covers several outstanding costs.
+        for steps in grouped.values():
+            for summary in [s for s in steps if s["item_id"].endswith("-costs") and s.get("cancellation_id")]:
+                costs = [s for s in steps if s.get("cost_cancellation_id") == summary["cancellation_id"]]
+                if len(costs) == 1:
+                    line, = costs
+                    summary.update(cost_id=line["cost_id"], claim_page=line["claim_page"],
+                                   cost_basis=line["cost_basis"], next_action=line["next_action"])
+                    steps.remove(line)
+        for process in processes.values():
+            if not process.get("awaiting_settlement"):
+                continue
+            for finance in process["request_finances"]:
+                amount = finance["outstanding_cents"]
+                if not amount:
+                    continue
+                rid = finance["request_id"]
+                cid = finance["claim_id"]
+                label = f"EUR {amount // 100}.{amount % 100:02d}"
+                action = f"Verify the {label} settlement for accepted request {rid}"
+                cancellation_id = process["cancellation_id"]
+                grouped[f"claim:{cid}"].append(dict(
+                    item_id=f"cancellation:{cancellation_id}:settlement:{rid}",
+                    subject_type="claim", subject_id=cid, revision=finance["revision"],
+                    run_id=snapshot["run_id"], batch_id=snapshot["batch_id"], status="open",
+                    source_ids=["registers"], expected_source_ids=["registers"],
+                    reason=process["reason"], missing_fact=f"Confirmed settlement of {rid}",
+                    owner=requests[rid]["finance_officer"], next_action=action,
+                    request_id=rid, request_revision=finance["revision"], finance_action="settlement",
+                    acceptance_id=finance["acceptance_id"], cancellation_id=cancellation_id))
     return grouped
 
 
 def advance_cases(snapshot, items, prior_cases, sheets, updates, receipts, confirmations):
     """Build the next operator view. Keep unproven work open across batches."""
+    continuity = snapshot.get("operational_handoff") == "case-actions-v1"
     grouped = _actions(snapshot, items, sheets)
     claims = {c["claim_id"]: c for c in snapshot["claims"]}
     cases = {}
@@ -146,6 +217,26 @@ def advance_cases(snapshot, items, prior_cases, sheets, updates, receipts, confi
         old = prior_cases.get(case_id, {})
         incoming = {s["item_id"]: s for s in grouped[case_id]}
         previous = {s["item_id"]: s for s in old.get("steps", [])}
+        carried_from = {}
+        if continuity:
+            # Further proof for another fact on the same cost leaves this fact open.
+            for new_id, current in list(incoming.items()):
+                if not current.get("cost_id"):
+                    continue
+                for old_id, prior_step in previous.items():
+                    if (old_id in incoming or prior_step.get("status") != "open"
+                            or prior_step["run_id"] != snapshot["run_id"]
+                            or prior_step["subject_id"] != current["subject_id"]
+                            or prior_step.get("cost_id") != current.get("cost_id")
+                            or prior_step.get("cost_basis") != current.get("cost_basis")
+                            or prior_step.get("expected_source_ids") != current.get("expected_source_ids")
+                            or prior_step.get("missing_fact") != current.get("missing_fact")):
+                        continue
+                    # Re-key the open step to the current revision; do not leave
+                    # a stale revision item alongside its continuation.
+                    previous[new_id] = dict(previous.pop(old_id), item_id=new_id)
+                    carried_from[new_id] = old_id
+                    break
         issue_ids = {s["issue_record_id"] for s in incoming.values() if s.get("issue_record_id")}
         # A claim status summarizing a cancellation or payment issue adds no separate action.
         if any(s.get("cancellation_id") or s["item_id"].startswith("issue:finance-") for s in incoming.values()):
@@ -160,6 +251,9 @@ def advance_cases(snapshot, items, prior_cases, sheets, updates, receipts, confi
                 steps.append(prior)
                 continue
             step = dict(incoming.get(key) or prior)
+            if continuity and prior and step.get("cancellation_id") and key.endswith("-costs") and prior.get("cost_id"):
+                if "cost_id" not in step:
+                    step.update({field: prior[field] for field in ("cost_id", "claim_page", "cost_basis", "next_action")})
             step["opened_in"] = prior["opened_in"] if prior else batch
             if prior and prior["status"] == "open" and "refund_basis" in prior:
                 step["refund_basis"] = prior["refund_basis"]
@@ -173,6 +267,9 @@ def advance_cases(snapshot, items, prior_cases, sheets, updates, receipts, confi
             elif not prior or prior["status"] != "open":
                 step["opened_in"] = batch
                 opened.append(key)
+            if continuity:
+                step["batch_id"] = batch
+                _record_transition(step, prior, snapshot, claims.get(step["subject_id"]), carried_from.get(key))
             steps.append(step)
         subject = case_id.split(":", 1)[1]
         claim = claims.get(subject)
@@ -187,6 +284,8 @@ def advance_cases(snapshot, items, prior_cases, sheets, updates, receipts, confi
                           expected_source_ids=["registers"], reason=claim["reason"],
                           missing_fact="Recalculated claim after the evidence update",
                           next_action="Recheck the revised evidence and record the resulting claim state")
+            if continuity:
+                _record_transition(review, previous.get(key), snapshot, claim)
             steps = [s for s in steps if s["item_id"] != key]
             steps.append(review)
             opened.append(key)
@@ -201,10 +300,15 @@ def advance_cases(snapshot, items, prior_cases, sheets, updates, receipts, confi
                     next_action=next_step.get("next_action"), next_step_id=next_step.get("item_id"),
                     open_step_count=len(active), issue_record_ids=sorted(issue_ids), steps=steps)
         cases[case_id] = case
-        if opened or results or any(old.get(k) != case[k] for k in ("next_step_id", "next_owner", "next_action")):
+        carried = [s["item_id"] for s in steps
+                   if s.get("transition_history") and s["transition_history"][-1].get("transition") == "carried"
+                   and s["transition_history"][-1].get("batch_id") == batch]
+        if opened or results or carried or any(old.get(k) != case[k] for k in ("next_step_id", "next_owner", "next_action")):
             change = dict(case_id=case_id, status=case["status"], next_owner=case["next_owner"],
                                 next_step_id=case["next_step_id"], next_action=case["next_action"],
                                 previous_owner=old.get("next_owner"), opened_step_ids=opened, step_results=results)
+            if carried:
+                change["carried_step_ids"] = carried
             if case["status"] == "closed" and subject in claims:
                 claim = claims[subject]
                 change["current_claim"] = dict(revision=claim["revision"], status=claim["status"],

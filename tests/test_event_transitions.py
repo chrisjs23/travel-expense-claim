@@ -8,6 +8,7 @@ import batch1
 from batch1 import batch_one
 from first_batch import first_batch
 import later_batches
+from verify_run import _verify_proposals
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,7 +137,7 @@ def test_terminal_revision_with_live_transfer_stays_in_finance_reconciliation(tm
     monkeypatch.setattr(later_batches, "read_updates", withdraw_after_payment)
     _, result = later_batches.apply_batch(tmp_path, run_id, 3, write=False)
     c19 = next(row for row in result["claims"] if row["claim_id"] == "C19")
-    assert (c19["status"], c19["paid_cents"], c19["next_owner"]) == ("held", 10000, "Finance")
+    assert (c19["status"], c19["paid_cents"], c19["next_owner"]) == ("held", 10000, "FIN-01")
     assert next(row for row in result["issues"]
                 if row["record_id"] == "finance-C19-terminal-obligation")["owner"] == "Finance"
 
@@ -188,20 +189,43 @@ def test_c18_late_transfer_needs_request_and_transfer_linked_finance_disposition
     assert c18["authorized_cents"] is None
     assert (c18["status"], c18["paid_cents"], c18["balance_cents"]) == ("held", 10000, None)
 
-    from full_delivery import _queue
-    from case_queue import advance_cases
-    from receipts import load_receipts
-    from updates import read_updates
-    run = tmp_path / "artifacts/runs" / run_id
-    sheets = finance_disposition(run / "retained/registers.xlsx")
-    receipts = load_receipts(run / "retained/receipts.pdf")
-    updates = read_updates(run / "retained/claim-updates.pdf")
-    previous = json.loads((run / "batches/batch-4.json").read_bytes())
-    cases, _ = advance_cases(previous, _queue(previous, sheets, receipts), {}, sheets, updates, receipts, {})
-    cases, _ = advance_cases(result, _queue(result, sheets, receipts), cases, sheets, updates, receipts, {})
-    steps = {s["item_id"]: s for s in cases["claim:C18"]["steps"]}
-    for key in ("issue:finance-C18-late-transfer", "cancellation:TC018:cancellation-TC018-costs:REQ-C18:resolution"):
-        assert steps[key]["status"] == "completed"
-        assert steps[key]["evidence"][0]["original_transfer"] == "F-C18-3"
+    steps = {s["item_id"]: s for s in result["repair_cases"]["claim:C18"]["steps"]}
+    disposition, = [s for s in steps.values() if s.get("late_transfer_ids")]
+    assert disposition["item_id"] == "issue:finance-C18-late-transfer"
+    assert disposition["status"] == "completed" and disposition["ended_in"] == "batch-5"
+    assert disposition["evidence"][0]["original_transfer"] == "F-C18-3"
+    assert disposition["evidence"][0]["reference"] == "F-C18-4"
     assert steps["cancellation:TC018:cancellation-TC018-costs"]["status"] == "open"
     assert all(s["status"] == "open" for s in steps.values() if s.get("required_role"))
+
+
+def test_same_batch_cancellation_retains_earlier_accepted_commitment(tmp_path, monkeypatch):
+    run_id = "run-test-accepted-before-cancellation"
+    modern_run(tmp_path, run_id)
+    first_batch(tmp_path, run_id)
+    load = batch1.load_registers
+
+    def bring_cancellation_forward(path):
+        sheets = load(path)
+        for event in sheets["Travel cancellations"]:
+            if event["Cancellation reference"] == "TC018":
+                event["Arrival batch"] = 1
+        return sheets
+
+    monkeypatch.setattr(batch1, "load_registers", bring_cancellation_forward)
+    _, state = batch_one(tmp_path, run_id)
+    process = next(c for c in state["travel_cancellations"] if c["cancellation_id"] == "TC018")
+    assert process["original_request_ids"] == ["REQ-C18"]
+    finance, = process["request_finances"]
+    assert finance["event_ids"] == ["F-C18-accepted"]
+    assert finance["outstanding_cents"] == finance["accepted_cents"] == 10000
+    c18 = next(c for c in state["claims"] if c["claim_id"] == "C18")
+    assert c18["authorized_cents"] is None and c18["decision_ids"] == []
+    assert c18["superseded_decision_ids"] == finance["decision_ids"]
+
+    sheets = batch1.load_registers(tmp_path / "artifacts/runs" / run_id / "retained/registers.xlsx")
+    requests = {row["request_id"]: row for row in state["requests"]}
+    finance_rows = {row["Activity reference"]: row for row in sheets["Finance activity"]}
+    review_rows = {row["Decision reference"]: row for row in sheets["Review ledger"]}
+    review_packets = {row["Decision reference"]: row for row in sheets["Review packets"]}
+    _verify_proposals(state, [], requests, finance_rows, review_rows, review_packets)

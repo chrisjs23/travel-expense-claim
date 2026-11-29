@@ -24,7 +24,7 @@ def field(text, label):
 
 
 def first_batch(root, run_id, *, authorized_balances=True, local_proposals=True, full_revision_review=True,
-                case_queue=True):
+                case_queue=True, cost_scoped=True, arrival_rules=True, request_bound=True, case_actions=True):
     run = root / "artifacts" / "runs" / run_id
     manifest_path = run / "sources.json"
     manifest_bytes = manifest_path.read_bytes()
@@ -75,6 +75,14 @@ def first_batch(root, run_id, *, authorized_balances=True, local_proposals=True,
                                         sha256=hashlib.sha256(manifest_bytes).hexdigest()),
                     claims=claims, requests=[], travel_cancellations=[],
                     admitted_event_ids=[], issues=[])
+    if arrival_rules and cost_scoped and local_proposals and full_revision_review and business_layout(manifest):
+        snapshot["admission_rules"] = "arrival-v1"
+        if request_bound:
+            snapshot["cancellation_reconciliation"] = "request-bound"
+            if case_queue and case_actions:
+                snapshot["operational_handoff"] = "case-actions-v1"
+    if cost_scoped:
+        snapshot["line_eligibility"] = "cost-scoped"
     if local_proposals:
         snapshot["payment_proposals"] = []
     if authorized_balances:

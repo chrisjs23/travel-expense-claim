@@ -36,6 +36,10 @@ def batch_two(root, run_id, write=True):
     if hashlib.sha256(workbook_path.read_bytes()).hexdigest() != workbook_item["sha256"]:
         raise ValueError("Workbook hash mismatch")
     sheets = load_registers(workbook_path)
+    if snapshot.get("admission_rules") == "arrival-v1":
+        from later_batches import process_arrival
+        predecessor = dict(path=prior_path.name, sha256=hashlib.sha256(prior_bytes).hexdigest())
+        return process_arrival(root, run, 2, snapshot, source, sheets, workbook_path, predecessor, write)
     claims = {claim["claim_id"]: claim for claim in snapshot["claims"]}
     requests = {request["request_id"]: request for request in snapshot["requests"]}
     trips = {row["Trip reference"]: row for row in sheets["Trips"]}

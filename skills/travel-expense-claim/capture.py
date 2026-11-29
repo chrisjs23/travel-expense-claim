@@ -12,10 +12,11 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
+from browser_policy import browser_responses, read_policy
 from source_inventory import inventory
 
 
-INTERVIEW = Path("interviews/project-d-travel-expense-claim-interview2.md")
+INTERVIEW = Path("interviews/project-d-travel-expense-claim-20261129-0428.md")
 SOURCES = (
     ("policy", "Travel Reimbursement Policy", "notion", "policy.json"),
     ("initial-claims", "Initial Claim Binder", "pdf", "initial-claims.pdf"),
@@ -89,8 +90,6 @@ def source_links(interview):
 
 
 def export_url(source_id, native_url):
-    if source_id == "policy":
-        return "https://www.notion.so/api/v3/loadPageChunk"
     if source_id == "registers":
         sheet_id = re.search(r"/spreadsheets/d/([^/]+)", native_url).group(1)
         return f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=xlsx"
@@ -98,52 +97,8 @@ def export_url(source_id, native_url):
     return f"https://drive.google.com/uc?export=download&id={file_id}"
 
 
-def read_policy_chunks(data, request, opener, retained, entry, files):
-    """Keep each original response when the API divides a page into chunks."""
-    first = json.loads(data)
-    if not first.get("cursor", {}).get("stack"):
-        return data
-    merged = {}
-    seen = set()
-    number = 0
-    while True:
-        raw = retained / f"policy-chunk-{number}.json"
-        raw.write_bytes(data)
-        files.append(dict(entry, source_id=f"policy-chunk-{number}", status="read",
-                          path=f"retained/{raw.name}", sha256=hashlib.sha256(data).hexdigest(),
-                          locator=f"Notion response chunk {number}"))
-        chunk = json.loads(data)
-        for table, records in chunk["recordMap"].items():
-            if not isinstance(records, dict):
-                if table in merged and merged[table] != records:
-                    raise ValueError(f"Policy metadata changed in chunk {number}")
-                merged[table] = records
-                continue
-            combined = merged.setdefault(table, {})
-            if any(k in combined and combined[k] != v for k, v in records.items()):
-                raise ValueError(f"Conflicting policy records in chunk {number}")
-            combined.update(records)
-        cursor = chunk.get("cursor")
-        if not isinstance(cursor, dict) or "stack" not in cursor:
-            raise ValueError(f"Missing policy cursor in chunk {number}")
-        if not cursor["stack"]:
-            return json.dumps(dict(first, recordMap=merged, cursor=cursor), ensure_ascii=False).encode()
-        token = json.dumps(cursor, sort_keys=True)
-        if token in seen:
-            raise ValueError(f"Repeated policy cursor in chunk {number}")
-        seen.add(token)
-        number += 1
-        body = dict(json.loads(request.data), cursor=cursor, chunkNumber=number)
-        following = urllib.request.Request(request.full_url, data=json.dumps(body).encode(), headers=request.headers)
-        try:
-            with opener(following, timeout=30) as response:
-                data = response.read()
-        except (OSError, ValueError) as exc:
-            entry["locator"] = f"Notion continuation chunk {number} required for complete policy"
-            raise ValueError(f"Policy continuation chunk {number} unavailable: {exc}") from exc
-
-
-def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, now=None):
+def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, now=None,
+            browser_reader=browser_responses):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", run_id):
         raise ValueError("run ID must contain only letters, digits, underscores or hyphens")
     run = root / "artifacts" / "runs" / run_id
@@ -166,49 +121,21 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
         try:
             if not url:
                 raise ValueError(f"Interview has no {label} link")
-            page_id = None
-            body = None
-            if source_id == "policy":
-                match = re.search(r"([0-9a-f]{32})$", url)
-                if not match:
-                    raise ValueError("Notion page ID missing")
-                raw_id = match.group(1)
-                page_id = f"{raw_id[:8]}-{raw_id[8:12]}-{raw_id[12:16]}-{raw_id[16:20]}-{raw_id[20:]}"
-                body = json.dumps(dict(pageId=page_id, limit=100, cursor={"stack": []},
-                                       chunkNumber=0, verticalColumns=False)).encode()
-            request = urllib.request.Request(export_url(source_id, url), data=body,
-                                             headers={"User-Agent": "TravelClaimCapture/1",
-                                                      "Content-Type": "application/json"} if body else
-                                             {"User-Agent": "TravelClaimCapture/1"})
-            with opener(request, timeout=30) as response:
-                data = response.read()
-                headers = response.info()
-            valid = (data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
-                     if kind == "pdf" else
-                     data.startswith(b"PK\x03\x04") and zipfile.is_zipfile(io.BytesIO(data))
-                     if kind == "xlsx" else
-                     False)
             if kind == "notion":
-                data = read_policy_chunks(data, request, opener, retained, entry, files)
-                document = json.loads(data)
-                blocks = document["recordMap"]["block"]
-                root_block = blocks[page_id]["value"]["value"]
-                valid = (not document.get("cursor", {}).get("stack")
-                         and bool(root_block.get("properties", {}).get("title")))
-            if not valid:
-                raise ValueError(f"Response does not contain a recognizable {kind} document")
+                data = read_policy(url, retained, entry, files, browser_reader)
+            else:
+                request = urllib.request.Request(export_url(source_id, url), headers={"User-Agent": "TravelClaimCapture/1"})
+                with opener(request, timeout=30) as response:
+                    data = response.read()
+                    headers = response.info()
+                valid = (data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF") if kind == "pdf"
+                         else zipfile.is_zipfile(io.BytesIO(data)))
+                if not valid:
+                    raise ValueError(f"Response does not contain a recognizable {kind} document")
+                entry["version"] = headers.get("ETag") or headers.get("Last-Modified")
             path = retained / filename
             path.write_bytes(data)
-            entry.update(path=str(path.relative_to(run)), sha256=hashlib.sha256(data).hexdigest(),
-                         status="read", version=headers.get("ETag") or headers.get("Last-Modified"))
-            if kind == "notion":
-                entry["version"] = str(root_block["version"]) if root_block.get("version") is not None else None
-                entry["locator"] = f"page {page_id}; {len(blocks)} blocks"
-                title = str(root_block.get("properties", {}).get("title", ""))
-                version_match = re.search(r"POL-\d{4}\.\d+", title)
-                source_version = version_match.group(0) if version_match else None
-                clock_match = re.search(r"Case clock: (\d{4}-\d{2}-\d{2}), (Europe/[A-Za-z_]+)", str(document))
-                case_clock = dict(date=clock_match.group(1), timezone=clock_match.group(2)) if clock_match else None
+            entry.update(path=str(path.relative_to(run)), sha256=hashlib.sha256(data).hexdigest(), status="read")
             if kind == "xlsx":
                 entry.update(http_last_modified=headers.get("Last-Modified"), http_etag=headers.get("ETag"), version=None)
                 try:
@@ -230,6 +157,8 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
                 entry["locator"] = f"PDF; {pages} page objects"
             try:
                 details = inventory(source_id, path)
+                if kind == "notion":
+                    source_version, case_clock = details
                 if kind == "notion" and details[0] != "POL-2026.2":
                     raise ValueError(f"Unsupported policy revision {details[0]}")
                 if kind == "xlsx" and entry["version"] != "SRC-D-3":
@@ -245,7 +174,7 @@ def capture(run_id, root, interview=INTERVIEW, opener=urllib.request.urlopen, no
                 gaps.append(dict(source_id=source_id, scope="native revision/version metadata",
                                  reason="No ETag or Last-Modified header; content hash retained",
                                  owner="Travel Administration / source owner"))
-        except (ValueError, KeyError, AttributeError, urllib.error.URLError,
+        except (ValueError, KeyError, TypeError, AttributeError, urllib.error.URLError,
                 TimeoutError, OSError, json.JSONDecodeError) as exc:
             entry.update(status="unavailable", path=None, sha256=None, version=None, error=str(exc))
             gaps.append(dict(source_id=source_id, scope="entire native document",

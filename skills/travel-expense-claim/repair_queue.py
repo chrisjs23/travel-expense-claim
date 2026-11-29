@@ -1,13 +1,21 @@
 """Build and update a local, evidence-bound repair queue."""
 
 
-def build_queue(snapshot, actors=None, facts_by_cost=None):
+def cost_basis(claim, line):
+    """Identity fields that must remain stable to carry an open cost fact."""
+    return {"trip_id": claim.get("trip_id"), "trip_revision": claim.get("trip_revision"),
+            "claimant_id": claim.get("claimant_id"),
+            **{field: line.get(field) for field in ("cost_id", "receipt_id", "currency", "claimed_amount")}}
+
+
+def build_queue(snapshot, actors=None, facts_by_cost=None, evidence_facts=None):
     """Return open work items for unresolved lines, held claim reasons and cancellations."""
     run_id = snapshot["run_id"]
     batch_id = snapshot["batch_id"]
     items = []
     actors = actors or {}
     facts_by_cost = facts_by_cost or {}
+    evidence_facts = evidence_facts or {}
 
     for claim in snapshot.get("claims", []):
         claim_id = claim["claim_id"]
@@ -16,12 +24,27 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
         for line in claim.get("lines", []):
             if line.get("status") != "unresolved":
                 continue
-            facts = facts_by_cost.get(line["cost_id"], {})
+            facts = evidence_facts.get((claim_id, line["cost_id"]),
+                                      facts_by_cost.get(line["cost_id"], {}))
             source_ids = list(line.get("source_ids", []))
             for source, present in (("receipts", facts.get("receipt")), ("registers", facts.get("merchant"))):
                 if present and source not in source_ids:
                     source_ids.append(source)
             findings = line.get("findings") or [line.get("reason", "Unresolved claim line")]
+            if (snapshot.get("operational_handoff") == "case-actions-v1"
+                    and any("receipt or settled merchant proof missing" in finding.lower() for finding in findings)):
+                expanded = []
+                for finding in findings:
+                    if "receipt or settled merchant proof missing" not in finding.lower():
+                        expanded.append(finding)
+                    else:
+                        if not facts.get("receipt"):
+                            expanded.append("Receipt missing")
+                        if not facts.get("merchant"):
+                            expanded.append("Settled merchant payment proof missing")
+                        if facts.get("receipt") and facts.get("merchant"):
+                            expanded.append(finding)  # Keep an unresolved source contradiction visible.
+                findings = expanded
             actor = actors.get(claim_id, {})
             for finding in findings:
                 reason = finding
@@ -30,11 +53,18 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
                         reason = "Settled merchant payment proof missing"
                     elif facts.get("merchant") and not facts.get("receipt"):
                         reason = "Receipt missing"
+                permit_hold = line.get("permit_finding") and reason.startswith("Permit approval")
+                if permit_hold and snapshot.get("operational_handoff") != "case-actions-v1":
+                    # The permit step below already routes this disposition to Finance.
+                    continue
                 expected = ["receipts"]
                 owner = actor.get("employee") or claim.get("next_owner")
                 action = "Supply corrected evidence for the identified expense"
                 kind = "evidence"
-                if "Unknown category" in reason or "Late filing" in reason:
+                if permit_hold:
+                    kind, expected, owner = "permit", ["claim-updates", "registers"], actor.get("finance") or "Finance"
+                    action = "Obtain a scoped Finance eligibility exception or document the hold"
+                elif "Unknown category" in reason or "Late filing" in reason:
                     kind = "category" if "Unknown category" in reason else "late-filing"
                     expected, owner = ["claim-updates"], actor.get("finance") or "Finance"
                     action = "Obtain a Finance eligibility disposition for this claim revision and cost"
@@ -43,6 +73,11 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
                     expected, owner = ["registers"], actor.get("finance") or "Finance"
                     action = ("Supply the exact Finance rate on the employee payment date" if kind == "fx" else
                               "Confirm the applicable cap for the destination, category, currency and paid date")
+                elif "Prior cost obligation" in reason:
+                    kind, expected, owner = "prior-cost", ["registers", "claim-updates"], actor.get("finance") or "Finance"
+                    action = line["reason"]
+                elif "Multiple matching settled merchant" in reason:
+                    kind, expected, action = "merchant", ["registers"], "Identify the settled transaction for this cost"
                 elif "payment proof missing" in reason:
                     kind, expected, action = "merchant", ["registers"], "Supply settled merchant payment proof"
                 elif "before employee payment" in reason:
@@ -53,10 +88,31 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
                 if "findings" in line:
                     item_id += ":" + kind
                 represented.add(reason)
-                items.append(dict(item_id=item_id, subject_type="claim", subject_id=claim_id,
+                item = dict(item_id=item_id, subject_type="claim", subject_id=claim_id,
                                   revision=revision, run_id=run_id, batch_id=batch_id, cost_id=line["cost_id"],
                                   source_ids=source_ids, expected_source_ids=expected, reason=reason,
-                                  missing_fact=reason, owner=owner, next_action=action, status="open"))
+                                  missing_fact=reason, owner=owner, next_action=action, status="open")
+                if snapshot.get("operational_handoff") == "case-actions-v1":
+                    if permit_hold:
+                        item.update(permit_id=line["permit_id"], permit_finding=line["permit_finding"])
+                    item["cost_basis"] = cost_basis(claim, line)
+                    item["claim_page"] = line.get("claim_page")
+                    update_source = claim.get("update_source") or {}
+                    if update_source.get("page") is not None:
+                        item["update_page"] = update_source["page"]
+                    item["evidence_proof"] = {k: facts.get(k) for k in (
+                        "receipt", "merchant", "receipt_id", "receipt_page",
+                        "merchant_transaction_ids", "paid_date") if k in facts}
+                    cancelled = [cid for cid, finding in line.get("cancellation_findings", {}).items()
+                                 if finding["hold_reason"] == reason and not finding.get("disposition_page")]
+                    if cancelled:
+                        for cid in cancelled:
+                            action = f"Provide Finance disposition for {line['cost_id']} under {cid}"
+                            items.append(dict(item, item_id=f"{item_id}:{cid}:cancellation", cost_cancellation_id=cid,
+                                              owner=actor.get("finance") or "Finance",
+                                              next_action=action, expected_source_ids=["claim-updates"]))
+                        continue
+                items.append(item)
         for role in claim.get("missing_review_roles", []):
             actor = actors.get(claim_id, {})
             owner = actor.get(role)
@@ -96,7 +152,8 @@ def build_queue(snapshot, actors=None, facts_by_cost=None):
         if claim.get("missing_review_roles") and ("approval" in reason or "decision" in reason):
             represented.add(reason)
         permit = snapshot.get("permit_reviews", {}).get(claim.get("trip_id"), {})
-        if permit.get("finding") and "Permit approval" in reason:
+        if (permit.get("finding") and "Permit approval" in reason
+                and (snapshot.get("operational_handoff") != "case-actions-v1" or reason not in represented)):
             finding = permit["finding"]
             items.append(dict(item_id=f"claim:{claim_id}:r{revision}:permit:{finding}", subject_type="claim",
                               subject_id=claim_id, revision=revision, run_id=run_id, batch_id=batch_id,

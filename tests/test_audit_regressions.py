@@ -369,3 +369,92 @@ def test_finance_disposition_needs_bound_update_even_after_case_leaves_flat_queu
     cases, _ = advance_cases(third, [], {case["case_id"]: case}, sheets, [], receipts, {})
     assert cases[case["case_id"]]["next_owner"] == "FIN-01"
     assert cases[case["case_id"]]["status"] == "open"
+
+
+def test_cost_evidence_and_entitlement_remain_distinct_in_the_handoff(final_state):
+    from claims_csv import render_claims
+
+    rows = {r["claim_id"]: r for r in csv.DictReader(StringIO(render_claims(final_state)))}
+    for cid, cents, claim_page, receipt_page, permit in (
+            ("C10", 9000, 10, 5, "late_permit"), ("C25", 10000, 24, 14, "permit_unapproved")):
+        record = claim(final_state, cid)
+        line, = record["lines"]
+        assert (line["claim_page"], line["receipt_page"], line["merchant_transaction_ids"]) == (
+            claim_page, receipt_page, ["M-" + line["cost_id"]])
+        assert line["fx_reference"] == "FX-EUR" and line["cap_reference"] is None
+        assert (line["policy_amount_cents"], line["allowed_cents"], line["permit_finding"]) == (cents, None, permit)
+        assert (record["allowed_cents"], record["authorized_cents"], record["status"]) == (None, None, "held")
+        assert (rows[cid]["allowed_cents"], rows[cid]["paid_cents"], rows[cid]["balance_cents"]) == ("", "0", "")
+    for cid, expected in (("C114", [2000, None]), ("C117", [None, 4000])):
+        record = claim(final_state, cid)
+        assert [line["allowed_cents"] for line in record["lines"]] == expected
+        assert record["allowed_cents"] is None
+    lodging, = claim(final_state, "C07")["lines"]
+    assert (lodging["documented_amount"], lodging["policy_amount_cents"], lodging["cap_reference"]) == (
+        "360.00", 30000, "CAP-lodging")
+    assert rows["C15"]["allowed_cents"] == "0"
+    line, = claim(final_state, "C12")["lines"]
+    assert line["filing_findings"] and line["exception_evidence"]["resolved_findings"] == ["late_filing"]
+    assert (line["exception_evidence"]["actor"], line["exception_evidence"]["page"]) == ("FIN-01", 5)
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("authorizing_officer", "FIN-02"), ("claim_id", "C11"), ("revision", 1),
+    ("cost_id", "COST-11"), ("covered_issues", "Late permit"), ("reason", ""),
+])
+def test_revised_filing_exception_requires_its_exact_scope(replay_root, monkeypatch, field, value):
+    original = later_batches.read_updates
+
+    def changed(path):
+        updates = original(path)
+        update = next(u for u in updates if u["claim_id"] == "C12")
+        update["finance_exception"][field] = value
+        return updates
+
+    monkeypatch.setattr(later_batches, "read_updates", changed)
+    _, state = later_batches.apply_batch(replay_root, RUN_ID, 3, write=False)
+    record = claim(state, "C12")
+    line, = record["lines"]
+    assert record["revision"] == 2 and record["status"] == "held" and record["allowed_cents"] is None
+    assert line["policy_amount_cents"] == 7000 and line["filing_findings"]
+    assert "exception_evidence" not in line and not record.get("finance_exception")
+    assert not any(r["claim_id"] == "C12" for r in state["requests"])
+
+
+def test_disposition_for_another_cancellation_cannot_price_c121(replay_root, monkeypatch):
+    original = later_batches.read_updates
+
+    def changed(path):
+        updates = original(path)
+        update = next(u for u in updates if u["claim_id"] == "C121")
+        update["finance_exception"]["cancellation_id"] = "TC122"
+        return updates
+
+    monkeypatch.setattr(later_batches, "read_updates", changed)
+    _, state = later_batches.apply_batch(replay_root, RUN_ID, 3, write=False)
+    line, = claim(state, "C121")["lines"]
+    assert (line["policy_amount_cents"], line["allowed_cents"], line["owner"]) == (3000, None, "FIN-01")
+    assert line["cancellation_findings"]["TC121"]["disposition_page"] is None
+    assert not any(r["claim_id"] == "C121" for r in state["requests"])
+
+
+@pytest.mark.parametrize("second_matches", [True, False])
+def test_revised_cost_requires_one_qualifying_transaction(replay_root, monkeypatch, second_matches):
+    original = later_batches.load_registers
+
+    def changed(path):
+        sheets = original(path)
+        payments = sheets["Merchant payments"]
+        native = next(r for r in payments if r["Expense reference"] == "COST-12")
+        extra = dict(native, **{"Transaction reference": "M-OTHER"})
+        if not second_matches:
+            extra["Employee ID"] = "EMP-02"
+        payments.insert(0, extra)
+        return sheets
+
+    monkeypatch.setattr(later_batches, "load_registers", changed)
+    _, state = later_batches.apply_batch(replay_root, RUN_ID, 3, write=False)
+    line, = claim(state, "C12")["lines"]
+    assert line["merchant_transaction_ids"] == (["M-COST-12", "M-OTHER"] if second_matches else ["M-COST-12"])
+    assert line["allowed_cents"] == (None if second_matches else 7000)
+    assert any(r["claim_id"] == "C12" for r in state["requests"]) != second_matches

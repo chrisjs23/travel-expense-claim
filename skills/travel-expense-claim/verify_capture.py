@@ -34,6 +34,16 @@ def verify(run):
             version = workbook_business_version(path)
             if version != item["business_version"] or ("http_last_modified" in item and version != item["version"]):
                 raise ValueError("Workbook business version differs from retained worksheet labels")
+    policy = items["policy"]
+    if policy["status"] == "read" and "pieces" in policy:
+        blocks = json.loads((run / policy["path"]).read_bytes())["recordMap"]["block"]
+        if sorted(policy["pieces"]) != sorted(f"policy-block-{key}" for key in blocks):
+            raise ValueError("Policy index and native block inventory differ")
+        for key, block in blocks.items():
+            piece = items.get(f"policy-block-{key}", {})
+            if (piece.get("status") != "read" or piece["url"] != policy["url"]
+                    or json.loads((run / piece["path"]).read_bytes()) != block):
+                raise ValueError(f"Policy index differs from native block {key}")
     return sum(x["status"] == "read" for x in items.values())
 
 

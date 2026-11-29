@@ -3,10 +3,8 @@
 from datetime import date
 
 from batch1 import original_claim_lines
-from eligibility import review_line
+from eligibility import FX_MISSING, matching_payments, review_line
 
-
-FX_MISSING = "Exact Finance FX rate for employee payment date missing"
 
 
 def _claim_basis(claim, employee_id, originals, updates):
@@ -15,11 +13,11 @@ def _claim_basis(claim, employee_id, originals, updates):
         for u in updates:
             if ((u["claim_id"], u["revision"], u["trip_id"], u["trip_revision"], u["employee_id"]) == identity
                     and u["page_number"] == claim["update_source"]["page"] and u["status"] == "submitted"):
-                return {line["cost_id"]: line for line in u["lines"]}, u["finance_exception"]
+                return {line["cost_id"]: line for line in u["lines"]}, u
     else:
         original = originals.get(claim["claim_id"])
         if original and (original["revision"], original["trip_id"], original["trip_revision"], original["employee"]) == identity[1:]:
-            return original["lines"], None
+            return original["lines"], original
     raise ValueError(f"No matching native claim basis for {claim['claim_id']} revision {claim['revision']}")
 
 
@@ -36,22 +34,25 @@ def recheck_fx(snapshot, sheets, receipts, updates, initial_claims_path, rate_ro
             continue
         trip = trips[claim["trip_id"], claim["trip_revision"]]
         person = people[trip["Employee ID"]]
-        costs, exception = _claim_basis(claim, person["Employee ID"], originals, updates)
+        costs, basis = _claim_basis(claim, person["Employee ID"], originals, updates)
         for line in missing:
             cost = costs[line["cost_id"]]
             if cost["currency"] != rate_row["Currency"]:
                 continue
-            payments = [p for p in sheets["Merchant payments"] if p["Expense reference"] == line["cost_id"]]
-            if len(payments) != 1 or not payments[0]["Paid date"] or payments[0]["Paid date"].date() != rate_row["Rate date"].date():
-                continue
             receipt = receipts.get(line["cost_id"])
-            if not receipt or receipt["expense_reference"] != line["cost_id"]:
+            payments = matching_payments(cost, trip, person, receipt, sheets["Merchant payments"])
+            if len(payments) != 1 or payments[0]["Paid date"].date() != rate_row["Rate date"].date():
                 continue
             facts = dict(cost, first_submitted_date=date.fromisoformat(line["first_submitted_date"]))
-            checked = review_line(facts, trip, person, receipt, payments[0], sheets, line["source_ids"], exception)
-            if any(problem in checked["findings"] for problem in
-                   ("Claim, receipt and settled merchant proof do not match", FX_MISSING)):
+            checked = review_line(facts, trip, person, receipt, sheets, line["source_ids"], basis["finance_exception"],
+                                  claim=basis if snapshot.get("line_eligibility") == "cost-scoped" else None,
+                                  permit=snapshot["permit_reviews"].get(claim["trip_id"]),
+                                  cancellations=snapshot["travel_cancellations"])
+            if FX_MISSING in checked["findings"]:
                 continue
+            if line.get("prior_request_candidates"):
+                continue
+            line.pop("owner", None)
             line.update(checked)
             line["fx_evidence"] = dict(reference=rate_row["Rate reference"], currency=facts["currency"],
                 rate_date=rate_row["Rate date"].date().isoformat(), eur_per_unit=str(rate_row["EUR per currency unit"]),

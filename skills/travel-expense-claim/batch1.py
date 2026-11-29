@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from datetime import date, datetime, timezone
@@ -19,33 +18,20 @@ from budget import budget_review
 from snapshot_chain import business_layout, check_prefix, intake_path as intake_file
 from workbook import load_registers
 from receipts import load_receipts
-from pypdf import PdfReader
-from eligibility import review_line
-from first_batch import field
+from eligibility import exception_record, review_line
+from updates import read_updates
 from event_rules import within_case_clock
 
 
 def original_claim_lines(path):
     """Read the original line facts by claim and cost from the initial binder."""
     records = {}
-    for page in PdfReader(path).pages:
-        text = page.extract_text() or ""
-        claim_id = field(text, "Claim reference")
-        lines = re.findall(
-            r"^\d+\s+(COST-\S+)\s+(R-\S+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s+([A-Z]{3})$",
-            text, re.MULTILINE)
-        costs = {
-            cost_id: dict(cost_id=cost_id, receipt_id=receipt_id,
-                          first_submitted_date=date.fromisoformat(submitted),
-                          original_amount=Decimal(amount), currency=currency)
-            for cost_id, receipt_id, submitted, amount, currency in lines
-        }
-        if claim_id in records or len(costs) != len(lines) or not costs:
+    for claim in read_updates(path):
+        claim_id = claim["claim_id"]
+        costs = {line["cost_id"]: line for line in claim["lines"]}
+        if claim_id in records or len(costs) != len(claim["lines"]):
             raise ValueError(f"Ambiguous original claim or costs for {claim_id}")
-        records[claim_id] = dict(revision=int(field(text, "Revision")), trip_id=field(text, "Trip reference"),
-                                 trip_revision=int(field(text, "Trip revision")), employee=field(text, "Employee"),
-                                 submitted_date=date.fromisoformat(field(text, "Submitted date")),
-                                 lines=costs)
+        records[claim_id] = dict(claim, employee=claim["employee_id"], lines=costs)
     return records
 
 
@@ -71,6 +57,13 @@ def batch_one(root, run_id, write=True):
     if hashlib.sha256(workbook_path.read_bytes()).hexdigest() != workbook_item["sha256"]:
         raise ValueError("Workbook hash mismatch")
     sheets = load_registers(workbook_path)
+    if intake.get("admission_rules") == "arrival-v1":
+        from later_batches import process_arrival
+        item = next(item for item in source["files"] if item["source_id"] == "initial-claims")
+        originals = original_claim_lines(run / item["path"])
+        intake["intake_workpaper"] = dict(path=intake_path.relative_to(run).as_posix(),
+                                         sha256=hashlib.sha256(intake_bytes).hexdigest())
+        return process_arrival(root, run, 1, intake, source, sheets, workbook_path, None, write, originals)
     receipts_item = next(item for item in source["files"] if item["source_id"] == "receipts")
     receipts_path = run / receipts_item["path"]
     if hashlib.sha256(receipts_path.read_bytes()).hexdigest() != receipts_item["sha256"]:
@@ -91,30 +84,39 @@ def batch_one(root, run_id, write=True):
         if not any(old["record_id"] == record_id for old in issues):
             issues.append(item)
 
-    merchant = {row["Expense reference"]: row for row in sheets["Merchant payments"]}
+    cost_scoped = intake.get("line_eligibility") == "cost-scoped"
+    reviews = permit_reviews(sheets, 1, source)
+    merchant_costs = {row["Expense reference"] for row in sheets["Merchant payments"]}
     for claim_id, original in original_facts.items():
         claim = claims[claim_id]
         if strict_decisions:
             claim["submitted_date"] = original["submitted_date"].isoformat()
         trip = trips.get(claim["trip_id"])
-        person = people.get(trip["Employee ID"]) if trip else None
-        if strict_decisions and (not trip or original["employee"] != trip["Employee ID"]):
+        person = people.get(original["employee_id"])
+        if (strict_decisions or cost_scoped) and (not trip or original["employee"] != trip["Employee ID"]):
             claim.update(status="held", next_owner="Travel Administration",
                          reason="Claimant identity differs from the employee on the linked trip")
             issue(claim_id, "Claimant identity differs from the employee on the linked trip",
                   "Travel Administration", "Verify claimant and trip identity", claim_id=claim_id)
+        exception = original["finance_exception"] if cost_scoped else None
+        unknown_cost = exception and exception["cost_id"] not in original["lines"]
+        if unknown_cost:
+            issue(f"exception-{claim_id}", "Finance exception references a cost outside the claim",
+                  "Finance", "Verify the cost and claim revision", claim_id=claim_id)
         for line in claim["lines"]:
             facts = original["lines"][line["cost_id"]]
             cost_id = facts["cost_id"]
             receipt = receipts.get(cost_id)
-            payment = merchant.get(cost_id)
             source_ids = ["initial-claims"]
             if receipt:
                 source_ids.append("receipts")
-            if payment:
+            if cost_id in merchant_costs:
                 source_ids.append("registers")
-            line.update(review_line(facts, trip, person, receipt, payment, sheets, source_ids))
-        if all(line["allowed_cents"] is not None for line in claim["lines"]):
+            line.update(review_line(facts, trip, person, receipt, sheets, source_ids, exception,
+                                   claim=original if cost_scoped else None, permit=reviews.get(claim["trip_id"])))
+            if line.get("exception_evidence"):
+                claim["finance_exception"] = exception_record(exception, original["page_number"])
+        if not unknown_cost and all(line["allowed_cents"] is not None for line in claim["lines"]):
             claim["allowed_cents"] = sum(line["allowed_cents"] for line in claim["lines"])
             claim["balance_cents"] = claim["allowed_cents"]
 
@@ -207,7 +209,6 @@ def batch_one(root, run_id, write=True):
     requests = []
     admitted = []
     claim_decisions = {}
-    reviews = permit_reviews(sheets, 1, source)
     for trip_id, review in reviews.items():
         if not review.get("invalid_decision_ids"):
             continue
