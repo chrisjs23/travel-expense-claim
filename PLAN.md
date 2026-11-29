@@ -176,12 +176,48 @@ The local skill scan exited 1. Its high finding is the existing fresh-capture pa
 
 ### Stage 6. Verify clean operation and prepare the submission
 
-- [ ] Update `README.md` and the Skill's run instructions. Use the configured virtual-environment interpreter for capture and verification. Document four business snapshots, the separate workpaper, fresh and replay commands, and the expected result and next action for a partial or failed run.
-- [ ] In `capture.py`, use browser access or a documented supported API/export route for the policy. Exercise a fresh run from a clean checkout, attempt all five native locations, and retain the exact bytes, observation times, versions, and missing scope. If access is partial, demonstrate that result explicitly. Use a separately labelled replay for verification against the diagnosed input set.
-- [ ] Generate the corrected four-batch delivery under a new run ID. Bind it to its source manifest and record the implementation revision. Validate the public schema, predecessor hashes, source locators, decision and issue references, and rendered outputs. Reproduce the new run from its retained inputs and verify byte identity for the same run ID.
-- [ ] In disposable copies, interrupt rendering, retry, and damage a predecessor. Verify identical output after retry and an identified failure on corrupt state. Demonstrate the documented recovery path from intact retained history or report the missing evidence and owner. Preserve original observation times and the sealed source delivery.
-- [ ] Run the full suite. Reconcile each claim's paid amount to admitted transfers less linked refunds at each cutoff. Expected batch net totals are €0.00, €11,539.15, €11,634.15, and €12,034.15. The final supplied-data run has 121 claims, 103 reimbursed closures, and 14 held claims. Account for 219 unique Finance events and eight cancellation activities separately.
-- [ ] Prepare the handoff with the exact code revision, run ID, report path, original interview export, and real Entire checkpoint. Point to Chris's actual decisions on incomplete claims, revalidation, financial completion, and partial replies. Distinguish earlier decisions from changes made during remediation. At submission, verify access to the designated revision and checkpoint and record any access that still needs owner confirmation.
+- [x] Update `README.md` and the Skill's run instructions. Use the configured virtual-environment interpreter for capture and verification. Document four business snapshots, the separate workpaper, fresh and replay commands, and the expected result and next action for a partial or failed run.
+- [x] In `capture.py`, use browser access or a documented supported API/export route for the policy. Exercise a fresh run from a clean checkout, attempt all five native locations, and retain the exact bytes, observation times, versions, and missing scope. If access is partial, demonstrate that result explicitly. Use a separately labelled replay for verification against the diagnosed input set.
+- [x] Generate the corrected four-batch delivery under a new run ID. Bind it to its source manifest and record the implementation revision. Validate the public schema, predecessor hashes, source locators, decision and issue references, and rendered outputs. Reproduce the new run from its retained inputs and verify byte identity for the same run ID.
+- [x] In disposable copies, interrupt rendering, retry, and damage a predecessor. Verify identical output after retry and an identified failure on corrupt state. Demonstrate the documented recovery path from intact retained history or report the missing evidence and owner. Preserve original observation times and the sealed source delivery.
+- [x] Run the full suite. Reconcile each claim's paid amount to admitted transfers less linked refunds at each cutoff. Expected batch net totals are €0.00, €11,539.15, €11,634.15, and €12,034.15. The final supplied-data run has 121 claims, 103 reimbursed closures, and 14 held claims. Account for 219 unique Finance events and eight cancellation activities separately.
+- [x] Prepare the handoff with the exact code revision, run ID, report path, original interview export, and real Entire checkpoint. Point to Chris's actual decisions on incomplete claims, revalidation, financial completion, and partial replies. Distinguish earlier decisions from changes made during remediation. At submission, verify access to the designated revision and checkpoint and record any access that still needs owner confirmation.
+
+**Stage 6 handoff.** Implementation `6c01cb1a871f94990ef0e39c9937e7ab8a83d51c` produced `run-20261129-corrected-handoff` from the reviewed stage 5 observations. The replay record identifies the source run, the SHA-256 of its final snapshot, the code revision and the reason for reconstruction. [Report](artifacts/runs/run-20261129-corrected-handoff/report.md) · [CSV](artifacts/runs/run-20261129-corrected-handoff/claims.csv) · [Replay record](artifacts/runs/run-20261129-corrected-handoff/replay.json) · [Complete, original interview export](interviews/project-d-travel-expense-claim-20261129-0428.md)
+
+Two clean checkouts of this implementation reproduced all 19 files with the same ID and reason. The capture and run verifiers accepted the source records, four business snapshots, decision and issue references, and predecessor hashes. The ancestry check reached 18 runs. The separate intake workpaper and seven rendered outputs verified. All 389 pre-existing artifact files retained their SHA-256 hashes. [Reproduction commands](README.md#offline-replay-and-recovery)
+
+The clean checkout also ran `run-20261129-fresh-source-check` against all five original URLs between 05:47:10 and 05:47:15 UTC on November 29. Chromium opened the public policy and retained the root plus 16 linked native blocks. The page identifies POL-2026.2, page revision 29 and a November 15 case clock in Europe/Amsterdam. The three PDF binders cover 120 initial claim pages, seven update pages and 102 receipt pages. The ten-tab workbook identifies SRC-D-3. All five reads succeeded with zero coverage gaps. The three PDF digests match the reviewed originals. The new workbook export has a different digest, with identical values across every tab. The policy's linked text, child ordering and versions also match. Across all four snapshots the only differences are run IDs and hashes binding the manifest, workpaper and predecessors. The two claims CSVs are byte-identical. [Fresh manifest](artifacts/runs/run-20261129-fresh-source-check/sources.json) · [Capture gaps](artifacts/runs/run-20261129-fresh-source-check/capture-gaps.json) · [Fresh report](artifacts/runs/run-20261129-fresh-source-check/report.md)
+
+| Arrival cutoff | Unique Finance events | Cancellation activities | Net cash |
+| --- | ---: | ---: | ---: |
+| Batch 1 | 100 | 2 | €0.00 |
+| Batch 2 | 200 | 6 | €11,539.15 |
+| Batch 3 | 210 | 8 | €11,634.15 |
+| Batch 4 | 219 | 8 | €12,034.15 |
+
+The independent cutoff check counts each native Finance activity ID once and follows each refund back to its original transfer. It compares every claim's paid amount at each arrival. Across 121 final claims, 103 close reimbursed, two close without payment, 14 remain held, one is withdrawn and one is rejected. Finance still owns the disposition of the €100.00 late transfer on cancelled REQ-C18. [Cash and recovery checks](tests/test_stage6_package.py) · [Final repair queue](artifacts/runs/run-20261129-corrected-handoff/repair-queue-batch-4.json)
+
+An exception midway through a temporary output write left no truncated delivery file. Retrying reproduced all seven outputs. A separate copy with a changed batch 2 failed predecessor verification before the first output write. Recovery used the damaged run's recorded intact source and rebuilt into a new ID, preserving source timestamps, retained files and the damaged copy for inspection. All 222 tests passed in the clean checkout, including the four stage 6 cash, interruption and recovery checks. The pinned local Skill scanner found six medium findings in the committed Skill. One concerns the native Google export read and five concern local dictionary lookups. It found one informational item for the absent license field and zero high or critical findings. Two implementers contributed the browser reader and the independent tests. The primary agent integrated their work, compared the native records and verified the packages.
+
+**Participant decisions.** The earlier audit identifies the original implementation choices and Chris's later reviews. The following entries identify Chris's own subsequent decisions during correction, before the corresponding handoffs. In the real baseline checkpoint `01M8GN2RH1PQVG3C8N1MRJ9THV`, read these numbered user records in `0/full.jsonl`. [Earlier decision history](AUDIT.md#e1--four-participant-owned-choices--high-confidence-about-the-accessible-capture)
+
+| Business choice | Chris's user record | Where to see the outcome |
+| --- | --- | --- |
+| Incomplete claims | 558 and 710. Show a settled zero distinctly from an unknown balance. Let C01 proceed while C08 waits for payment proof. | C01 and C08 in the CSV |
+| Material corrections | 894. Recheck the whole revised C19 claim. | C19 revision 3 in batch 4 |
+| Financial completion | 952. Treat C19 as settled once the refund traces back to its payment. | F-C19-3, F-C19-4 and €80.00 net paid |
+| Partial replies | 1283 and 1651. Keep related actions in one case, identify the next owner, complete only the proven step, and demonstrate the behavior before handoff. | C121 across batches 2–4 and the separate C116 FX demonstration |
+
+The implementation checkpoint `01M8JXDWVGCC388X0T8DY55B7Y` contains Chris's present correction reviews at records 847, 1784, 2534 and 3549. Record 1784 identifies the uploaded follow-up interview. Record 3791 authorizes publication of the package and checkpoint to `origin/main`. The complete interview has SHA-256 `f024c002b08abba9d76d34220f8c42104b6867270138869980fca1979ead3aab`. Its earlier cumulative export is archived with its original bytes. [Historical interview](interviews/history/project-d-travel-expense-claim-interview2.md)
+
+Resolve the submission revision and its checkpoint from the commit adding the report. The implementation revision and its decision-bearing checkpoint can also be read from the replay record and the implementation commit. Chris owns the Classroom submission.
+
+```bash
+git log -1 --diff-filter=A --format='%H%n%B' -- artifacts/runs/run-20261129-corrected-handoff/report.md
+git log -1 --format='%H%n%B' 6c01cb1a871f94990ef0e39c9937e7ab8a83d51c
+git ls-remote origin refs/heads/main 'refs/entire/checkpoints/*'
+```
 
 ## Earlier implementation record
 

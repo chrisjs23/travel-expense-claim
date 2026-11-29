@@ -1,0 +1,8 @@
+{
+  "mode": "offline-replay",
+  "source_run": "run-20261129-operational-handoff",
+  "source_snapshot": "batches/batch-4.json",
+  "superseded_sha256": "803121156bfc4233fb3e3a362de2152a71e1a48e1f7adda60dcc3b62d0700518",
+  "reason": "Stage 6 verified four-batch handoff from the retained observations reviewed in stage 5",
+  "implementation_revision": "6c01cb1a871f94990ef0e39c9937e7ab8a83d51c"
+}

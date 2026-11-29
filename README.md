@@ -40,6 +40,8 @@ PYTHONPATH="$skill" .venv/bin/python -m pytest -q tests
 
 Expect five retained source files, four byte-identical business snapshots, 203 costs, 219 Finance events, eight cancellation events, 16 issues and seven matching output files. The intake at `workpapers/batch-1-intake.json` records preliminary claims. Batch 1 has a null predecessor. Batches 2–4 bind their predecessors and all four bind the source manifest. The registers identify business record set SRC-D-3 on all ten tabs. [Source manifest](artifacts/runs/run-20261129-corrected-handoff/sources.json) · [Implementation revision and replay origin](artifacts/runs/run-20261129-corrected-handoff/replay.json)
 
+The independent [fresh source check](artifacts/runs/run-20261129-fresh-source-check/sources.json) read all five locations. Its [report](artifacts/runs/run-20261129-fresh-source-check/report.md) shows the same outcomes.
+
 ## Start a fresh run
 
 Choose an unused ID. Capture opens the interview’s public policy in Chromium and requests the three original PDFs and the workbook export. Each source has its own UTC observation time. The policy retains each linked native block’s literal bytes and a page index. Check the manifest and the missing scopes before consuming any batch.
@@ -74,6 +76,12 @@ A labelled offline replay uses the source’s retained bytes and original observ
 ```
 
 If rendering stops, rerun `full_delivery.py` for that run. It computes the whole delivery, publishes complete files exclusively and checks already published bytes. An interrupted batch builder or a differing sealed output requires a new run ID. If a predecessor is missing or corrupt, preserve the failed run, identify the last intact source run in its replay record, and verify that source with `verify_ancestry.py` and `verify_run.py --replay`. Run `offline_replay.py` from that verified source into a new ID, naming the failed run and cause in `--reason`. If source history is missing, give Travel Administration the affected path, expected hash and last verified cutoff. [Recovery checks](tests/test_stage6_package.py)
+
+To reproduce the published package with the same ID, create an empty checkout of implementation revision `6c01cb1a871f94990ef0e39c9937e7ab8a83d51c` in a new directory. This revision includes the reviewed source run. Set up its virtual environment as above, then run the following command there. Compare the resulting directory with the published run using `diff -qr`. All 19 files should match.
+
+```bash
+.venv/bin/python skills/travel-expense-claim/offline_replay.py run-20261129-operational-handoff run-20261129-corrected-handoff --record-implementation --reason "Stage 6 verified four-batch handoff from the retained observations reviewed in stage 5"
+```
 
 ## Reopen a repair case
 
